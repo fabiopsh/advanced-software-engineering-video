@@ -1,0 +1,1046 @@
+{
+  "duration": 79.29,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 3.961,
+      "text": "Chiudiamo questo capitolo conclusivo fissando i sei punti chiave per l'esame.",
+      "words": [
+        {
+          "text": "Chiudiamo",
+          "start": 0.02,
+          "end": 0.4
+        },
+        {
+          "text": "questo",
+          "start": 0.48,
+          "end": 0.7
+        },
+        {
+          "text": "capitolo",
+          "start": 0.74,
+          "end": 1.12
+        },
+        {
+          "text": "conclusivo",
+          "start": 1.16,
+          "end": 1.72
+        },
+        {
+          "text": "fissando",
+          "start": 1.9,
+          "end": 2.361
+        },
+        {
+          "text": "i",
+          "start": 2.421,
+          "end": 2.461
+        },
+        {
+          "text": "sei",
+          "start": 2.561,
+          "end": 2.721
+        },
+        {
+          "text": "punti",
+          "start": 2.781,
+          "end": 3.081
+        },
+        {
+          "text": "chiave",
+          "start": 3.141,
+          "end": 3.421
+        },
+        {
+          "text": "per",
+          "start": 3.461,
+          "end": 3.561
+        },
+        {
+          "text": "l'esame.",
+          "start": 3.601,
+          "end": 3.961
+        }
+      ]
+    },
+    {
+      "start": 4.881,
+      "end": 9.362,
+      "text": "Primo: un agente AI pianifica, agisce, osserva e itera;",
+      "words": [
+        {
+          "text": "Primo:",
+          "start": 4.881,
+          "end": 5.141
+        },
+        {
+          "text": "un",
+          "start": 5.661,
+          "end": 5.761
+        },
+        {
+          "text": "agente",
+          "start": 5.801,
+          "end": 6.222
+        },
+        {
+          "text": "AI",
+          "start": 6.322,
+          "end": 6.642
+        },
+        {
+          "text": "pianifica,",
+          "start": 6.782,
+          "end": 7.382
+        },
+        {
+          "text": "agisce,",
+          "start": 7.662,
+          "end": 8.122
+        },
+        {
+          "text": "osserva",
+          "start": 8.302,
+          "end": 8.802
+        },
+        {
+          "text": "e",
+          "start": 8.962,
+          "end": 9.002
+        },
+        {
+          "text": "itera;",
+          "start": 9.082,
+          "end": 9.362
+        }
+      ]
+    },
+    {
+      "start": 9.963,
+      "end": 13.123,
+      "text": "l'harness esegue il ciclo attorno al modello e controlla strumenti,",
+      "words": [
+        {
+          "text": "l'harness",
+          "start": 9.963,
+          "end": 10.343
+        },
+        {
+          "text": "esegue",
+          "start": 10.383,
+          "end": 10.663
+        },
+        {
+          "text": "il",
+          "start": 10.703,
+          "end": 10.763
+        },
+        {
+          "text": "ciclo",
+          "start": 10.803,
+          "end": 11.083
+        },
+        {
+          "text": "attorno",
+          "start": 11.123,
+          "end": 11.463
+        },
+        {
+          "text": "al",
+          "start": 11.483,
+          "end": 11.543
+        },
+        {
+          "text": "modello",
+          "start": 11.583,
+          "end": 11.963
+        },
+        {
+          "text": "e",
+          "start": 12.023,
+          "end": 12.063
+        },
+        {
+          "text": "controlla",
+          "start": 12.103,
+          "end": 12.523
+        },
+        {
+          "text": "strumenti,",
+          "start": 12.583,
+          "end": 13.123
+        }
+      ]
+    },
+    {
+      "start": 13.243,
+      "end": 17.104,
+      "text": "contesto e permessi — il modello propone, l'harness agisce.",
+      "words": [
+        {
+          "text": "contesto",
+          "start": 13.243,
+          "end": 13.743
+        },
+        {
+          "text": "e",
+          "start": 13.783,
+          "end": 13.823
+        },
+        {
+          "text": "permessi",
+          "start": 13.904,
+          "end": 14.424
+        },
+        {
+          "text": "—",
+          "start": 14.424,
+          "end": 14.574
+        },
+        {
+          "text": "il",
+          "start": 15.004,
+          "end": 15.084
+        },
+        {
+          "text": "modello",
+          "start": 15.104,
+          "end": 15.404
+        },
+        {
+          "text": "propone,",
+          "start": 15.444,
+          "end": 15.824
+        },
+        {
+          "text": "l'harness",
+          "start": 16.124,
+          "end": 16.524
+        },
+        {
+          "text": "agisce.",
+          "start": 16.684,
+          "end": 17.104
+        }
+      ]
+    },
+    {
+      "start": 17.985,
+      "end": 22.946,
+      "text": "Secondo: esistono tre tipi di guardrail complementari — le istruzioni guidano,",
+      "words": [
+        {
+          "text": "Secondo:",
+          "start": 17.985,
+          "end": 18.365
+        },
+        {
+          "text": "esistono",
+          "start": 19.005,
+          "end": 19.445
+        },
+        {
+          "text": "tre",
+          "start": 19.545,
+          "end": 19.665
+        },
+        {
+          "text": "tipi",
+          "start": 19.765,
+          "end": 19.985
+        },
+        {
+          "text": "di",
+          "start": 20.045,
+          "end": 20.105
+        },
+        {
+          "text": "guardrail",
+          "start": 20.165,
+          "end": 20.685
+        },
+        {
+          "text": "complementari",
+          "start": 20.725,
+          "end": 21.425
+        },
+        {
+          "text": "—",
+          "start": 21.425,
+          "end": 21.575
+        },
+        {
+          "text": "le",
+          "start": 22.006,
+          "end": 22.066
+        },
+        {
+          "text": "istruzioni",
+          "start": 22.106,
+          "end": 22.546
+        },
+        {
+          "text": "guidano,",
+          "start": 22.586,
+          "end": 22.946
+        }
+      ]
+    },
+    {
+      "start": 23.286,
+      "end": 26.727,
+      "text": "i limiti dell'harness limitano, i controlli automatici verificano.",
+      "words": [
+        {
+          "text": "i",
+          "start": 23.286,
+          "end": 23.326
+        },
+        {
+          "text": "limiti",
+          "start": 23.366,
+          "end": 23.626
+        },
+        {
+          "text": "dell'harness",
+          "start": 23.666,
+          "end": 24.166
+        },
+        {
+          "text": "limitano,",
+          "start": 24.266,
+          "end": 24.686
+        },
+        {
+          "text": "i",
+          "start": 25.086,
+          "end": 25.126
+        },
+        {
+          "text": "controlli",
+          "start": 25.146,
+          "end": 25.506
+        },
+        {
+          "text": "automatici",
+          "start": 25.546,
+          "end": 26.087
+        },
+        {
+          "text": "verificano.",
+          "start": 26.187,
+          "end": 26.727
+        }
+      ]
+    },
+    {
+      "start": 27.707,
+      "end": 32.788,
+      "text": "Terzo: AGENTS.md raccoglie contesto, regole e comandi di validazione;",
+      "words": [
+        {
+          "text": "Terzo:",
+          "start": 27.707,
+          "end": 28.067
+        },
+        {
+          "text": "AGENTS.md",
+          "start": 28.707,
+          "end": 29.587
+        },
+        {
+          "text": "raccoglie",
+          "start": 29.848,
+          "end": 30.188
+        },
+        {
+          "text": "contesto,",
+          "start": 30.248,
+          "end": 30.828
+        },
+        {
+          "text": "regole",
+          "start": 31.068,
+          "end": 31.408
+        },
+        {
+          "text": "e",
+          "start": 31.528,
+          "end": 31.568
+        },
+        {
+          "text": "comandi",
+          "start": 31.668,
+          "end": 32.028
+        },
+        {
+          "text": "di",
+          "start": 32.048,
+          "end": 32.108
+        },
+        {
+          "text": "validazione;",
+          "start": 32.148,
+          "end": 32.788
+        }
+      ]
+    },
+    {
+      "start": 33.228,
+      "end": 37.049,
+      "text": "va tenuto breve, specifico e vero, ed è contesto riutilizzabile,",
+      "words": [
+        {
+          "text": "va",
+          "start": 33.228,
+          "end": 33.308
+        },
+        {
+          "text": "tenuto",
+          "start": 33.348,
+          "end": 33.608
+        },
+        {
+          "text": "breve,",
+          "start": 33.648,
+          "end": 33.969
+        },
+        {
+          "text": "specifico",
+          "start": 34.149,
+          "end": 34.689
+        },
+        {
+          "text": "e",
+          "start": 34.889,
+          "end": 34.929
+        },
+        {
+          "text": "vero,",
+          "start": 35.029,
+          "end": 35.289
+        },
+        {
+          "text": "ed",
+          "start": 35.629,
+          "end": 35.709
+        },
+        {
+          "text": "è",
+          "start": 35.729,
+          "end": 35.769
+        },
+        {
+          "text": "contesto",
+          "start": 35.849,
+          "end": 36.309
+        },
+        {
+          "text": "riutilizzabile,",
+          "start": 36.349,
+          "end": 37.049
+        }
+      ]
+    },
+    {
+      "start": 37.349,
+      "end": 38.53,
+      "text": "non un controllo di qualità.",
+      "words": [
+        {
+          "text": "non",
+          "start": 37.349,
+          "end": 37.549
+        },
+        {
+          "text": "un",
+          "start": 37.589,
+          "end": 37.669
+        },
+        {
+          "text": "controllo",
+          "start": 37.689,
+          "end": 38.11
+        },
+        {
+          "text": "di",
+          "start": 38.13,
+          "end": 38.19
+        },
+        {
+          "text": "qualità.",
+          "start": 38.23,
+          "end": 38.53
+        }
+      ]
+    },
+    {
+      "start": 39.43,
+      "end": 45.371,
+      "text": "Quarto: un linter analizza il codice senza eseguirlo; Ruff unisce lint e format con un'unica",
+      "words": [
+        {
+          "text": "Quarto:",
+          "start": 39.43,
+          "end": 39.79
+        },
+        {
+          "text": "un",
+          "start": 40.39,
+          "end": 40.47
+        },
+        {
+          "text": "linter",
+          "start": 40.53,
+          "end": 40.85
+        },
+        {
+          "text": "analizza",
+          "start": 40.97,
+          "end": 41.35
+        },
+        {
+          "text": "il",
+          "start": 41.37,
+          "end": 41.43
+        },
+        {
+          "text": "codice",
+          "start": 41.47,
+          "end": 41.811
+        },
+        {
+          "text": "senza",
+          "start": 41.911,
+          "end": 42.171
+        },
+        {
+          "text": "eseguirlo;",
+          "start": 42.211,
+          "end": 42.671
+        },
+        {
+          "text": "Ruff",
+          "start": 43.211,
+          "end": 43.391
+        },
+        {
+          "text": "unisce",
+          "start": 43.491,
+          "end": 43.791
+        },
+        {
+          "text": "lint",
+          "start": 43.871,
+          "end": 44.091
+        },
+        {
+          "text": "e",
+          "start": 44.231,
+          "end": 44.271
+        },
+        {
+          "text": "format",
+          "start": 44.351,
+          "end": 44.731
+        },
+        {
+          "text": "con",
+          "start": 44.811,
+          "end": 44.931
+        },
+        {
+          "text": "un'unica",
+          "start": 44.971,
+          "end": 45.371
+        }
+      ]
+    },
+    {
+      "start": 45.411,
+      "end": 50.613,
+      "text": "configurazione in pyproject.toml condivisa tra persone, agenti e CI.",
+      "words": [
+        {
+          "text": "configurazione",
+          "start": 45.411,
+          "end": 46.152
+        },
+        {
+          "text": "in",
+          "start": 46.272,
+          "end": 46.352
+        },
+        {
+          "text": "pyproject.toml",
+          "start": 46.472,
+          "end": 47.772
+        },
+        {
+          "text": "condivisa",
+          "start": 48.152,
+          "end": 48.592
+        },
+        {
+          "text": "tra",
+          "start": 48.652,
+          "end": 48.732
+        },
+        {
+          "text": "persone,",
+          "start": 48.852,
+          "end": 49.372
+        },
+        {
+          "text": "agenti",
+          "start": 49.572,
+          "end": 50.033
+        },
+        {
+          "text": "e",
+          "start": 50.173,
+          "end": 50.213
+        },
+        {
+          "text": "CI.",
+          "start": 50.273,
+          "end": 50.613
+        }
+      ]
+    },
+    {
+      "start": 51.413,
+      "end": 55.474,
+      "text": "Quinto: pre-commit avvia gli hook prima di ogni commit ma è aggirabile;",
+      "words": [
+        {
+          "text": "Quinto:",
+          "start": 51.413,
+          "end": 51.733
+        },
+        {
+          "text": "pre-commit",
+          "start": 52.213,
+          "end": 52.793
+        },
+        {
+          "text": "avvia",
+          "start": 52.853,
+          "end": 53.073
+        },
+        {
+          "text": "gli",
+          "start": 53.113,
+          "end": 53.233
+        },
+        {
+          "text": "hook",
+          "start": 53.273,
+          "end": 53.433
+        },
+        {
+          "text": "prima",
+          "start": 53.533,
+          "end": 53.754
+        },
+        {
+          "text": "di",
+          "start": 53.794,
+          "end": 53.854
+        },
+        {
+          "text": "ogni",
+          "start": 53.914,
+          "end": 54.074
+        },
+        {
+          "text": "commit",
+          "start": 54.114,
+          "end": 54.514
+        },
+        {
+          "text": "ma",
+          "start": 54.714,
+          "end": 54.794
+        },
+        {
+          "text": "è",
+          "start": 54.854,
+          "end": 54.894
+        },
+        {
+          "text": "aggirabile;",
+          "start": 54.914,
+          "end": 55.474
+        }
+      ]
+    },
+    {
+      "start": 56.034,
+      "end": 61.115,
+      "text": "la riformattazione iniziale va in un commit separato e le versioni degli strumenti vanno allineate",
+      "words": [
+        {
+          "text": "la",
+          "start": 56.034,
+          "end": 56.094
+        },
+        {
+          "text": "riformattazione",
+          "start": 56.134,
+          "end": 56.734
+        },
+        {
+          "text": "iniziale",
+          "start": 56.794,
+          "end": 57.334
+        },
+        {
+          "text": "va",
+          "start": 57.454,
+          "end": 57.514
+        },
+        {
+          "text": "in",
+          "start": 57.555,
+          "end": 57.615
+        },
+        {
+          "text": "un",
+          "start": 57.655,
+          "end": 57.715
+        },
+        {
+          "text": "commit",
+          "start": 57.755,
+          "end": 58.055
+        },
+        {
+          "text": "separato",
+          "start": 58.155,
+          "end": 58.635
+        },
+        {
+          "text": "e",
+          "start": 58.975,
+          "end": 59.015
+        },
+        {
+          "text": "le",
+          "start": 59.055,
+          "end": 59.115
+        },
+        {
+          "text": "versioni",
+          "start": 59.135,
+          "end": 59.495
+        },
+        {
+          "text": "degli",
+          "start": 59.535,
+          "end": 59.715
+        },
+        {
+          "text": "strumenti",
+          "start": 59.755,
+          "end": 60.215
+        },
+        {
+          "text": "vanno",
+          "start": 60.255,
+          "end": 60.475
+        },
+        {
+          "text": "allineate",
+          "start": 60.515,
+          "end": 61.115
+        }
+      ]
+    },
+    {
+      "start": 61.295,
+      "end": 61.736,
+      "text": "ovunque.",
+      "words": [
+        {
+          "text": "ovunque.",
+          "start": 61.295,
+          "end": 61.736
+        }
+      ]
+    },
+    {
+      "start": 62.556,
+      "end": 66.987,
+      "text": "Sesto: la CI ripete i controlli su una macchina pulita con test e analisi —",
+      "words": [
+        {
+          "text": "Sesto:",
+          "start": 62.556,
+          "end": 62.876
+        },
+        {
+          "text": "la",
+          "start": 63.396,
+          "end": 63.476
+        },
+        {
+          "text": "CI",
+          "start": 63.536,
+          "end": 63.836
+        },
+        {
+          "text": "ripete",
+          "start": 63.976,
+          "end": 64.236
+        },
+        {
+          "text": "i",
+          "start": 64.276,
+          "end": 64.316
+        },
+        {
+          "text": "controlli",
+          "start": 64.336,
+          "end": 64.696
+        },
+        {
+          "text": "su",
+          "start": 64.716,
+          "end": 64.776
+        },
+        {
+          "text": "una",
+          "start": 64.816,
+          "end": 64.876
+        },
+        {
+          "text": "macchina",
+          "start": 64.916,
+          "end": 65.216
+        },
+        {
+          "text": "pulita",
+          "start": 65.256,
+          "end": 65.577
+        },
+        {
+          "text": "con",
+          "start": 65.637,
+          "end": 65.777
+        },
+        {
+          "text": "test",
+          "start": 65.857,
+          "end": 66.137
+        },
+        {
+          "text": "e",
+          "start": 66.297,
+          "end": 66.337
+        },
+        {
+          "text": "analisi",
+          "start": 66.397,
+          "end": 66.837
+        },
+        {
+          "text": "—",
+          "start": 66.837,
+          "end": 66.987
+        }
+      ]
+    },
+    {
+      "start": 67.297,
+      "end": 72.298,
+      "text": "pre-commit serve alla velocità, la CI alla fiducia; tutto verde non prova la correttezza,",
+      "words": [
+        {
+          "text": "pre-commit",
+          "start": 67.297,
+          "end": 67.777
+        },
+        {
+          "text": "serve",
+          "start": 67.877,
+          "end": 68.077
+        },
+        {
+          "text": "alla",
+          "start": 68.117,
+          "end": 68.217
+        },
+        {
+          "text": "velocità,",
+          "start": 68.237,
+          "end": 68.617
+        },
+        {
+          "text": "la",
+          "start": 69.017,
+          "end": 69.097
+        },
+        {
+          "text": "CI",
+          "start": 69.157,
+          "end": 69.437
+        },
+        {
+          "text": "alla",
+          "start": 69.498,
+          "end": 69.618
+        },
+        {
+          "text": "fiducia;",
+          "start": 69.658,
+          "end": 69.998
+        },
+        {
+          "text": "tutto",
+          "start": 70.498,
+          "end": 70.758
+        },
+        {
+          "text": "verde",
+          "start": 70.798,
+          "end": 71.058
+        },
+        {
+          "text": "non",
+          "start": 71.138,
+          "end": 71.298
+        },
+        {
+          "text": "prova",
+          "start": 71.358,
+          "end": 71.618
+        },
+        {
+          "text": "la",
+          "start": 71.658,
+          "end": 71.718
+        },
+        {
+          "text": "correttezza,",
+          "start": 71.738,
+          "end": 72.298
+        }
+      ]
+    },
+    {
+      "start": 72.778,
+      "end": 75.459,
+      "text": "e la persona giudica il diff e aggiorna il threat model.",
+      "words": [
+        {
+          "text": "e",
+          "start": 72.778,
+          "end": 72.81800000000001
+        },
+        {
+          "text": "la",
+          "start": 72.858,
+          "end": 72.89800000000001
+        },
+        {
+          "text": "persona",
+          "start": 72.938,
+          "end": 73.298
+        },
+        {
+          "text": "giudica",
+          "start": 73.459,
+          "end": 73.719
+        },
+        {
+          "text": "il",
+          "start": 73.779,
+          "end": 73.839
+        },
+        {
+          "text": "diff",
+          "start": 73.899,
+          "end": 74.079
+        },
+        {
+          "text": "e",
+          "start": 74.299,
+          "end": 74.33900000000001
+        },
+        {
+          "text": "aggiorna",
+          "start": 74.379,
+          "end": 74.759
+        },
+        {
+          "text": "il",
+          "start": 74.799,
+          "end": 74.879
+        },
+        {
+          "text": "threat",
+          "start": 74.919,
+          "end": 75.099
+        },
+        {
+          "text": "model.",
+          "start": 75.179,
+          "end": 75.459
+        }
+      ]
+    },
+    {
+      "start": 76.339,
+      "end": 79.04,
+      "text": "Mettetevi alla prova rispondendo alle undici domande sulla destra.",
+      "words": [
+        {
+          "text": "Mettetevi",
+          "start": 76.339,
+          "end": 76.659
+        },
+        {
+          "text": "alla",
+          "start": 76.699,
+          "end": 76.819
+        },
+        {
+          "text": "prova",
+          "start": 76.839,
+          "end": 77.079
+        },
+        {
+          "text": "rispondendo",
+          "start": 77.359,
+          "end": 77.74
+        },
+        {
+          "text": "alle",
+          "start": 77.76,
+          "end": 77.9
+        },
+        {
+          "text": "undici",
+          "start": 77.94,
+          "end": 78.2
+        },
+        {
+          "text": "domande",
+          "start": 78.24,
+          "end": 78.52
+        },
+        {
+          "text": "sulla",
+          "start": 78.54,
+          "end": 78.72
+        },
+        {
+          "text": "destra.",
+          "start": 78.74,
+          "end": 79.04
+        }
+      ]
+    }
+  ]
+}

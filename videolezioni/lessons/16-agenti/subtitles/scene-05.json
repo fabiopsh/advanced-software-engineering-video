@@ -1,0 +1,1234 @@
+{
+  "duration": 89.79,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.2,
+      "text": "Passiamo ai controlli automatici sul codice sorgente.",
+      "words": [
+        {
+          "text": "Passiamo",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "text": "ai",
+          "start": 0.68,
+          "end": 0.78
+        },
+        {
+          "text": "controlli",
+          "start": 0.8,
+          "end": 1.24
+        },
+        {
+          "text": "automatici",
+          "start": 1.32,
+          "end": 1.94
+        },
+        {
+          "text": "sul",
+          "start": 2.0,
+          "end": 2.14
+        },
+        {
+          "text": "codice",
+          "start": 2.2,
+          "end": 2.52
+        },
+        {
+          "text": "sorgente.",
+          "start": 2.6,
+          "end": 3.2
+        }
+      ]
+    },
+    {
+      "start": 4.16,
+      "end": 8.501,
+      "text": "Un linter legge il codice senza eseguirlo e segnala probabili bug,",
+      "words": [
+        {
+          "text": "Un",
+          "start": 4.16,
+          "end": 4.26
+        },
+        {
+          "text": "linter",
+          "start": 4.32,
+          "end": 4.721
+        },
+        {
+          "text": "legge",
+          "start": 5.161,
+          "end": 5.421
+        },
+        {
+          "text": "il",
+          "start": 5.481,
+          "end": 5.541
+        },
+        {
+          "text": "codice",
+          "start": 5.601,
+          "end": 5.981
+        },
+        {
+          "text": "senza",
+          "start": 6.201,
+          "end": 6.461
+        },
+        {
+          "text": "eseguirlo",
+          "start": 6.501,
+          "end": 7.021
+        },
+        {
+          "text": "e",
+          "start": 7.281,
+          "end": 7.321
+        },
+        {
+          "text": "segnala",
+          "start": 7.421,
+          "end": 7.781
+        },
+        {
+          "text": "probabili",
+          "start": 7.841,
+          "end": 8.261
+        },
+        {
+          "text": "bug,",
+          "start": 8.281,
+          "end": 8.501
+        }
+      ]
+    },
+    {
+      "start": 8.741,
+      "end": 10.781,
+      "text": "codice inutilizzato e problemi di stile.",
+      "words": [
+        {
+          "text": "codice",
+          "start": 8.741,
+          "end": 9.121
+        },
+        {
+          "text": "inutilizzato",
+          "start": 9.181,
+          "end": 9.881
+        },
+        {
+          "text": "e",
+          "start": 9.921,
+          "end": 9.961
+        },
+        {
+          "text": "problemi",
+          "start": 10.001,
+          "end": 10.341
+        },
+        {
+          "text": "di",
+          "start": 10.381,
+          "end": 10.441
+        },
+        {
+          "text": "stile.",
+          "start": 10.501,
+          "end": 10.781
+        }
+      ]
+    },
+    {
+      "start": 11.701,
+      "end": 14.522,
+      "text": "Anche l'analisi statica più profonda non esegue il programma,",
+      "words": [
+        {
+          "text": "Anche",
+          "start": 11.701,
+          "end": 11.901
+        },
+        {
+          "text": "l'analisi",
+          "start": 11.981,
+          "end": 12.401
+        },
+        {
+          "text": "statica",
+          "start": 12.461,
+          "end": 12.821
+        },
+        {
+          "text": "più",
+          "start": 12.861,
+          "end": 12.941
+        },
+        {
+          "text": "profonda",
+          "start": 13.001,
+          "end": 13.461
+        },
+        {
+          "text": "non",
+          "start": 13.522,
+          "end": 13.642
+        },
+        {
+          "text": "esegue",
+          "start": 13.682,
+          "end": 13.962
+        },
+        {
+          "text": "il",
+          "start": 13.982,
+          "end": 14.042
+        },
+        {
+          "text": "programma,",
+          "start": 14.062,
+          "end": 14.522
+        }
+      ]
+    },
+    {
+      "start": 14.862,
+      "end": 16.722,
+      "text": "ma il confine tra le due famiglie è chiaro:",
+      "words": [
+        {
+          "text": "ma",
+          "start": 14.862,
+          "end": 14.922
+        },
+        {
+          "text": "il",
+          "start": 15.002,
+          "end": 15.062
+        },
+        {
+          "text": "confine",
+          "start": 15.082,
+          "end": 15.422
+        },
+        {
+          "text": "tra",
+          "start": 15.462,
+          "end": 15.562
+        },
+        {
+          "text": "le",
+          "start": 15.622,
+          "end": 15.682
+        },
+        {
+          "text": "due",
+          "start": 15.722,
+          "end": 15.822
+        },
+        {
+          "text": "famiglie",
+          "start": 15.862,
+          "end": 16.202
+        },
+        {
+          "text": "è",
+          "start": 16.262,
+          "end": 16.302
+        },
+        {
+          "text": "chiaro:",
+          "start": 16.342,
+          "end": 16.722
+        }
+      ]
+    },
+    {
+      "start": 17.422,
+      "end": 22.442,
+      "text": "un linter cerca stile, codice inutilizzato ed errori comuni su un file alla volta,",
+      "words": [
+        {
+          "text": "un",
+          "start": 17.422,
+          "end": 17.522
+        },
+        {
+          "text": "linter",
+          "start": 17.562,
+          "end": 17.902
+        },
+        {
+          "text": "cerca",
+          "start": 18.202,
+          "end": 18.462
+        },
+        {
+          "text": "stile,",
+          "start": 18.542,
+          "end": 18.862
+        },
+        {
+          "text": "codice",
+          "start": 19.262,
+          "end": 19.662
+        },
+        {
+          "text": "inutilizzato",
+          "start": 19.722,
+          "end": 20.402
+        },
+        {
+          "text": "ed",
+          "start": 20.562,
+          "end": 20.662
+        },
+        {
+          "text": "errori",
+          "start": 20.702,
+          "end": 20.962
+        },
+        {
+          "text": "comuni",
+          "start": 21.002,
+          "end": 21.362
+        },
+        {
+          "text": "su",
+          "start": 21.482,
+          "end": 21.542
+        },
+        {
+          "text": "un",
+          "start": 21.602,
+          "end": 21.662
+        },
+        {
+          "text": "file",
+          "start": 21.702,
+          "end": 21.962
+        },
+        {
+          "text": "alla",
+          "start": 21.982,
+          "end": 22.122
+        },
+        {
+          "text": "volta,",
+          "start": 22.142,
+          "end": 22.442
+        }
+      ]
+    },
+    {
+      "start": 22.823,
+      "end": 25.313,
+      "text": "ed è velocissimo a ogni salvataggio o commit —",
+      "words": [
+        {
+          "text": "ed",
+          "start": 22.823,
+          "end": 22.883
+        },
+        {
+          "text": "è",
+          "start": 22.923,
+          "end": 22.963
+        },
+        {
+          "text": "velocissimo",
+          "start": 23.043,
+          "end": 23.683
+        },
+        {
+          "text": "a",
+          "start": 23.743,
+          "end": 23.783
+        },
+        {
+          "text": "ogni",
+          "start": 23.823,
+          "end": 23.983
+        },
+        {
+          "text": "salvataggio",
+          "start": 24.043,
+          "end": 24.603
+        },
+        {
+          "text": "o",
+          "start": 24.663,
+          "end": 24.703
+        },
+        {
+          "text": "commit",
+          "start": 24.763,
+          "end": 25.163
+        },
+        {
+          "text": "—",
+          "start": 25.163,
+          "end": 25.313
+        }
+      ]
+    },
+    {
+      "start": 25.943,
+      "end": 27.603,
+      "text": "esempi sono Ruff, Flake8,",
+      "words": [
+        {
+          "text": "esempi",
+          "start": 25.943,
+          "end": 26.243
+        },
+        {
+          "text": "sono",
+          "start": 26.283,
+          "end": 26.483
+        },
+        {
+          "text": "Ruff,",
+          "start": 26.643,
+          "end": 26.863
+        },
+        {
+          "text": "Flake8,",
+          "start": 27.283,
+          "end": 27.603
+        }
+      ]
+    },
+    {
+      "start": 28.203,
+      "end": 29.423,
+      "text": "Pylint e Bandit.",
+      "words": [
+        {
+          "text": "Pylint",
+          "start": 28.203,
+          "end": 28.643
+        },
+        {
+          "text": "e",
+          "start": 28.943,
+          "end": 28.983
+        },
+        {
+          "text": "Bandit.",
+          "start": 29.043,
+          "end": 29.423
+        }
+      ]
+    },
+    {
+      "start": 30.463,
+      "end": 36.324,
+      "text": "L'analisi statica più profonda cerca flussi di dati, errori di tipo e vulnerabilità tra funzioni",
+      "words": [
+        {
+          "text": "L'analisi",
+          "start": 30.463,
+          "end": 30.843
+        },
+        {
+          "text": "statica",
+          "start": 30.903,
+          "end": 31.263
+        },
+        {
+          "text": "più",
+          "start": 31.303,
+          "end": 31.383
+        },
+        {
+          "text": "profonda",
+          "start": 31.444,
+          "end": 31.984
+        },
+        {
+          "text": "cerca",
+          "start": 32.364,
+          "end": 32.584
+        },
+        {
+          "text": "flussi",
+          "start": 32.644,
+          "end": 32.964
+        },
+        {
+          "text": "di",
+          "start": 33.004,
+          "end": 33.084
+        },
+        {
+          "text": "dati,",
+          "start": 33.124,
+          "end": 33.424
+        },
+        {
+          "text": "errori",
+          "start": 33.764,
+          "end": 34.084
+        },
+        {
+          "text": "di",
+          "start": 34.144,
+          "end": 34.224
+        },
+        {
+          "text": "tipo",
+          "start": 34.264,
+          "end": 34.584
+        },
+        {
+          "text": "e",
+          "start": 34.804,
+          "end": 34.844
+        },
+        {
+          "text": "vulnerabilità",
+          "start": 34.944,
+          "end": 35.604
+        },
+        {
+          "text": "tra",
+          "start": 35.684,
+          "end": 35.784
+        },
+        {
+          "text": "funzioni",
+          "start": 35.864,
+          "end": 36.324
+        }
+      ]
+    },
+    {
+      "start": 36.364,
+      "end": 41.325,
+      "text": "e file diversi, è più lenta e gira tipicamente in CI — come CodeQL,",
+      "words": [
+        {
+          "text": "e",
+          "start": 36.364,
+          "end": 36.404
+        },
+        {
+          "text": "file",
+          "start": 36.444,
+          "end": 36.684
+        },
+        {
+          "text": "diversi,",
+          "start": 36.704,
+          "end": 37.144
+        },
+        {
+          "text": "è",
+          "start": 37.644,
+          "end": 37.684
+        },
+        {
+          "text": "più",
+          "start": 37.724,
+          "end": 37.824
+        },
+        {
+          "text": "lenta",
+          "start": 37.904,
+          "end": 38.204
+        },
+        {
+          "text": "e",
+          "start": 38.504,
+          "end": 38.544
+        },
+        {
+          "text": "gira",
+          "start": 38.584,
+          "end": 38.764
+        },
+        {
+          "text": "tipicamente",
+          "start": 38.844,
+          "end": 39.364
+        },
+        {
+          "text": "in",
+          "start": 39.424,
+          "end": 39.484
+        },
+        {
+          "text": "CI",
+          "start": 39.544,
+          "end": 39.884
+        },
+        {
+          "text": "—",
+          "start": 39.884,
+          "end": 40.034
+        },
+        {
+          "text": "come",
+          "start": 40.304,
+          "end": 40.485
+        },
+        {
+          "text": "CodeQL,",
+          "start": 40.645,
+          "end": 41.325
+        }
+      ]
+    },
+    {
+      "start": 41.805,
+      "end": 42.965,
+      "text": "Semgrep e mypy.",
+      "words": [
+        {
+          "text": "Semgrep",
+          "start": 41.805,
+          "end": 42.225
+        },
+        {
+          "text": "e",
+          "start": 42.445,
+          "end": 42.485
+        },
+        {
+          "text": "mypy.",
+          "start": 42.545,
+          "end": 42.965
+        }
+      ]
+    },
+    {
+      "start": 44.105,
+      "end": 48.165,
+      "text": "In Python spicca Ruff, un linter e formatter velocissimo scritto in Rust,",
+      "words": [
+        {
+          "text": "In",
+          "start": 44.105,
+          "end": 44.185
+        },
+        {
+          "text": "Python",
+          "start": 44.245,
+          "end": 44.585
+        },
+        {
+          "text": "spicca",
+          "start": 44.665,
+          "end": 44.945
+        },
+        {
+          "text": "Ruff,",
+          "start": 45.045,
+          "end": 45.265
+        },
+        {
+          "text": "un",
+          "start": 45.765,
+          "end": 45.845
+        },
+        {
+          "text": "linter",
+          "start": 45.865,
+          "end": 46.165
+        },
+        {
+          "text": "e",
+          "start": 46.185,
+          "end": 46.225
+        },
+        {
+          "text": "formatter",
+          "start": 46.265,
+          "end": 46.685
+        },
+        {
+          "text": "velocissimo",
+          "start": 46.785,
+          "end": 47.385
+        },
+        {
+          "text": "scritto",
+          "start": 47.425,
+          "end": 47.725
+        },
+        {
+          "text": "in",
+          "start": 47.765,
+          "end": 47.845
+        },
+        {
+          "text": "Rust,",
+          "start": 47.905,
+          "end": 48.165
+        }
+      ]
+    },
+    {
+      "start": 48.525,
+      "end": 53.766,
+      "text": "con due comandi: ruff check per il lint, capace di correggere automaticamente molti errori,",
+      "words": [
+        {
+          "text": "con",
+          "start": 48.525,
+          "end": 48.645
+        },
+        {
+          "text": "due",
+          "start": 48.685,
+          "end": 48.825
+        },
+        {
+          "text": "comandi:",
+          "start": 48.865,
+          "end": 49.245
+        },
+        {
+          "text": "ruff",
+          "start": 49.926,
+          "end": 50.086
+        },
+        {
+          "text": "check",
+          "start": 50.166,
+          "end": 50.386
+        },
+        {
+          "text": "per",
+          "start": 50.646,
+          "end": 50.786
+        },
+        {
+          "text": "il",
+          "start": 50.806,
+          "end": 50.866
+        },
+        {
+          "text": "lint,",
+          "start": 50.906,
+          "end": 51.146
+        },
+        {
+          "text": "capace",
+          "start": 51.566,
+          "end": 51.866
+        },
+        {
+          "text": "di",
+          "start": 51.886,
+          "end": 51.946
+        },
+        {
+          "text": "correggere",
+          "start": 51.986,
+          "end": 52.406
+        },
+        {
+          "text": "automaticamente",
+          "start": 52.486,
+          "end": 53.166
+        },
+        {
+          "text": "molti",
+          "start": 53.206,
+          "end": 53.406
+        },
+        {
+          "text": "errori,",
+          "start": 53.446,
+          "end": 53.766
+        }
+      ]
+    },
+    {
+      "start": 54.266,
+      "end": 57.566,
+      "text": "e ruff format per riscrivere il codice in uno stile unico.",
+      "words": [
+        {
+          "text": "e",
+          "start": 54.266,
+          "end": 54.306
+        },
+        {
+          "text": "ruff",
+          "start": 54.466,
+          "end": 54.646
+        },
+        {
+          "text": "format",
+          "start": 54.746,
+          "end": 55.166
+        },
+        {
+          "text": "per",
+          "start": 55.526,
+          "end": 55.646
+        },
+        {
+          "text": "riscrivere",
+          "start": 55.666,
+          "end": 56.086
+        },
+        {
+          "text": "il",
+          "start": 56.126,
+          "end": 56.186
+        },
+        {
+          "text": "codice",
+          "start": 56.226,
+          "end": 56.566
+        },
+        {
+          "text": "in",
+          "start": 56.726,
+          "end": 56.786
+        },
+        {
+          "text": "uno",
+          "start": 56.826,
+          "end": 56.946
+        },
+        {
+          "text": "stile",
+          "start": 57.006,
+          "end": 57.226
+        },
+        {
+          "text": "unico.",
+          "start": 57.306,
+          "end": 57.566
+        }
+      ]
+    },
+    {
+      "start": 58.346,
+      "end": 63.627,
+      "text": "Il grande vantaggio è un'unica configurazione in pyproject.toml condivisa da sviluppatori,",
+      "words": [
+        {
+          "text": "Il",
+          "start": 58.346,
+          "end": 58.427
+        },
+        {
+          "text": "grande",
+          "start": 58.447,
+          "end": 58.687
+        },
+        {
+          "text": "vantaggio",
+          "start": 58.727,
+          "end": 59.127
+        },
+        {
+          "text": "è",
+          "start": 59.267,
+          "end": 59.307
+        },
+        {
+          "text": "un'unica",
+          "start": 59.367,
+          "end": 59.727
+        },
+        {
+          "text": "configurazione",
+          "start": 59.787,
+          "end": 60.547
+        },
+        {
+          "text": "in",
+          "start": 60.627,
+          "end": 60.707
+        },
+        {
+          "text": "pyproject.toml",
+          "start": 60.767,
+          "end": 62.087
+        },
+        {
+          "text": "condivisa",
+          "start": 62.467,
+          "end": 62.867
+        },
+        {
+          "text": "da",
+          "start": 62.907,
+          "end": 62.987
+        },
+        {
+          "text": "sviluppatori,",
+          "start": 63.027,
+          "end": 63.627
+        }
+      ]
+    },
+    {
+      "start": 63.887,
+      "end": 65.327,
+      "text": "agenti AI e CI.",
+      "words": [
+        {
+          "text": "agenti",
+          "start": 63.887,
+          "end": 64.247
+        },
+        {
+          "text": "AI",
+          "start": 64.327,
+          "end": 64.667
+        },
+        {
+          "text": "e",
+          "start": 64.907,
+          "end": 64.947
+        },
+        {
+          "text": "CI.",
+          "start": 65.027,
+          "end": 65.327
+        }
+      ]
+    },
+    {
+      "start": 66.247,
+      "end": 70.928,
+      "text": "Vediamo come si legge una segnalazione reale di Ruff su un import inutilizzato di os:",
+      "words": [
+        {
+          "text": "Vediamo",
+          "start": 66.247,
+          "end": 66.487
+        },
+        {
+          "text": "come",
+          "start": 66.547,
+          "end": 66.707
+        },
+        {
+          "text": "si",
+          "start": 66.747,
+          "end": 66.827
+        },
+        {
+          "text": "legge",
+          "start": 66.867,
+          "end": 67.167
+        },
+        {
+          "text": "una",
+          "start": 67.227,
+          "end": 67.327
+        },
+        {
+          "text": "segnalazione",
+          "start": 67.388,
+          "end": 67.928
+        },
+        {
+          "text": "reale",
+          "start": 68.008,
+          "end": 68.288
+        },
+        {
+          "text": "di",
+          "start": 68.328,
+          "end": 68.408
+        },
+        {
+          "text": "Ruff",
+          "start": 68.488,
+          "end": 68.728
+        },
+        {
+          "text": "su",
+          "start": 69.008,
+          "end": 69.088
+        },
+        {
+          "text": "un",
+          "start": 69.168,
+          "end": 69.248
+        },
+        {
+          "text": "import",
+          "start": 69.308,
+          "end": 69.628
+        },
+        {
+          "text": "inutilizzato",
+          "start": 69.668,
+          "end": 70.308
+        },
+        {
+          "text": "di",
+          "start": 70.368,
+          "end": 70.448
+        },
+        {
+          "text": "os:",
+          "start": 70.628,
+          "end": 70.928
+        }
+      ]
+    },
+    {
+      "start": 70.988,
+      "end": 76.629,
+      "text": "example punto py uno otto indica file, riga e colonna;",
+      "words": [
+        {
+          "text": "example",
+          "start": 70.988,
+          "end": 72.888
+        },
+        {
+          "text": "punto",
+          "start": 72.908,
+          "end": 73.148
+        },
+        {
+          "text": "py",
+          "start": 73.188,
+          "end": 73.468
+        },
+        {
+          "text": "uno",
+          "start": 73.688,
+          "end": 73.848
+        },
+        {
+          "text": "otto",
+          "start": 74.028,
+          "end": 74.308
+        },
+        {
+          "text": "indica",
+          "start": 74.688,
+          "end": 74.988
+        },
+        {
+          "text": "file,",
+          "start": 75.088,
+          "end": 75.448
+        },
+        {
+          "text": "riga",
+          "start": 75.748,
+          "end": 75.988
+        },
+        {
+          "text": "e",
+          "start": 76.168,
+          "end": 76.20800000000001
+        },
+        {
+          "text": "colonna;",
+          "start": 76.268,
+          "end": 76.629
+        }
+      ]
+    },
+    {
+      "start": 77.709,
+      "end": 81.589,
+      "text": "F quattrocentouno è il codice della regola da consultare nella documentazione;",
+      "words": [
+        {
+          "text": "F",
+          "start": 77.709,
+          "end": 77.74900000000001
+        },
+        {
+          "text": "quattrocentouno",
+          "start": 77.869,
+          "end": 78.589
+        },
+        {
+          "text": "è",
+          "start": 78.709,
+          "end": 78.74900000000001
+        },
+        {
+          "text": "il",
+          "start": 78.789,
+          "end": 78.849
+        },
+        {
+          "text": "codice",
+          "start": 78.889,
+          "end": 79.209
+        },
+        {
+          "text": "della",
+          "start": 79.249,
+          "end": 79.409
+        },
+        {
+          "text": "regola",
+          "start": 79.469,
+          "end": 79.769
+        },
+        {
+          "text": "da",
+          "start": 80.049,
+          "end": 80.129
+        },
+        {
+          "text": "consultare",
+          "start": 80.209,
+          "end": 80.649
+        },
+        {
+          "text": "nella",
+          "start": 80.669,
+          "end": 80.829
+        },
+        {
+          "text": "documentazione;",
+          "start": 80.849,
+          "end": 81.589
+        }
+      ]
+    },
+    {
+      "start": 82.269,
+      "end": 86.95,
+      "text": "l'asterisco tra parentesi quadre avvisa che l'errore è correggibile in automatico con l'opzione fix;",
+      "words": [
+        {
+          "text": "l'asterisco",
+          "start": 82.269,
+          "end": 82.809
+        },
+        {
+          "text": "tra",
+          "start": 82.869,
+          "end": 82.969
+        },
+        {
+          "text": "parentesi",
+          "start": 83.029,
+          "end": 83.409
+        },
+        {
+          "text": "quadre",
+          "start": 83.449,
+          "end": 83.729
+        },
+        {
+          "text": "avvisa",
+          "start": 83.849,
+          "end": 84.109
+        },
+        {
+          "text": "che",
+          "start": 84.169,
+          "end": 84.249
+        },
+        {
+          "text": "l'errore",
+          "start": 84.309,
+          "end": 84.689
+        },
+        {
+          "text": "è",
+          "start": 84.749,
+          "end": 84.789
+        },
+        {
+          "text": "correggibile",
+          "start": 84.849,
+          "end": 85.41
+        },
+        {
+          "text": "in",
+          "start": 85.47,
+          "end": 85.53
+        },
+        {
+          "text": "automatico",
+          "start": 85.59,
+          "end": 86.15
+        },
+        {
+          "text": "con",
+          "start": 86.21,
+          "end": 86.31
+        },
+        {
+          "text": "l'opzione",
+          "start": 86.35,
+          "end": 86.71
+        },
+        {
+          "text": "fix;",
+          "start": 86.77,
+          "end": 86.95
+        }
+      ]
+    },
+    {
+      "start": 87.61,
+      "end": 89.55,
+      "text": "e il testo finale spiega il problema a parole.",
+      "words": [
+        {
+          "text": "e",
+          "start": 87.61,
+          "end": 87.65
+        },
+        {
+          "text": "il",
+          "start": 87.69,
+          "end": 87.75
+        },
+        {
+          "text": "testo",
+          "start": 87.77,
+          "end": 87.97
+        },
+        {
+          "text": "finale",
+          "start": 88.01,
+          "end": 88.31
+        },
+        {
+          "text": "spiega",
+          "start": 88.41,
+          "end": 88.67
+        },
+        {
+          "text": "il",
+          "start": 88.71,
+          "end": 88.77
+        },
+        {
+          "text": "problema",
+          "start": 88.79,
+          "end": 89.13
+        },
+        {
+          "text": "a",
+          "start": 89.17,
+          "end": 89.21000000000001
+        },
+        {
+          "text": "parole.",
+          "start": 89.23,
+          "end": 89.55
+        }
+      ]
+    }
+  ]
+}

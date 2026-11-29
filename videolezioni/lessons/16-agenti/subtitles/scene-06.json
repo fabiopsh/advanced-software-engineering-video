@@ -1,0 +1,1207 @@
+{
+  "duration": 79.75,
+  "segments": [
+    {
+      "start": 0.06,
+      "end": 3.661,
+      "text": "Come rendiamo automatici questi controlli prima ancora di fare push?",
+      "words": [
+        {
+          "text": "Come",
+          "start": 0.06,
+          "end": 0.26
+        },
+        {
+          "text": "rendiamo",
+          "start": 0.32,
+          "end": 0.8
+        },
+        {
+          "text": "automatici",
+          "start": 0.9,
+          "end": 1.52
+        },
+        {
+          "text": "questi",
+          "start": 1.58,
+          "end": 1.82
+        },
+        {
+          "text": "controlli",
+          "start": 1.86,
+          "end": 2.401
+        },
+        {
+          "text": "prima",
+          "start": 2.461,
+          "end": 2.681
+        },
+        {
+          "text": "ancora",
+          "start": 2.721,
+          "end": 3.021
+        },
+        {
+          "text": "di",
+          "start": 3.061,
+          "end": 3.121
+        },
+        {
+          "text": "fare",
+          "start": 3.161,
+          "end": 3.321
+        },
+        {
+          "text": "push?",
+          "start": 3.361,
+          "end": 3.661
+        }
+      ]
+    },
+    {
+      "start": 4.261,
+      "end": 5.781,
+      "text": "Con gli hook e pre-commit.",
+      "words": [
+        {
+          "text": "Con",
+          "start": 4.261,
+          "end": 4.401
+        },
+        {
+          "text": "gli",
+          "start": 4.441,
+          "end": 4.541
+        },
+        {
+          "text": "hook",
+          "start": 4.601,
+          "end": 4.821
+        },
+        {
+          "text": "e",
+          "start": 5.041,
+          "end": 5.081
+        },
+        {
+          "text": "pre-commit.",
+          "start": 5.241,
+          "end": 5.781
+        }
+      ]
+    },
+    {
+      "start": 6.602,
+      "end": 10.803,
+      "text": "Un hook è un meccanismo che avvia automaticamente un'azione su un evento specifico,",
+      "words": [
+        {
+          "text": "Un",
+          "start": 6.602,
+          "end": 6.702
+        },
+        {
+          "text": "hook",
+          "start": 6.742,
+          "end": 6.942
+        },
+        {
+          "text": "è",
+          "start": 7.162,
+          "end": 7.202
+        },
+        {
+          "text": "un",
+          "start": 7.262,
+          "end": 7.322
+        },
+        {
+          "text": "meccanismo",
+          "start": 7.342,
+          "end": 7.842
+        },
+        {
+          "text": "che",
+          "start": 7.902,
+          "end": 7.982
+        },
+        {
+          "text": "avvia",
+          "start": 8.002,
+          "end": 8.262
+        },
+        {
+          "text": "automaticamente",
+          "start": 8.422,
+          "end": 9.162
+        },
+        {
+          "text": "un'azione",
+          "start": 9.202,
+          "end": 9.702
+        },
+        {
+          "text": "su",
+          "start": 9.782,
+          "end": 9.842
+        },
+        {
+          "text": "un",
+          "start": 9.882,
+          "end": 9.942
+        },
+        {
+          "text": "evento",
+          "start": 9.962,
+          "end": 10.223
+        },
+        {
+          "text": "specifico,",
+          "start": 10.283,
+          "end": 10.803
+        }
+      ]
+    },
+    {
+      "start": 11.043,
+      "end": 11.863,
+      "text": "come git commit.",
+      "words": [
+        {
+          "text": "come",
+          "start": 11.043,
+          "end": 11.203
+        },
+        {
+          "text": "git",
+          "start": 11.323,
+          "end": 11.463
+        },
+        {
+          "text": "commit.",
+          "start": 11.523,
+          "end": 11.863
+        }
+      ]
+    },
+    {
+      "start": 12.523,
+      "end": 17.224,
+      "text": "pre-commit esegue gli hook a ogni git commit, prima che il commit venga creato:",
+      "words": [
+        {
+          "text": "pre-commit",
+          "start": 12.523,
+          "end": 13.043
+        },
+        {
+          "text": "esegue",
+          "start": 13.203,
+          "end": 13.523
+        },
+        {
+          "text": "gli",
+          "start": 13.563,
+          "end": 13.663
+        },
+        {
+          "text": "hook",
+          "start": 13.703,
+          "end": 13.883
+        },
+        {
+          "text": "a",
+          "start": 14.104,
+          "end": 14.144
+        },
+        {
+          "text": "ogni",
+          "start": 14.264,
+          "end": 14.484
+        },
+        {
+          "text": "git",
+          "start": 14.584,
+          "end": 14.724
+        },
+        {
+          "text": "commit,",
+          "start": 14.784,
+          "end": 15.164
+        },
+        {
+          "text": "prima",
+          "start": 15.644,
+          "end": 15.904
+        },
+        {
+          "text": "che",
+          "start": 15.984,
+          "end": 16.064
+        },
+        {
+          "text": "il",
+          "start": 16.104,
+          "end": 16.164
+        },
+        {
+          "text": "commit",
+          "start": 16.224,
+          "end": 16.544
+        },
+        {
+          "text": "venga",
+          "start": 16.604,
+          "end": 16.804
+        },
+        {
+          "text": "creato:",
+          "start": 16.864,
+          "end": 17.224
+        }
+      ]
+    },
+    {
+      "start": 17.784,
+      "end": 22.526,
+      "text": "se tutti passano il commit nasce, se anche uno fallisce il commit viene bloccato.",
+      "words": [
+        {
+          "text": "se",
+          "start": 17.784,
+          "end": 17.844
+        },
+        {
+          "text": "tutti",
+          "start": 17.924,
+          "end": 18.125
+        },
+        {
+          "text": "passano",
+          "start": 18.165,
+          "end": 18.525
+        },
+        {
+          "text": "il",
+          "start": 18.685,
+          "end": 18.765
+        },
+        {
+          "text": "commit",
+          "start": 18.825,
+          "end": 19.125
+        },
+        {
+          "text": "nasce,",
+          "start": 19.225,
+          "end": 19.565
+        },
+        {
+          "text": "se",
+          "start": 20.025,
+          "end": 20.085
+        },
+        {
+          "text": "anche",
+          "start": 20.165,
+          "end": 20.365
+        },
+        {
+          "text": "uno",
+          "start": 20.485,
+          "end": 20.625
+        },
+        {
+          "text": "fallisce",
+          "start": 20.685,
+          "end": 21.125
+        },
+        {
+          "text": "il",
+          "start": 21.325,
+          "end": 21.405
+        },
+        {
+          "text": "commit",
+          "start": 21.465,
+          "end": 21.765
+        },
+        {
+          "text": "viene",
+          "start": 21.845,
+          "end": 22.046
+        },
+        {
+          "text": "bloccato.",
+          "start": 22.086,
+          "end": 22.526
+        }
+      ]
+    },
+    {
+      "start": 23.366,
+      "end": 29.647,
+      "text": "Un hook può lanciare linter, formatter, test o controlli di sicurezza come detect-private-key per bloccare",
+      "words": [
+        {
+          "text": "Un",
+          "start": 23.366,
+          "end": 23.446
+        },
+        {
+          "text": "hook",
+          "start": 23.466,
+          "end": 23.626
+        },
+        {
+          "text": "può",
+          "start": 23.766,
+          "end": 23.846
+        },
+        {
+          "text": "lanciare",
+          "start": 23.946,
+          "end": 24.306
+        },
+        {
+          "text": "linter,",
+          "start": 24.426,
+          "end": 24.786
+        },
+        {
+          "text": "formatter,",
+          "start": 25.006,
+          "end": 25.546
+        },
+        {
+          "text": "test",
+          "start": 25.826,
+          "end": 26.107
+        },
+        {
+          "text": "o",
+          "start": 26.387,
+          "end": 26.427
+        },
+        {
+          "text": "controlli",
+          "start": 26.507,
+          "end": 26.927
+        },
+        {
+          "text": "di",
+          "start": 26.967,
+          "end": 27.027
+        },
+        {
+          "text": "sicurezza",
+          "start": 27.087,
+          "end": 27.527
+        },
+        {
+          "text": "come",
+          "start": 27.587,
+          "end": 27.727
+        },
+        {
+          "text": "detect-private-key",
+          "start": 27.807,
+          "end": 28.747
+        },
+        {
+          "text": "per",
+          "start": 29.087,
+          "end": 29.207
+        },
+        {
+          "text": "bloccare",
+          "start": 29.267,
+          "end": 29.647
+        }
+      ]
+    },
+    {
+      "start": 29.687,
+      "end": 30.288,
+      "text": "chiavi private.",
+      "words": [
+        {
+          "text": "chiavi",
+          "start": 29.687,
+          "end": 29.907
+        },
+        {
+          "text": "private.",
+          "start": 29.948,
+          "end": 30.288
+        }
+      ]
+    },
+    {
+      "start": 31.128,
+      "end": 36.229,
+      "text": "Attenzione: gli hook si possono saltare con git commit no-verify oppure mancare su un nuovo",
+      "words": [
+        {
+          "text": "Attenzione:",
+          "start": 31.128,
+          "end": 31.608
+        },
+        {
+          "text": "gli",
+          "start": 32.028,
+          "end": 32.148
+        },
+        {
+          "text": "hook",
+          "start": 32.188,
+          "end": 32.368
+        },
+        {
+          "text": "si",
+          "start": 32.448,
+          "end": 32.528
+        },
+        {
+          "text": "possono",
+          "start": 32.548,
+          "end": 32.828
+        },
+        {
+          "text": "saltare",
+          "start": 32.868,
+          "end": 33.228
+        },
+        {
+          "text": "con",
+          "start": 33.308,
+          "end": 33.428
+        },
+        {
+          "text": "git",
+          "start": 33.488,
+          "end": 33.628
+        },
+        {
+          "text": "commit",
+          "start": 33.728,
+          "end": 34.069
+        },
+        {
+          "text": "no-verify",
+          "start": 34.189,
+          "end": 34.729
+        },
+        {
+          "text": "oppure",
+          "start": 34.949,
+          "end": 35.229
+        },
+        {
+          "text": "mancare",
+          "start": 35.349,
+          "end": 35.769
+        },
+        {
+          "text": "su",
+          "start": 35.829,
+          "end": 35.889
+        },
+        {
+          "text": "un",
+          "start": 35.949,
+          "end": 36.009
+        },
+        {
+          "text": "nuovo",
+          "start": 36.029,
+          "end": 36.229
+        }
+      ]
+    },
+    {
+      "start": 36.269,
+      "end": 39.91,
+      "text": "clone; per questo la CI deve sempre ripetere gli stessi controlli.",
+      "words": [
+        {
+          "text": "clone;",
+          "start": 36.269,
+          "end": 36.549
+        },
+        {
+          "text": "per",
+          "start": 37.029,
+          "end": 37.129
+        },
+        {
+          "text": "questo",
+          "start": 37.149,
+          "end": 37.389
+        },
+        {
+          "text": "la",
+          "start": 37.449,
+          "end": 37.509
+        },
+        {
+          "text": "CI",
+          "start": 37.569,
+          "end": 37.889
+        },
+        {
+          "text": "deve",
+          "start": 37.97,
+          "end": 38.13
+        },
+        {
+          "text": "sempre",
+          "start": 38.21,
+          "end": 38.55
+        },
+        {
+          "text": "ripetere",
+          "start": 38.59,
+          "end": 38.97
+        },
+        {
+          "text": "gli",
+          "start": 38.99,
+          "end": 39.11
+        },
+        {
+          "text": "stessi",
+          "start": 39.15,
+          "end": 39.41
+        },
+        {
+          "text": "controlli.",
+          "start": 39.45,
+          "end": 39.91
+        }
+      ]
+    },
+    {
+      "start": 40.83,
+      "end": 42.151,
+      "text": "Come si legge un hook fallito?",
+      "words": [
+        {
+          "text": "Come",
+          "start": 40.83,
+          "end": 40.99
+        },
+        {
+          "text": "si",
+          "start": 41.05,
+          "end": 41.11
+        },
+        {
+          "text": "legge",
+          "start": 41.15,
+          "end": 41.41
+        },
+        {
+          "text": "un",
+          "start": 41.45,
+          "end": 41.53
+        },
+        {
+          "text": "hook",
+          "start": 41.55,
+          "end": 41.69
+        },
+        {
+          "text": "fallito?",
+          "start": 41.75,
+          "end": 42.151
+        }
+      ]
+    },
+    {
+      "start": 42.751,
+      "end": 47.932,
+      "text": "Quando un formatter come ruff-format corregge un file, fa fallire il primo commit segnalando che",
+      "words": [
+        {
+          "text": "Quando",
+          "start": 42.751,
+          "end": 42.971
+        },
+        {
+          "text": "un",
+          "start": 43.011,
+          "end": 43.071
+        },
+        {
+          "text": "formatter",
+          "start": 43.091,
+          "end": 43.551
+        },
+        {
+          "text": "come",
+          "start": 43.611,
+          "end": 43.751
+        },
+        {
+          "text": "ruff-format",
+          "start": 43.891,
+          "end": 44.631
+        },
+        {
+          "text": "corregge",
+          "start": 44.711,
+          "end": 45.051
+        },
+        {
+          "text": "un",
+          "start": 45.091,
+          "end": 45.131
+        },
+        {
+          "text": "file,",
+          "start": 45.191,
+          "end": 45.551
+        },
+        {
+          "text": "fa",
+          "start": 45.871,
+          "end": 45.932
+        },
+        {
+          "text": "fallire",
+          "start": 46.012,
+          "end": 46.312
+        },
+        {
+          "text": "il",
+          "start": 46.352,
+          "end": 46.412
+        },
+        {
+          "text": "primo",
+          "start": 46.472,
+          "end": 46.692
+        },
+        {
+          "text": "commit",
+          "start": 46.732,
+          "end": 47.092
+        },
+        {
+          "text": "segnalando",
+          "start": 47.372,
+          "end": 47.812
+        },
+        {
+          "text": "che",
+          "start": 47.852,
+          "end": 47.932
+        }
+      ]
+    },
+    {
+      "start": 47.992,
+      "end": 51.993,
+      "text": "dei file sono stati modificati: si ispeziona cosa è cambiato con git diff,",
+      "words": [
+        {
+          "text": "dei",
+          "start": 47.992,
+          "end": 48.112
+        },
+        {
+          "text": "file",
+          "start": 48.132,
+          "end": 48.432
+        },
+        {
+          "text": "sono",
+          "start": 48.492,
+          "end": 48.632
+        },
+        {
+          "text": "stati",
+          "start": 48.672,
+          "end": 48.872
+        },
+        {
+          "text": "modificati:",
+          "start": 48.912,
+          "end": 49.452
+        },
+        {
+          "text": "si",
+          "start": 49.993,
+          "end": 50.053
+        },
+        {
+          "text": "ispeziona",
+          "start": 50.113,
+          "end": 50.573
+        },
+        {
+          "text": "cosa",
+          "start": 50.633,
+          "end": 50.813
+        },
+        {
+          "text": "è",
+          "start": 50.833,
+          "end": 50.873
+        },
+        {
+          "text": "cambiato",
+          "start": 50.893,
+          "end": 51.333
+        },
+        {
+          "text": "con",
+          "start": 51.373,
+          "end": 51.513
+        },
+        {
+          "text": "git",
+          "start": 51.573,
+          "end": 51.733
+        },
+        {
+          "text": "diff,",
+          "start": 51.813,
+          "end": 51.993
+        }
+      ]
+    },
+    {
+      "start": 52.473,
+      "end": 55.594,
+      "text": "si aggiungono i file con git add e si ripete git commit,",
+      "words": [
+        {
+          "text": "si",
+          "start": 52.473,
+          "end": 52.533
+        },
+        {
+          "text": "aggiungono",
+          "start": 52.573,
+          "end": 52.973
+        },
+        {
+          "text": "i",
+          "start": 53.013,
+          "end": 53.053
+        },
+        {
+          "text": "file",
+          "start": 53.073,
+          "end": 53.373
+        },
+        {
+          "text": "con",
+          "start": 53.413,
+          "end": 53.553
+        },
+        {
+          "text": "git",
+          "start": 53.613,
+          "end": 53.793
+        },
+        {
+          "text": "add",
+          "start": 53.873,
+          "end": 54.014
+        },
+        {
+          "text": "e",
+          "start": 54.454,
+          "end": 54.494
+        },
+        {
+          "text": "si",
+          "start": 54.554,
+          "end": 54.634
+        },
+        {
+          "text": "ripete",
+          "start": 54.694,
+          "end": 54.974
+        },
+        {
+          "text": "git",
+          "start": 55.034,
+          "end": 55.174
+        },
+        {
+          "text": "commit,",
+          "start": 55.254,
+          "end": 55.594
+        }
+      ]
+    },
+    {
+      "start": 55.874,
+      "end": 56.694,
+      "text": "e il secondo passa.",
+      "words": [
+        {
+          "text": "e",
+          "start": 55.874,
+          "end": 55.914
+        },
+        {
+          "text": "il",
+          "start": 55.954,
+          "end": 56.034
+        },
+        {
+          "text": "secondo",
+          "start": 56.054,
+          "end": 56.354
+        },
+        {
+          "text": "passa.",
+          "start": 56.394,
+          "end": 56.694
+        }
+      ]
+    },
+    {
+      "start": 57.574,
+      "end": 59.635,
+      "text": "Alla prima attivazione attenzione a due trappole.",
+      "words": [
+        {
+          "text": "Alla",
+          "start": 57.574,
+          "end": 57.734
+        },
+        {
+          "text": "prima",
+          "start": 57.754,
+          "end": 57.915
+        },
+        {
+          "text": "attivazione",
+          "start": 57.955,
+          "end": 58.475
+        },
+        {
+          "text": "attenzione",
+          "start": 58.535,
+          "end": 58.935
+        },
+        {
+          "text": "a",
+          "start": 58.975,
+          "end": 59.015
+        },
+        {
+          "text": "due",
+          "start": 59.055,
+          "end": 59.195
+        },
+        {
+          "text": "trappole.",
+          "start": 59.235,
+          "end": 59.635
+        }
+      ]
+    },
+    {
+      "start": 60.255,
+      "end": 65.016,
+      "text": "Prima: la riformattazione di massa su un progetto mai formattato — va committata da sola",
+      "words": [
+        {
+          "text": "Prima:",
+          "start": 60.255,
+          "end": 60.495
+        },
+        {
+          "text": "la",
+          "start": 60.815,
+          "end": 60.895
+        },
+        {
+          "text": "riformattazione",
+          "start": 60.955,
+          "end": 61.655
+        },
+        {
+          "text": "di",
+          "start": 61.695,
+          "end": 61.755
+        },
+        {
+          "text": "massa",
+          "start": 61.795,
+          "end": 62.056
+        },
+        {
+          "text": "su",
+          "start": 62.116,
+          "end": 62.156
+        },
+        {
+          "text": "un",
+          "start": 62.216,
+          "end": 62.256
+        },
+        {
+          "text": "progetto",
+          "start": 62.296,
+          "end": 62.676
+        },
+        {
+          "text": "mai",
+          "start": 62.756,
+          "end": 62.896
+        },
+        {
+          "text": "formattato",
+          "start": 62.936,
+          "end": 63.496
+        },
+        {
+          "text": "—",
+          "start": 63.496,
+          "end": 63.646
+        },
+        {
+          "text": "va",
+          "start": 63.896,
+          "end": 63.976
+        },
+        {
+          "text": "committata",
+          "start": 64.096,
+          "end": 64.616
+        },
+        {
+          "text": "da",
+          "start": 64.656,
+          "end": 64.716
+        },
+        {
+          "text": "sola",
+          "start": 64.776,
+          "end": 65.016
+        }
+      ]
+    },
+    {
+      "start": 65.116,
+      "end": 68.297,
+      "text": "prima della nuova feature, così il diff resta piccolo e leggibile.",
+      "words": [
+        {
+          "text": "prima",
+          "start": 65.116,
+          "end": 65.376
+        },
+        {
+          "text": "della",
+          "start": 65.436,
+          "end": 65.596
+        },
+        {
+          "text": "nuova",
+          "start": 65.616,
+          "end": 65.836
+        },
+        {
+          "text": "feature,",
+          "start": 65.897,
+          "end": 66.237
+        },
+        {
+          "text": "così",
+          "start": 66.477,
+          "end": 66.657
+        },
+        {
+          "text": "il",
+          "start": 66.737,
+          "end": 66.797
+        },
+        {
+          "text": "diff",
+          "start": 66.857,
+          "end": 67.037
+        },
+        {
+          "text": "resta",
+          "start": 67.177,
+          "end": 67.377
+        },
+        {
+          "text": "piccolo",
+          "start": 67.437,
+          "end": 67.737
+        },
+        {
+          "text": "e",
+          "start": 67.777,
+          "end": 67.81700000000001
+        },
+        {
+          "text": "leggibile.",
+          "start": 67.837,
+          "end": 68.297
+        }
+      ]
+    },
+    {
+      "start": 69.157,
+      "end": 74.459,
+      "text": "Seconda: versioni che divergono tra pip e la rev nell'hook — fissate la stessa versione",
+      "words": [
+        {
+          "text": "Seconda:",
+          "start": 69.157,
+          "end": 69.517
+        },
+        {
+          "text": "versioni",
+          "start": 69.857,
+          "end": 70.298
+        },
+        {
+          "text": "che",
+          "start": 70.358,
+          "end": 70.418
+        },
+        {
+          "text": "divergono",
+          "start": 70.458,
+          "end": 70.898
+        },
+        {
+          "text": "tra",
+          "start": 70.958,
+          "end": 71.058
+        },
+        {
+          "text": "pip",
+          "start": 71.178,
+          "end": 71.418
+        },
+        {
+          "text": "e",
+          "start": 71.658,
+          "end": 71.69800000000001
+        },
+        {
+          "text": "la",
+          "start": 71.758,
+          "end": 71.818
+        },
+        {
+          "text": "rev",
+          "start": 71.898,
+          "end": 72.118
+        },
+        {
+          "text": "nell'hook",
+          "start": 72.238,
+          "end": 72.618
+        },
+        {
+          "text": "—",
+          "start": 72.618,
+          "end": 72.768
+        },
+        {
+          "text": "fissate",
+          "start": 73.258,
+          "end": 73.678
+        },
+        {
+          "text": "la",
+          "start": 73.738,
+          "end": 73.778
+        },
+        {
+          "text": "stessa",
+          "start": 73.818,
+          "end": 74.059
+        },
+        {
+          "text": "versione",
+          "start": 74.099,
+          "end": 74.459
+        }
+      ]
+    },
+    {
+      "start": 74.519,
+      "end": 76.219,
+      "text": "ovunque e verificatela in CI.",
+      "words": [
+        {
+          "text": "ovunque",
+          "start": 74.519,
+          "end": 74.879
+        },
+        {
+          "text": "e",
+          "start": 75.059,
+          "end": 75.099
+        },
+        {
+          "text": "verificatela",
+          "start": 75.159,
+          "end": 75.779
+        },
+        {
+          "text": "in",
+          "start": 75.819,
+          "end": 75.85900000000001
+        },
+        {
+          "text": "CI.",
+          "start": 75.919,
+          "end": 76.219
+        }
+      ]
+    },
+    {
+      "start": 76.999,
+      "end": 79.5,
+      "text": "Diff piccoli da rivedere, risultati riproducibili.",
+      "words": [
+        {
+          "text": "Diff",
+          "start": 76.999,
+          "end": 77.199
+        },
+        {
+          "text": "piccoli",
+          "start": 77.339,
+          "end": 77.659
+        },
+        {
+          "text": "da",
+          "start": 77.699,
+          "end": 77.759
+        },
+        {
+          "text": "rivedere,",
+          "start": 77.779,
+          "end": 78.16
+        },
+        {
+          "text": "risultati",
+          "start": 78.38,
+          "end": 78.84
+        },
+        {
+          "text": "riproducibili.",
+          "start": 78.88,
+          "end": 79.5
+        }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,7 @@ ridisegnate (TikZ), le informazioni organizzative e le immagini decorative delle
 | `ASE_Appunti_v6.pdf` | 2026-11-14 | aggiunte le lezioni 10–14: Kubernetes (cap. 10), nuova Parte IV con testing, DevOps, sicurezza e privacy, sicurezza dei microservizi (cap. 11–14) |
 | `ASE_Appunti_v7.pdf` | 2026-11-14 | Parte IV "Dal monolite alla produzione" con i cap. 9–14 (programma del secondo parziale); capitoli 1–8 di nuovo identici alla v5 |
 | `ASE_Appunti_v8.pdf` | 2026-11-25 | aggiunta la lezione 15 (capitolo 15, Quantum Software Engineering) in coda alla Parte IV |
+| `ASE_Appunti_v9.pdf` | 2026-11-28 | aggiunta la teoria del laboratorio 13 (capitolo 16, agenti AI e qualità del codice) |
 
 Il numero di versione sta in `versione.tex` ed è scritto in copertina. `build.sh` produce
 `ASE_Appunti_v<N>.pdf` e non tocca i PDF precedenti: per una nuova versione si aumenta il numero.
@@ -23,7 +24,7 @@ Il numero di versione sta in `versione.tex` ed è scritto in copertina. `build.s
 ## Contenuto della cartella
 
 - `main.tex`, `preambolo.tex`, `lingua.tex`, `macro.tex`, `versione.tex` — documento, stile, lingua, simboli del corso.
-- `capitoli/` — un file per capitolo (00 guida, poi 01–15).
+- `capitoli/` — un file per capitolo (00 guida, poi 01–16).
 - `fonti/` — testo estratto dalle slide (`*.md`) e `inventario.md` (cosa deve comparire negli appunti). Le immagini
   delle pagine non si conservano (escluse da git con `.gitignore`): servono solo mentre si scrive un capitolo e si
   rigenerano dai PDF, dalla cartella del progetto, con
@@ -60,4 +61,5 @@ Il numero di versione sta in `versione.tex` ed è scritto in copertina. `build.s
 | 13 Sicurezza e privacy | Lezione 13 (Security and Privacy) |
 | 14 Sicurezza dei microservizi | Lezione 14 (Security and microservices) |
 | 15 Quantum Software Engineering | Lezione 15 (Quantum Software Engineering 101) |
+| 16 Agenti AI e qualità del codice | Laboratorio 13 (AI Agents and Code Quality), solo la teoria |
 | — (esclusa) | Lezione 1 (Course introduction: organizzazione del corso) |

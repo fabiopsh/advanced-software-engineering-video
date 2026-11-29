@@ -1,0 +1,726 @@
+{
+  "lesson_id": "16-agenti",
+  "chapter": 16,
+  "part": "Parte IV · Dal monolite alla produzione",
+  "title": "Agenti AI e qualità del codice",
+  "voice_config": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice_name": "Ludo",
+    "style": "chiaro, didattico, calmo e preciso, stile lezione universitaria di ingegneria del software"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "section": "16.1 · Quadro d'insieme e agenti AI",
+      "title": "Flusso di lavoro con un agente e ciclo Plan-Act-Observe-Iterate",
+      "tts_text": "Benvenuti al sedicesimo capitolo: agenti AI e qualità del codice. Un agente AI scrive codice e lancia comandi da solo, ma non conosce le convenzioni del progetto e può sbagliare. [pause:0.5] Per questo agente, controlli locali e continuous integration lavorano insieme in cinque passi: AGENTS.md fornisce regole e comandi; persona e agente scrivono il codice; i controlli locali pre-commit danno un riscontro veloce a ogni commit; la CI ripete tutto su una macchina pulita con test e analisi; infine una persona rivede la pull request e decide. [pause:0.5] Ogni pezzo copre ciò che gli altri non coprono: l'AI genera, gli strumenti verificano, gli ingegneri decidono. [pause:0.6] Che differenza c'è tra un chatbot e un agente AI? A differenza di un chatbot, un agente lavora verso un obiettivo in un ciclo continuo di quattro fasi: plan, per scegliere i passi; act, per modificare file e lanciare comandi; observe, per leggere i risultati; e iterate, per correggere e ricominciare. [pause:0.5] Le fasi act e observe sono quelle in cui l'harness esegue comandi reali, come linter e test, se l'agente li conosce. Ricordate sempre: la persona resta responsabile, approva le modifiche, legge il diff e giudica il risultato.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">16.1 · Quadro d'insieme &amp; Agenti AI</div>\n  <h2 class=\"slide-title\">Dal flusso in 5 passi al ciclo di un agente AI</h2>\n  <div id=\"s1\" class=\"svg-panel cue-hidden\">\n    <svg viewBox=\"0 0 680 120\" class=\"diagram-svg\" aria-label=\"Flusso di lavoro in 5 passi\">\n      <defs>\n        <marker id=\"arr16a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n          <path d=\"M0 1 L9 5 L0 9 z\" fill=\"var(--green)\"/>\n        </marker>\n      </defs>\n      <g id=\"wf-1\">\n        <rect x=\"8\" y=\"20\" width=\"112\" height=\"56\" rx=\"8\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/>\n        <text x=\"64\" y=\"44\" text-anchor=\"middle\" class=\"svg-math-sm\">AGENTS.md</text>\n        <text x=\"64\" y=\"62\" text-anchor=\"middle\" class=\"svg-caption\">regole e comandi</text>\n      </g>\n      <line x1=\"120\" y1=\"48\" x2=\"142\" y2=\"48\" stroke=\"var(--green)\" stroke-width=\"1.8\" marker-end=\"url(#arr16a)\"/>\n      <g id=\"wf-2\">\n        <rect x=\"146\" y=\"20\" width=\"112\" height=\"56\" rx=\"8\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/>\n        <text x=\"202\" y=\"44\" text-anchor=\"middle\" class=\"svg-math-sm\">Persona + agente</text>\n        <text x=\"202\" y=\"62\" text-anchor=\"middle\" class=\"svg-caption\">scrivono codice</text>\n      </g>\n      <line x1=\"258\" y1=\"48\" x2=\"280\" y2=\"48\" stroke=\"var(--green)\" stroke-width=\"1.8\" marker-end=\"url(#arr16a)\"/>\n      <g id=\"wf-3\">\n        <rect x=\"284\" y=\"20\" width=\"112\" height=\"56\" rx=\"8\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/>\n        <text x=\"340\" y=\"44\" text-anchor=\"middle\" class=\"svg-math-sm\">Controlli locali</text>\n        <text x=\"340\" y=\"62\" text-anchor=\"middle\" class=\"svg-caption\">pre-commit</text>\n      </g>\n      <line x1=\"396\" y1=\"48\" x2=\"418\" y2=\"48\" stroke=\"var(--green)\" stroke-width=\"1.8\" marker-end=\"url(#arr16a)\"/>\n      <g id=\"wf-4\">\n        <rect x=\"422\" y=\"20\" width=\"112\" height=\"56\" rx=\"8\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/>\n        <text x=\"478\" y=\"44\" text-anchor=\"middle\" class=\"svg-math-sm\">CI</text>\n        <text x=\"478\" y=\"62\" text-anchor=\"middle\" class=\"svg-caption\">lint, test, analisi</text>\n      </g>\n      <line x1=\"534\" y1=\"48\" x2=\"556\" y2=\"48\" stroke=\"var(--green)\" stroke-width=\"1.8\" marker-end=\"url(#arr16a)\"/>\n      <g id=\"wf-5\">\n        <rect x=\"560\" y=\"20\" width=\"112\" height=\"56\" rx=\"8\" fill=\"var(--orange-soft, rgba(217,119,6,0.14))\" stroke=\"var(--orange)\" stroke-width=\"1.8\"/>\n        <text x=\"616\" y=\"44\" text-anchor=\"middle\" class=\"svg-math-sm\">Pull request</text>\n        <text x=\"616\" y=\"62\" text-anchor=\"middle\" class=\"svg-caption\">revisione umana</text>\n      </g>\n      <text x=\"340\" y=\"104\" text-anchor=\"middle\" class=\"svg-tick\">Principio chiave: l'AI genera, gli strumenti verificano, gli ingegneri decidono.</text>\n    </svg>\n  </div>\n  <div id=\"s2\" class=\"split-visual cue-hidden\">\n    <div class=\"svg-panel\">\n      <svg viewBox=\"0 0 380 140\" class=\"diagram-svg\" aria-label=\"Ciclo Plan Act Observe Iterate\">\n        <defs>\n          <marker id=\"arr16b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n            <path d=\"M0 1 L9 5 L0 9 z\" fill=\"var(--green)\"/>\n          </marker>\n        </defs>\n        <g id=\"cy-plan\">\n          <rect x=\"8\" y=\"18\" width=\"78\" height=\"52\" rx=\"7\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/>\n          <text x=\"47\" y=\"41\" text-anchor=\"middle\" class=\"svg-math-sm\">PLAN</text>\n          <text x=\"47\" y=\"58\" text-anchor=\"middle\" class=\"svg-caption\">sceglie passi</text>\n        </g>\n        <line x1=\"86\" y1=\"44\" x2=\"102\" y2=\"44\" stroke=\"var(--green)\" stroke-width=\"1.6\" marker-end=\"url(#arr16b)\"/>\n        <g id=\"cy-act\">\n          <rect x=\"104\" y=\"18\" width=\"78\" height=\"52\" rx=\"7\" fill=\"var(--orange-soft, rgba(217,119,6,0.14))\" stroke=\"var(--orange)\" stroke-width=\"1.8\"/>\n          <text x=\"143\" y=\"41\" text-anchor=\"middle\" class=\"svg-math-sm\">ACT</text>\n          <text x=\"143\" y=\"58\" text-anchor=\"middle\" class=\"svg-caption\">modifica/esegue</text>\n        </g>\n        <line x1=\"182\" y1=\"44\" x2=\"198\" y2=\"44\" stroke=\"var(--green)\" stroke-width=\"1.6\" marker-end=\"url(#arr16b)\"/>\n        <g id=\"cy-obs\">\n          <rect x=\"200\" y=\"18\" width=\"78\" height=\"52\" rx=\"7\" fill=\"var(--orange-soft, rgba(217,119,6,0.14))\" stroke=\"var(--orange)\" stroke-width=\"1.8\"/>\n          <text x=\"239\" y=\"41\" text-anchor=\"middle\" class=\"svg-math-sm\">OBSERVE</text>\n          <text x=\"239\" y=\"58\" text-anchor=\"middle\" class=\"svg-caption\">legge risultati</text>\n        </g>\n        <line x1=\"278\" y1=\"44\" x2=\"294\" y2=\"44\" stroke=\"var(--green)\" stroke-width=\"1.6\" marker-end=\"url(#arr16b)\"/>\n        <g id=\"cy-it\">\n          <rect x=\"296\" y=\"18\" width=\"78\" height=\"52\" rx=\"7\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/>\n          <text x=\"335\" y=\"41\" text-anchor=\"middle\" class=\"svg-math-sm\">ITERATE</text>\n          <text x=\"335\" y=\"58\" text-anchor=\"middle\" class=\"svg-caption\">corregge</text>\n        </g>\n        <path d=\"M335 70 L335 104 L47 104 L47 74\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.6\" marker-end=\"url(#arr16b)\"/>\n        <text x=\"191\" y=\"126\" text-anchor=\"middle\" class=\"svg-caption\">In arancio: fasi eseguite dall'harness (linter, test, comandi)</text>\n      </svg>\n    </div>\n    <div class=\"formula-col\">\n      <div id=\"b-agt\" class=\"box box-def\">\n        <div class=\"box-label\">Agente AI vs Chatbot</div>\n        <p>Un agente lavora verso un <strong>obiettivo</strong>: pianifica, modifica file, lancia comandi e itera sui risultati.</p>\n      </div>\n      <div id=\"b-resp\" class=\"box box-warn\">\n        <div class=\"box-label\">Attenzione · Responsabilità umana</div>\n        <p>Anche con un agente, è la <strong>persona</strong> che approva le modifiche, legge il <em>diff</em> e giudica il risultato.</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 4.1,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Un agente AI scrive codice"
+        },
+        {
+          "at": 18.46,
+          "action": "highlight",
+          "target": "#wf-1",
+          "duration": 3.06,
+          "anchor": "AGENTS.md fornisce regole"
+        },
+        {
+          "at": 21.64,
+          "action": "highlight",
+          "target": "#wf-2",
+          "duration": 2.52,
+          "anchor": "persona e agente scrivono"
+        },
+        {
+          "at": 24.28,
+          "action": "highlight",
+          "target": "#wf-3",
+          "duration": 4,
+          "anchor": "i controlli locali pre-commit"
+        },
+        {
+          "at": 28.96,
+          "action": "highlight",
+          "target": "#wf-4",
+          "duration": 4.06,
+          "anchor": "la CI ripete tutto"
+        },
+        {
+          "at": 33.14,
+          "action": "highlight",
+          "target": "#wf-5",
+          "duration": 7,
+          "anchor": "infine una persona rivede"
+        },
+        {
+          "at": 44.31,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Che differenza c'è tra un chatbot"
+        },
+        {
+          "at": 47.97,
+          "action": "highlight",
+          "target": "#b-agt",
+          "duration": 5,
+          "anchor": "A differenza di un chatbot"
+        },
+        {
+          "at": 53.23,
+          "action": "highlight",
+          "target": "#cy-plan",
+          "duration": 2.02,
+          "anchor": "plan, per scegliere i passi"
+        },
+        {
+          "at": 55.37,
+          "action": "highlight",
+          "target": "#cy-act",
+          "duration": 2.92,
+          "anchor": "act, per modificare file"
+        },
+        {
+          "at": 58.41,
+          "action": "highlight",
+          "target": "#cy-obs",
+          "duration": 2.4,
+          "anchor": "observe, per leggere i risultati"
+        },
+        {
+          "at": 60.93,
+          "action": "highlight",
+          "target": "#cy-it",
+          "duration": 3,
+          "anchor": "iterate, per correggere"
+        },
+        {
+          "at": 71.07,
+          "action": "highlight",
+          "target": "#b-resp",
+          "duration": 8,
+          "anchor": "Ricordate sempre: la persona resta"
+        }
+      ],
+      "audio_file": "audio/scene-01.wav",
+      "subtitle_file": "subtitles/scene-01.json",
+      "duration_sec": 77.62
+    },
+    {
+      "id": "scene-02",
+      "section": "16.2 · L'harness",
+      "title": "Modello, harness e progetto: tools, context e permissions",
+      "tts_text": "Chi collega davvero il modello linguistico ai file del progetto? L'harness. L'harness è il programma che esegue il ciclo attorno al modello: il modello ragiona e scrive testo e codice, ma non tocca mai direttamente il progetto; l'harness invece agisce su file, terminale e Git. [pause:0.5] Il principio da ricordare è netto: il modello propone, l'harness agisce entro i limiti stabiliti. Esempi di harness sono Copilot in modalità Agent in VS Code, Codex, Claude Code e Gemini CLI: l'idea è identica, cambiano menu, strumenti e file. [pause:0.6] L'harness controlla tre leve: tools, cioè gli strumenti concessi per leggere, cercare, modificare file o lanciare comandi; context, ovvero prompt dell'utente, file letti e istruzioni come AGENTS.md; e permissions, che stabiliscono cosa l'agente fa da solo e cosa richiede approvazione umana. [pause:0.5] A ogni richiesta l'harness segue cinque passi: riceve il prompt, costruisce il contesto, chiama il modello, esegue le tool call previa approvazione dove serve, restituisce i risultati e ripete fino a completamento. [pause:0.5] Da qui discendono quattro conseguenze pratiche: lo stesso modello in harness diversi si comporta diversamente; esistono formati propri oltre ad AGENTS.md, come copilot-instructions.md e CLAUDE.md; un custom agent è solo una configurazione di strumenti e istruzioni dell'harness; e se l'agente ignora una regola si verifica se il file è nel contesto, se ha lo strumento e se l'azione è stata approvata.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">16.2 · Architettura dell'Harness</div>\n  <h2 class=\"slide-title\">Il modello propone; l'harness agisce entro limiti stabiliti</h2>\n  <div id=\"s1\" class=\"svg-panel cue-hidden\">\n    <svg viewBox=\"0 0 640 128\" class=\"diagram-svg\" aria-label=\"Model Harness Progetto\">\n      <defs>\n        <marker id=\"arr16h\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n          <path d=\"M0 1 L9 5 L0 9 z\" fill=\"var(--green)\"/>\n        </marker>\n      </defs>\n      <g id=\"h-mod\">\n        <rect x=\"20\" y=\"18\" width=\"164\" height=\"64\" rx=\"10\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/>\n        <text x=\"102\" y=\"46\" text-anchor=\"middle\" class=\"svg-math\">Model</text>\n        <text x=\"102\" y=\"66\" text-anchor=\"middle\" class=\"svg-caption\">ragiona, scrive testo e codice</text>\n      </g>\n      <line x1=\"190\" y1=\"50\" x2=\"232\" y2=\"50\" stroke=\"var(--green)\" stroke-width=\"2\" marker-start=\"url(#arr16h)\" marker-end=\"url(#arr16h)\"/>\n      <g id=\"h-mid\">\n        <rect x=\"238\" y=\"14\" width=\"164\" height=\"72\" rx=\"10\" fill=\"var(--orange-soft, rgba(217,119,6,0.14))\" stroke=\"var(--orange)\" stroke-width=\"2\"/>\n        <text x=\"320\" y=\"44\" text-anchor=\"middle\" class=\"svg-math\">Harness</text>\n        <text x=\"320\" y=\"64\" text-anchor=\"middle\" class=\"svg-caption\">esegue il ciclo</text>\n        <text x=\"320\" y=\"108\" text-anchor=\"middle\" class=\"svg-tick\">tools · context · permissions</text>\n      </g>\n      <line x1=\"408\" y1=\"50\" x2=\"450\" y2=\"50\" stroke=\"var(--green)\" stroke-width=\"2\" marker-start=\"url(#arr16h)\" marker-end=\"url(#arr16h)\"/>\n      <g id=\"h-proj\">\n        <rect x=\"456\" y=\"18\" width=\"164\" height=\"64\" rx=\"10\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/>\n        <text x=\"538\" y=\"46\" text-anchor=\"middle\" class=\"svg-math\">Progetto</text>\n        <text x=\"538\" y=\"66\" text-anchor=\"middle\" class=\"svg-caption\">file, terminale, Git</text>\n      </g>\n    </svg>\n  </div>\n  <div id=\"s2\" class=\"grid-2 cue-hidden\">\n    <div id=\"h-algo\" class=\"box box-algo\">\n      <div class=\"box-label\">Ciclo dell'harness a ogni richiesta</div>\n      <ol class=\"algo-list\">\n        <li id=\"ha-1\">Riceve il prompt dell'utente.</li>\n        <li id=\"ha-2\">Costruisce il <strong>contesto</strong> (prompt, <code>AGENTS.md</code>, file, elenco tools).</li>\n        <li id=\"ha-3\">Chiama il modello.</li>\n        <li id=\"ha-4\">Esegue le <strong>tool call</strong> (dopo approvazione dove serve).</li>\n        <li id=\"ha-5\">Restituisce i risultati al modello e ripete fino a fine compito.</li>\n      </ol>\n    </div>\n    <div id=\"h-cons\" class=\"box box-primary\">\n      <div class=\"box-label\">4 conseguenze pratiche (Copilot, Codex, Claude Code, Gemini CLI)</div>\n      <ul class=\"clean-list\">\n        <li id=\"hc-1\"><strong>Stesso modello, harness diverso</strong> → comportamento diverso.</li>\n        <li id=\"hc-2\"><strong>File istruzioni</strong>: <code>AGENTS.md</code> (aperto), <code>.github/copilot-instructions.md</code>, <code>CLAUDE.md</code>.</li>\n        <li id=\"hc-3\"><strong>Custom agent</strong> = impostazione dell'harness (tools + istruzioni).</li>\n        <li id=\"hc-4\"><strong>Regola ignorata?</strong> Controlla: nel contesto? Ha lo strumento? Approvata?</li>\n      </ul>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 3.86,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "L'harness è il programma"
+        },
+        {
+          "at": 8.64,
+          "action": "highlight",
+          "target": "#h-mod",
+          "duration": 4.46,
+          "anchor": "il modello ragiona e scrive"
+        },
+        {
+          "at": 13.22,
+          "action": "highlight",
+          "target": "#h-proj",
+          "duration": 3.76,
+          "anchor": "l'harness invece agisce su file"
+        },
+        {
+          "at": 17.1,
+          "action": "highlight",
+          "target": "#h-mid",
+          "duration": 18,
+          "anchor": "Il principio da ricordare è netto"
+        },
+        {
+          "at": 54.29,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "A ogni richiesta l'harness segue"
+        },
+        {
+          "at": 54.29,
+          "action": "highlight",
+          "target": "#h-algo",
+          "duration": 13,
+          "anchor": "A ogni richiesta l'harness segue"
+        },
+        {
+          "at": 70.49,
+          "action": "highlight",
+          "target": "#hc-1",
+          "duration": 3.06,
+          "anchor": "lo stesso modello in harness"
+        },
+        {
+          "at": 73.67,
+          "action": "highlight",
+          "target": "#hc-2",
+          "duration": 5,
+          "anchor": "esistono formati propri oltre"
+        },
+        {
+          "at": 81.09,
+          "action": "highlight",
+          "target": "#hc-3",
+          "duration": 4.8,
+          "anchor": "un custom agent è solo"
+        },
+        {
+          "at": 86.03,
+          "action": "highlight",
+          "target": "#hc-4",
+          "duration": 8,
+          "anchor": "se l'agente ignora una regola"
+        }
+      ],
+      "audio_file": "audio/scene-02.wav",
+      "subtitle_file": "subtitles/scene-02.json",
+      "duration_sec": 92.68
+    },
+    {
+      "id": "scene-03",
+      "section": "16.3 · I guardrail",
+      "title": "Tre tipi di guardrail: guidare, limitare e verificare",
+      "tts_text": "Come impediamo a un agente di rompere il repository o introdurre bug silenziosi? Con i guardrail. Un guardrail è un meccanismo che guida, limita o controlla ciò che fa un agente. [pause:0.5] Esistono tre tipi distinti di guardrail, progettati per lavorare insieme perché ciascuno compensa i limiti degli altri. [pause:0.5] Il primo tipo sono le istruzioni, come il file AGENTS.md: spiegano le regole del progetto e guidano le scelte dell'agente. Il loro limite intrinseco è che sono testo: possono essere fraintese o ignorate dal modello. [pause:0.6] Il secondo tipo sono i limiti dell'harness, cioè strumenti e approvazioni: decidono quali strumenti l'agente possiede davvero e possono chiedere l'approvazione umana prima di azioni rischiose. Il loro limite è che dipendono dal particolare harness usato e dalle sue impostazioni. [pause:0.6] Il terzo tipo sono i controlli automatici: linter, test e continuous integration. Eseguono comandi espliciti, producono una prova oggettiva di riuscita o fallimento e fanno rispettare in modo deterministico le proprietà che il team sceglie. [pause:0.5] Riassumendo in una frase fondamentale per l'esame: le istruzioni guidano, l'harness limita, e linter, test e CI verificano.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">16.3 · Guardrail per agenti AI</div>\n  <h2 class=\"slide-title\">Tre livelli complementari: guidare, limitare, verificare</h2>\n  <div id=\"s1\" class=\"metrics-row cue-hidden\">\n    <div id=\"gr-1\" class=\"metric\">\n      <div class=\"metric-val\">Guidano</div>\n      <div class=\"metric-lbl\">Istruzioni (<code>AGENTS.md</code>)</div>\n    </div>\n    <div id=\"gr-2\" class=\"metric\">\n      <div class=\"metric-val\">Limitano</div>\n      <div class=\"metric-lbl\">Limiti dell'harness (tools &amp; permessi)</div>\n    </div>\n    <div id=\"gr-3\" class=\"metric metric-accent\">\n      <div class=\"metric-val\">Verificano</div>\n      <div class=\"metric-lbl\">Controlli automatici (linter, test, CI)</div>\n    </div>\n  </div>\n  <table id=\"s2\" class=\"acad-table cue-hidden\">\n    <thead>\n      <tr><th>Dimensione</th><th>Istruzioni (<code>AGENTS.md</code>)</th><th>Limiti dell'harness</th><th>Controlli automatici</th></tr>\n    </thead>\n    <tbody>\n      <tr id=\"gt-1\"><td><strong>Meccanismo</strong></td><td>Spiegano le regole del progetto</td><td>Decidono quali strumenti ha l'agente</td><td>Eseguono comandi espliciti</td></tr>\n      <tr id=\"gt-2\"><td><strong>Effetto</strong></td><td>Guidano le scelte dell'agente</td><td>Chiedono approvazione per azioni rischiose</td><td>Producono prova di riuscita o fallimento</td></tr>\n      <tr id=\"gt-3\"><td><strong>Limite / Forza</strong></td><td>Possono essere fraintese o ignorate</td><td>Dipendono dall'harness e dalle impostazioni</td><td>Fanno rispettare le proprietà scelte</td></tr>\n    </tbody>\n  </table>\n  <div id=\"s3\" class=\"box box-idea cue-hidden\">\n    <div class=\"box-label\">Idea chiave</div>\n    <p>Le istruzioni <strong>guidano</strong>, l'harness <strong>limita</strong>, linter, test e CI <strong>verificano</strong>.</p>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 4.1,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Un guardrail è un meccanismo"
+        },
+        {
+          "at": 12.96,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Esistono tre tipi distinti"
+        },
+        {
+          "at": 20.72,
+          "action": "highlight",
+          "target": "#gr-1",
+          "duration": 11.5,
+          "anchor": "Il primo tipo sono le istruzioni"
+        },
+        {
+          "at": 34.88,
+          "action": "highlight",
+          "target": "#gr-2",
+          "duration": 4.63,
+          "anchor": "Il secondo tipo sono i limiti"
+        },
+        {
+          "at": 39.63,
+          "action": "highlight",
+          "target": "#gt-1",
+          "duration": 11.19
+        },
+        {
+          "at": 50.94,
+          "action": "highlight",
+          "target": "#gr-3",
+          "duration": 5.37,
+          "anchor": "Il terzo tipo sono i controlli"
+        },
+        {
+          "at": 56.43,
+          "action": "highlight",
+          "target": "#gt-2",
+          "duration": 5.44
+        },
+        {
+          "at": 61.97,
+          "action": "highlight",
+          "target": "#gt-3",
+          "duration": 2.83
+        },
+        {
+          "at": 65.36,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Riassumendo in una frase fondamentale"
+        },
+        {
+          "at": 68.14,
+          "action": "highlight",
+          "target": "#s3",
+          "duration": 8,
+          "anchor": "le istruzioni guidano, l'harness limita"
+        }
+      ],
+      "audio_file": "audio/scene-03.wav",
+      "subtitle_file": "subtitles/scene-03.json",
+      "duration_sec": 73.71
+    },
+    {
+      "id": "scene-04",
+      "section": "16.4 · AGENTS.md e prompt riutilizzabili",
+      "title": "Struttura di AGENTS.md e pattern di prompting sicuro",
+      "tts_text": "Un repository ha sempre convenzioni che il modello non può indovinare. AGENTS.md è un file Markdown nella radice del repository che documenta regole, architettura e comandi di verifica, caricato dall'harness nel contesto. [pause:0.5] Attenzione: le istruzioni sono contesto riutilizzabile, non un controllo di qualità automatico, e bisogna sempre verificare che il proprio harness le legga davvero. [pause:0.6] Il file si articola in tre sezioni. Context spiega cos'è il progetto, le tecnologie, dove stanno servizi, test e il threat model. Rules dichiara cosa non deve mai rompersi — come contratti HTTP, autenticazione quattrocentouno, ruoli quattrocentotré, validazione input, token, TLS, segreti, file env, chiavi private e test esistenti — e cosa chiedere prima, come aggiungere una dipendenza. Validate before finishing elenca i comandi esatti da lanciare dalla radice, come ruff check, ruff format check e pytest: se un comando non funziona dalla radice, l'agente non lo eseguirà. Tenetelo breve, specifico e vero: un agente crede a ogni riga. [pause:0.6] Per lavorare bene si usano tre prompt riutilizzabili: primo, pianificare in sola lettura elencando file, servizi e test senza modificare nulla; secondo, realizzare un passo del piano con i test lasciando intatti contratti e sicurezza ed eseguendo linter e test; terzo, far rivedere il diff in sola lettura cercando bug, test mancanti e modifiche non pertinenti.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">16.4 · Istruzioni al progetto &amp; Prompting</div>\n  <h2 class=\"slide-title\">AGENTS.md: breve, specifico e vero — più 3 prompt riutilizzabili</h2>\n  <div id=\"s1\" class=\"grid-2 cue-hidden\">\n    <div id=\"ag-struct\" class=\"box box-def\">\n      <div class=\"box-label\">Le 3 parti di <code>AGENTS.md</code> (radice repo)</div>\n      <ul class=\"clean-list\">\n        <li id=\"ag-1\"><strong>Context</strong>: tecnologie (es. Python 3.12, Flask, pytest, Docker), servizi, <code>tests/</code>, <code>THREAT_MODEL.md</code>.</li>\n        <li id=\"ag-2\"><strong>Rules</strong>: piccoli diff, chiedi prima di dipendenze; mai rompere contratti HTTP, 401/403, validazione, token/TLS, <code>secrets/</code>/<code>.env</code> o test.</li>\n        <li id=\"ag-3\"><strong>Validate before finishing</strong>: comandi esatti dalla radice (<code>ruff check .</code>, <code>ruff format --check .</code>, <code>pytest</code>).</li>\n      </ul>\n    </div>\n    <div id=\"ag-prompts\" class=\"box box-primary\">\n      <div class=\"box-label\">3 prompt riutilizzabili</div>\n      <ol class=\"algo-list\">\n        <li id=\"pr-1\"><strong>Pianificare (sola lettura)</strong>: ispeziona il repo, elenca file, servizi e test da cambiare, <em>senza modificare nulla</em>.</li>\n        <li id=\"pr-2\"><strong>Realizzare un passo</strong>: implementa passo 1 con test, preserva contratti e sicurezza, esegui linter/test e mostra output.</li>\n        <li id=\"pr-3\"><strong>Rivedere (sola lettura)</strong>: controlla il diff per bug, test mancanti e modifiche non pertinenti senza editare.</li>\n      </ol>\n    </div>\n  </div>\n  <div id=\"s2\" class=\"box box-warn cue-hidden\">\n    <div class=\"box-label\">Attenzione · Contesto ≠ Controllo</div>\n    <p><code>AGENTS.md</code> è <strong>contesto riutilizzabile</strong>, non un controllo automatico. Verifica che l'harness lo legga: un agente crede a ogni riga, quindi tienilo <strong>breve, specifico e vero</strong>.</p>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 4.1,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "AGENTS.md è un file Markdown"
+        },
+        {
+          "at": 15.88,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Attenzione: le istruzioni sono contesto"
+        },
+        {
+          "at": 15.88,
+          "action": "highlight",
+          "target": "#s2",
+          "duration": 8.5,
+          "anchor": "Attenzione: le istruzioni sono contesto"
+        },
+        {
+          "at": 28.67,
+          "action": "highlight",
+          "target": "#ag-1",
+          "duration": 6,
+          "anchor": "Context spiega cos'è il progetto"
+        },
+        {
+          "at": 35.91,
+          "action": "highlight",
+          "target": "#ag-2",
+          "duration": 15,
+          "anchor": "Rules dichiara cosa non deve"
+        },
+        {
+          "at": 53.97,
+          "action": "highlight",
+          "target": "#ag-3",
+          "duration": 14,
+          "anchor": "Validate before finishing elenca"
+        },
+        {
+          "at": 74.58,
+          "action": "highlight",
+          "target": "#pr-1",
+          "duration": 6.68,
+          "anchor": "primo, pianificare in sola lettura"
+        },
+        {
+          "at": 81.38,
+          "action": "highlight",
+          "target": "#pr-2",
+          "duration": 7.44,
+          "anchor": "secondo, realizzare un passo"
+        },
+        {
+          "at": 88.94,
+          "action": "highlight",
+          "target": "#pr-3",
+          "duration": 8,
+          "anchor": "terzo, far rivedere il diff"
+        }
+      ],
+      "audio_file": "audio/scene-04.wav",
+      "subtitle_file": "subtitles/scene-04.json",
+      "duration_sec": 95.71
+    },
+    {
+      "id": "scene-05",
+      "section": "16.5 · Linter, analisi statica e Ruff",
+      "title": "Leggere il codice senza eseguirlo: Ruff e diagnostica F401",
+      "tts_text": "Passiamo ai controlli automatici sul codice sorgente. Un linter legge il codice senza eseguirlo e segnala probabili bug, codice inutilizzato e problemi di stile. [pause:0.5] Anche l'analisi statica più profonda non esegue il programma, ma il confine tra le due famiglie è chiaro: un linter cerca stile, codice inutilizzato ed errori comuni su un file alla volta, ed è velocissimo a ogni salvataggio o commit — esempi sono Ruff, Flake8, Pylint e Bandit. L'analisi statica più profonda cerca flussi di dati, errori di tipo e vulnerabilità tra funzioni e file diversi, è più lenta e gira tipicamente in CI — come CodeQL, Semgrep e mypy. [pause:0.6] In Python spicca Ruff, un linter e formatter velocissimo scritto in Rust, con due comandi: ruff check per il lint, capace di correggere automaticamente molti errori, e ruff format per riscrivere il codice in uno stile unico. Il grande vantaggio è un'unica configurazione in pyproject.toml condivisa da sviluppatori, agenti AI e CI. [pause:0.6] Vediamo come si legge una segnalazione reale di Ruff su un import inutilizzato di os: example punto py uno otto indica file, riga e colonna; F quattrocentouno è il codice della regola da consultare nella documentazione; l'asterisco tra parentesi quadre avvisa che l'errore è correggibile in automatico con l'opzione fix; e il testo finale spiega il problema a parole.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">16.5 · Analisi statica &amp; Ruff</div>\n  <h2 class=\"slide-title\">Linter vs analisi statica profonda e anatomia di Ruff</h2>\n  <table id=\"s1\" class=\"acad-table cue-hidden\">\n    <thead>\n      <tr><th>Aspetto</th><th>Linter</th><th>Analisi statica più profonda</th></tr>\n    </thead>\n    <tbody>\n      <tr id=\"lt-1\"><td><strong>Cosa cerca</strong></td><td>Stile, codice inutilizzato, errori comuni</td><td>Flussi di dati, errori di tipo, vulnerabilità</td></tr>\n      <tr id=\"lt-2\"><td><strong>Portata &amp; velocità</strong></td><td>Un file alla volta · velocissimo (salvataggio/commit)</td><td>Tra funzioni e file · più lenta (spesso in CI)</td></tr>\n      <tr id=\"lt-3\"><td><strong>Esempi</strong></td><td><code>Ruff</code>, Flake8, Pylint, Bandit</td><td>CodeQL, Semgrep, mypy</td></tr>\n    </tbody>\n  </table>\n  <div id=\"s2\" class=\"grid-2 cue-hidden\">\n    <div id=\"rf-box\" class=\"box box-primary\">\n      <div class=\"box-label\">Ruff (Python, scritto in Rust)</div>\n      <ul class=\"clean-list\">\n        <li id=\"rf-1\"><code>ruff check</code> (<em>lint</em>): import inutilizzati, probabili bug, auto-fix con <code>--fix</code>.</li>\n        <li id=\"rf-2\"><code>ruff format</code> (<em>format</em>): stile unico e coerente.</li>\n        <li id=\"rf-3\"><strong>Configurazione unica</strong> in <code>pyproject.toml</code> per dev, agenti AI e CI.</li>\n      </ul>\n    </div>\n    <div id=\"rf-ex\" class=\"box box-algo\">\n      <div class=\"box-label\">Leggere una segnalazione di Ruff</div>\n      <p style=\"font-family:var(--font-mono);font-size:0.78rem;margin-bottom:6px;\"><code>example.py:1:8: F401 [*] `os` imported but unused</code></p>\n      <ol class=\"algo-list\">\n        <li id=\"re-1\"><code>example.py:1:8</code> → file, riga e colonna.</li>\n        <li id=\"re-2\"><code>F401</code> → codice regola (documentazione Ruff).</li>\n        <li id=\"re-3\"><code>[*]</code> → auto-correggibile con <code>--fix</code>.</li>\n        <li id=\"re-4\">Messaggio a parole: <code>os</code> importato ma non usato.</li>\n      </ol>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 4.04,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Un linter legge il codice"
+        },
+        {
+          "at": 17.3,
+          "action": "highlight",
+          "target": "#lt-1",
+          "duration": 3.94,
+          "anchor": "un linter cerca stile"
+        },
+        {
+          "at": 21.36,
+          "action": "highlight",
+          "target": "#lt-2",
+          "duration": 4.34,
+          "anchor": "su un file alla volta"
+        },
+        {
+          "at": 25.82,
+          "action": "highlight",
+          "target": "#lt-3",
+          "duration": 9.5,
+          "anchor": "esempi sono Ruff, Flake8"
+        },
+        {
+          "at": 43.98,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "In Python spicca Ruff"
+        },
+        {
+          "at": 43.98,
+          "action": "highlight",
+          "target": "#rf-box",
+          "duration": 17,
+          "anchor": "In Python spicca Ruff"
+        },
+        {
+          "at": 70.87,
+          "action": "highlight",
+          "target": "#re-1",
+          "duration": 5,
+          "anchor": "example punto py uno otto"
+        },
+        {
+          "at": 77.59,
+          "action": "highlight",
+          "target": "#re-2",
+          "duration": 4.2,
+          "anchor": "F quattrocentouno è il codice"
+        },
+        {
+          "at": 82.15,
+          "action": "highlight",
+          "target": "#re-3",
+          "duration": 5.3,
+          "anchor": "l'asterisco tra parentesi quadre"
+        },
+        {
+          "at": 87.57,
+          "action": "highlight",
+          "target": "#re-4",
+          "duration": 5,
+          "anchor": "il testo finale spiega"
+        }
+      ],
+      "audio_file": "audio/scene-05.wav",
+      "subtitle_file": "subtitles/scene-05.json",
+      "duration_sec": 89.79
+    },
+    {
+      "id": "scene-06",
+      "section": "16.6 · Controlli a ogni commit: pre-commit",
+      "title": "Hook locali, gestione di un hook fallito e due trappole iniziali",
+      "tts_text": "Come rendiamo automatici questi controlli prima ancora di fare push? Con gli hook e pre-commit. Un hook è un meccanismo che avvia automaticamente un'azione su un evento specifico, come git commit. [pause:0.5] pre-commit esegue gli hook a ogni git commit, prima che il commit venga creato: se tutti passano il commit nasce, se anche uno fallisce il commit viene bloccato. Un hook può lanciare linter, formatter, test o controlli di sicurezza come detect-private-key per bloccare chiavi private. [pause:0.5] Attenzione: gli hook si possono saltare con git commit no-verify oppure mancare su un nuovo clone; per questo la CI deve sempre ripetere gli stessi controlli. [pause:0.6] Come si legge un hook fallito? Quando un formatter come ruff-format corregge un file, fa fallire il primo commit segnalando che dei file sono stati modificati: si ispeziona cosa è cambiato con git diff, si aggiungono i file con git add e si ripete git commit, e il secondo passa. [pause:0.6] Alla prima attivazione attenzione a due trappole. Prima: la riformattazione di massa su un progetto mai formattato — va committata da sola prima della nuova feature, così il diff resta piccolo e leggibile. Seconda: versioni che divergono tra pip e la rev nell'hook — fissate la stessa versione ovunque e verificatela in CI. Diff piccoli da rivedere, risultati riproducibili.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">16.6 · Hook &amp; pre-commit</div>\n  <h2 class=\"slide-title\">Controlli prima del commit e due trappole alla prima esecuzione</h2>\n  <div id=\"s1\" class=\"svg-panel cue-hidden\">\n    <svg viewBox=\"0 0 640 120\" class=\"diagram-svg\" aria-label=\"Flusso pre-commit\">\n      <defs>\n        <marker id=\"arr16p\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n          <path d=\"M0 1 L9 5 L0 9 z\" fill=\"var(--ink-soft)\"/>\n        </marker>\n        <marker id=\"arr16ok\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n          <path d=\"M0 1 L9 5 L0 9 z\" fill=\"var(--green)\"/>\n        </marker>\n        <marker id=\"arr16ko\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n          <path d=\"M0 1 L9 5 L0 9 z\" fill=\"var(--red)\"/>\n        </marker>\n      </defs>\n      <rect x=\"18\" y=\"36\" width=\"108\" height=\"44\" rx=\"7\" fill=\"var(--bg-surface)\" stroke=\"var(--border-strong)\" stroke-width=\"1.6\"/>\n      <text x=\"72\" y=\"63\" text-anchor=\"middle\" class=\"svg-math-sm\">git add</text>\n      <line x1=\"126\" y1=\"58\" x2=\"164\" y2=\"58\" stroke=\"var(--ink-soft)\" stroke-width=\"1.8\" marker-end=\"url(#arr16p)\"/>\n      <rect x=\"168\" y=\"36\" width=\"118\" height=\"44\" rx=\"7\" fill=\"var(--bg-surface)\" stroke=\"var(--border-strong)\" stroke-width=\"1.6\"/>\n      <text x=\"227\" y=\"63\" text-anchor=\"middle\" class=\"svg-math-sm\">git commit</text>\n      <line x1=\"286\" y1=\"58\" x2=\"324\" y2=\"58\" stroke=\"var(--ink-soft)\" stroke-width=\"1.8\" marker-end=\"url(#arr16p)\"/>\n      <g id=\"pc-hook\">\n        <rect x=\"328\" y=\"30\" width=\"126\" height=\"56\" rx=\"8\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/>\n        <text x=\"391\" y=\"53\" text-anchor=\"middle\" class=\"svg-math-sm\">hook pre-commit</text>\n        <text x=\"391\" y=\"71\" text-anchor=\"middle\" class=\"svg-caption\">lint · format · keys</text>\n      </g>\n      <line x1=\"454\" y1=\"48\" x2=\"504\" y2=\"28\" stroke=\"var(--green)\" stroke-width=\"2\" marker-end=\"url(#arr16ok)\"/>\n      <text x=\"475\" y=\"29\" class=\"svg-caption\">pass</text>\n      <rect x=\"508\" y=\"10\" width=\"118\" height=\"36\" rx=\"7\" fill=\"var(--green-soft, rgba(21,128,61,0.12))\" stroke=\"var(--green)\" stroke-width=\"1.8\"/>\n      <text x=\"567\" y=\"33\" text-anchor=\"middle\" class=\"svg-tick\">commit creato</text>\n      <line x1=\"454\" y1=\"68\" x2=\"504\" y2=\"88\" stroke=\"var(--red)\" stroke-width=\"2\" marker-end=\"url(#arr16ko)\"/>\n      <text x=\"475\" y=\"96\" class=\"svg-caption\">fail</text>\n      <rect x=\"508\" y=\"72\" width=\"118\" height=\"36\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--red)\" stroke-width=\"1.8\"/>\n      <text x=\"567\" y=\"95\" text-anchor=\"middle\" class=\"svg-tick\">commit bloccato</text>\n    </svg>\n  </div>\n  <div id=\"s2\" class=\"grid-2 cue-hidden\">\n    <div id=\"pc-fail\" class=\"box box-warn\">\n      <div class=\"box-label\">Hook fallito &amp; bypass</div>\n      <ul class=\"clean-list\">\n        <li id=\"pf-1\"><strong>Bypass</strong>: <code>--no-verify</code> o hook non installato → la CI deve ripetere i controlli.</li>\n        <li id=\"pf-2\"><strong>Formatter modifica file</strong>: il 1° commit fallisce → <code>git diff</code> → <code>git add</code> → 2° commit passa.</li>\n      </ul>\n    </div>\n    <div id=\"pc-traps\" class=\"box box-primary\">\n      <div class=\"box-label\">2 trappole alla prima esecuzione</div>\n      <ul class=\"clean-list\">\n        <li id=\"pt-1\"><strong>Riformattazione di massa</strong>: committala <em>da sola</em> prima della feature (diff piccoli).</li>\n        <li id=\"pt-2\"><strong>Versioni divergenti</strong>: stessa versione ovunque (<code>rev: v0.17.3</code> e <code>ruff==0.17.3</code>), verificabile in CI.</li>\n      </ul>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 4.14,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Con gli hook e pre-commit"
+        },
+        {
+          "at": 12.4,
+          "action": "highlight",
+          "target": "#pc-hook",
+          "duration": 14,
+          "anchor": "pre-commit esegue gli hook"
+        },
+        {
+          "at": 31.01,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Attenzione: gli hook si possono"
+        },
+        {
+          "at": 31.01,
+          "action": "highlight",
+          "target": "#pf-1",
+          "duration": 9.5,
+          "anchor": "Attenzione: gli hook si possono"
+        },
+        {
+          "at": 40.71,
+          "action": "highlight",
+          "target": "#pf-2",
+          "duration": 15,
+          "anchor": "Come si legge un hook fallito"
+        },
+        {
+          "at": 60.14,
+          "action": "highlight",
+          "target": "#pt-1",
+          "duration": 8.78,
+          "anchor": "Prima: la riformattazione di massa"
+        },
+        {
+          "at": 69.04,
+          "action": "highlight",
+          "target": "#pt-2",
+          "duration": 14,
+          "anchor": "Seconda: versioni che divergono"
+        }
+      ],
+      "audio_file": "audio/scene-06.wav",
+      "subtitle_file": "subtitles/scene-06.json",
+      "duration_sec": 79.75
+    },
+    {
+      "id": "scene-07",
+      "section": "16.7 · Dai controlli locali alla CI",
+      "title": "pre-commit vs CI e la mappa di chi controlla che cosa",
+      "tts_text": "Perché eseguire gli stessi controlli sia in locale sia nella continuous integration? Cambiano chi li può saltare e quanto ci si può fidare. [pause:0.5] pre-commit gira al git commit sulla propria macchina, si può saltare con no-verify, esegue solo controlli veloci come linter, formato e chiavi, e dà riscontro in pochi secondi a chi scrive. La CI gira dopo il push o sulla pull request su una macchina pulita, non si può saltare se resa obbligatoria per il merge, esegue anche controlli lenti come test, test API e analisi di sicurezza con Bandit, pip-audit e trivy, e fornisce le prove su cui decide il team. [pause:0.5] In una frase: pre-commit serve alla velocità, la CI serve alla fiducia. [pause:0.6] Vediamo la mappa esatta di chi controlla che cosa: Ruff controlla stile, import inutilizzati e regole; pre-commit esegue gli hook al commit e in CI; pytest verifica gli unit test e Bruno testa le richieste HTTP sull'applicazione intera; Bandit, pip-audit e trivy cercano debolezze note in codice, librerie e immagini; GitHub Actions esegue tutto su un runner indipendente; infine la persona giudica il significato della modifica — è davvero ciò che era stato chiesto ed è sicura? [pause:0.5] Attenzione: una CI tutta verde non dimostra che il software sia corretto, e la pull request verde è una prova dei job CI, mai della risposta dell'agente.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">16.7 · Velocità vs Fiducia</div>\n  <h2 class=\"slide-title\">pre-commit serve alla velocità, la CI serve alla fiducia</h2>\n  <table id=\"s1\" class=\"acad-table cue-hidden\">\n    <thead>\n      <tr><th>Dimensione</th><th><code>pre-commit</code> (locale)</th><th>CI dopo il push (es. GitHub Actions)</th></tr>\n    </thead>\n    <tbody>\n      <tr id=\"ci-1\"><td><strong>Quando / dove</strong></td><td>A <code>git commit</code>, sulla propria macchina</td><td>Dopo <code>git push</code> o su PR, su macchina pulita</td></tr>\n      <tr id=\"ci-2\"><td><strong>Saltabile?</strong></td><td>Sì (<code>--no-verify</code>, hook non installato)</td><td>No, se obbligatoria per il merge</td></tr>\n      <tr id=\"ci-3\"><td><strong>Cosa esegue &amp; scopo</strong></td><td>Controlli veloci (lint, format, chiavi) → <strong>velocità</strong></td><td>Anche test, API, Bandit/pip-audit/trivy → <strong>fiducia</strong></td></tr>\n    </tbody>\n  </table>\n  <div id=\"s2\" class=\"grid-2 cue-hidden\">\n    <div id=\"ci-map\" class=\"box box-algo\">\n      <div class=\"box-label\">Chi controlla che cosa</div>\n      <ul class=\"clean-list\">\n        <li id=\"cm-1\"><strong>Ruff &amp; pre-commit</strong>: stile, import, hook locali e in CI.</li>\n        <li id=\"cm-2\"><strong>pytest &amp; Bruno</strong>: unit test e richieste HTTP end-to-end.</li>\n        <li id=\"cm-3\"><strong>Bandit, pip-audit, trivy</strong>: debolezze di codice, librerie e immagini.</li>\n        <li id=\"cm-4\"><strong>GitHub Actions &amp; Persona</strong>: runner indipendente + giudizio umano sul <em>significato</em>.</li>\n      </ul>\n    </div>\n    <div id=\"ci-warn\" class=\"box box-warn\">\n      <div class=\"box-label\">Attenzione · Tutto verde ≠ Correttezza</div>\n      <p>Una <strong>CI tutta verde non dimostra che il software sia corretto</strong>. Inoltre una PR verde è una prova prodotta dai job della CI, <em>non</em> dall'affermazione dell'agente.</p>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 2.3,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "sia in locale sia nella continuous"
+        },
+        {
+          "at": 9.56,
+          "action": "highlight",
+          "target": "#ci-1",
+          "duration": 3.36,
+          "anchor": "pre-commit gira al git commit"
+        },
+        {
+          "at": 13.04,
+          "action": "highlight",
+          "target": "#ci-2",
+          "duration": 9,
+          "anchor": "si può saltare con no-verify"
+        },
+        {
+          "at": 30.4,
+          "action": "highlight",
+          "target": "#ci-3",
+          "duration": 4.4,
+          "anchor": "esegue anche controlli lenti"
+        },
+        {
+          "at": 45.29,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Vediamo la mappa esatta"
+        },
+        {
+          "at": 48.55,
+          "action": "highlight",
+          "target": "#cm-1",
+          "duration": 6,
+          "anchor": "Ruff controlla stile"
+        },
+        {
+          "at": 56.23,
+          "action": "highlight",
+          "target": "#cm-2",
+          "duration": 6.2,
+          "anchor": "pytest verifica gli unit test"
+        },
+        {
+          "at": 62.55,
+          "action": "highlight",
+          "target": "#cm-3",
+          "duration": 5.68,
+          "anchor": "Bandit, pip-audit e trivy cercano"
+        },
+        {
+          "at": 68.35,
+          "action": "highlight",
+          "target": "#cm-4",
+          "duration": 9.66,
+          "anchor": "GitHub Actions esegue tutto"
+        },
+        {
+          "at": 78.13,
+          "action": "highlight",
+          "target": "#ci-warn",
+          "duration": 12,
+          "anchor": "Attenzione: una CI tutta verde"
+        }
+      ],
+      "audio_file": "audio/scene-07.wav",
+      "subtitle_file": "subtitles/scene-07.json",
+      "duration_sec": 86.97
+    },
+    {
+      "id": "scene-08",
+      "section": "16.8 · CI rossa, caso reale e Threat Model",
+      "title": "Unit test verdi ma PR rossa, casi limite e aggiornamento del Threat Model",
+      "tts_text": "Cosa fare quando la CI diventa rossa? Si apre il job fallito, poi il passo, e si legge il log partendo sempre dal primo errore, non solo dall'ultima riga. [pause:0.5] Quell'output va incollato direttamente nel prompt per l'agente chiedendo: spiega la causa probabile prima di modificare, fai la modifica più piccola che soddisfa il requisito, non indebolire né cancellare il test, riesegui linter e test. Poi si rivede il diff e si rifà push. [pause:0.6] Un esempio concreto mostra perché gli unit test verdi non bastano: aggiungiamo la moltiplicazione in un'app a microservizi, toccando quattro posti — gateway, calcolo, storico e contratti API. Prima si scrivono i test, che al primo push sono giustamente rossi. Poi l'agente implementa la feature: unit test e linter diventano verdi, ma il test dell'applicazione intera fallisce con errore cinquecentodue dal gateway! Il servizio di storico ha un proprio elenco di operazioni e rifiuta la moltiplicazione, ma negli unit test era sostituito da un mock. Basta una riga nello storico più uno unit test dedicato, e tutto passa. [pause:0.6] Inoltre un test sui casi limite scova un bug preesistente: un intero di quattrocento cifre è valido in Python, ma math punto isfinite solleva OverflowError facendo rispondere il gateway cinquecento invece di quattrocento. Un job verde non è una pull request verde: nella PR scrivete sempre cosa ha cambiato l'agente e cosa avete verificato di persona. [pause:0.5] Infine, quando un agente entra nel progetto va aggiornato il threat model: l'agente è un nuovo soggetto che legge file e lancia comandi.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">16.8 · Debugging CI &amp; Sicurezza</div>\n  <h2 class=\"slide-title\">Quando la CI è rossa: caso moltiplicazione e Threat Model</h2>\n  <div id=\"s1\" class=\"grid-2 cue-hidden\">\n    <div id=\"cr-fix\" class=\"box box-def\">\n      <div class=\"box-label\">Procedura su CI rossa</div>\n      <ol class=\"algo-list\">\n        <li id=\"cf-1\">Apri job → passo → leggi <strong>il primo errore</strong> nel log.</li>\n        <li id=\"cf-2\">Incolla nel prompt: <em>spiega la causa prima di editare, modifica minima, mai indebolire/cancellare il test, riesegui lint e test</em>.</li>\n        <li id=\"cf-3\">Rivedi il diff, fai push e verifica il nuovo run CI.</li>\n      </ol>\n    </div>\n    <div id=\"cr-ex\" class=\"box box-primary\">\n      <div class=\"box-label\">Esempio · Unit verdi, PR rossa (moltiplicazione)</div>\n      <ul class=\"clean-list\">\n        <li id=\"ce-1\">Tocca 4 punti: <strong>gateway</strong>, <strong>calcolo</strong>, <strong>storico</strong>, <strong>contratti API</strong>.</li>\n        <li id=\"ce-2\">Unit + lint verdi, ma test E2E fallisce con <strong>502</strong>: lo <em>storico</em> (mockato negli unit!) rifiuta l'operazione → fix 1 riga + test.</li>\n        <li id=\"ce-3\"><strong>Caso limite</strong>: intero da 400 cifre → <code>math.isfinite</code> dà <code>OverflowError</code> (500 invece di 400).</li>\n      </ul>\n    </div>\n  </div>\n  <div id=\"s2\" class=\"box box-warn cue-hidden\">\n    <div class=\"box-label\">Un job verde ≠ PR verde &amp; Threat Model</div>\n    <p>Nella descrizione PR indica cosa ha cambiato l'agente e cosa hai verificato di persona. Quando un agente entra nel progetto, aggiorna sempre il <strong>threat model</strong>: è un nuovo soggetto che legge file e lancia comandi.</p>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 3.46,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Si apre il job fallito"
+        },
+        {
+          "at": 3.46,
+          "action": "highlight",
+          "target": "#cf-1",
+          "duration": 6.5,
+          "anchor": "Si apre il job fallito"
+        },
+        {
+          "at": 11.5,
+          "action": "highlight",
+          "target": "#cf-2",
+          "duration": 13,
+          "anchor": "Quell'output va incollato direttamente"
+        },
+        {
+          "at": 26.92,
+          "action": "highlight",
+          "target": "#cf-3",
+          "duration": 2.76,
+          "anchor": "Poi si rivede il diff"
+        },
+        {
+          "at": 29.8,
+          "action": "highlight",
+          "target": "#ce-1",
+          "duration": 11,
+          "anchor": "Un esempio concreto mostra"
+        },
+        {
+          "at": 46.61,
+          "action": "highlight",
+          "target": "#ce-2",
+          "duration": 19,
+          "anchor": "Poi l'agente implementa la feature"
+        },
+        {
+          "at": 68.81,
+          "action": "highlight",
+          "target": "#ce-3",
+          "duration": 13,
+          "anchor": "Inoltre un test sui casi limite"
+        },
+        {
+          "at": 83.07,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Un job verde non è una pull"
+        },
+        {
+          "at": 83.07,
+          "action": "highlight",
+          "target": "#s2",
+          "duration": 18,
+          "anchor": "Un job verde non è una pull"
+        }
+      ],
+      "audio_file": "audio/scene-08.wav",
+      "subtitle_file": "subtitles/scene-08.json",
+      "duration_sec": 98.9
+    },
+    {
+      "id": "scene-09",
+      "section": "16.9 · Riepilogo e autoverifica",
+      "title": "Punti chiave del capitolo e domande d'esame",
+      "tts_text": "Chiudiamo questo capitolo conclusivo fissando i sei punti chiave per l'esame. [pause:0.5] Primo: un agente AI pianifica, agisce, osserva e itera; l'harness esegue il ciclo attorno al modello e controlla strumenti, contesto e permessi — il modello propone, l'harness agisce. [pause:0.5] Secondo: esistono tre tipi di guardrail complementari — le istruzioni guidano, i limiti dell'harness limitano, i controlli automatici verificano. [pause:0.5] Terzo: AGENTS.md raccoglie contesto, regole e comandi di validazione; va tenuto breve, specifico e vero, ed è contesto riutilizzabile, non un controllo di qualità. [pause:0.5] Quarto: un linter analizza il codice senza eseguirlo; Ruff unisce lint e format con un'unica configurazione in pyproject.toml condivisa tra persone, agenti e CI. [pause:0.5] Quinto: pre-commit avvia gli hook prima di ogni commit ma è aggirabile; la riformattazione iniziale va in un commit separato e le versioni degli strumenti vanno allineate ovunque. [pause:0.5] Sesto: la CI ripete i controlli su una macchina pulita con test e analisi — pre-commit serve alla velocità, la CI alla fiducia; tutto verde non prova la correttezza, e la persona giudica il diff e aggiorna il threat model. [pause:0.6] Mettetevi alla prova rispondendo alle undici domande sulla destra.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">16.9 · Riepilogo &amp; Autoverifica</div>\n  <h2 class=\"slide-title\">Punti chiave e domande di verifica</h2>\n  <div class=\"grid-2\">\n    <div class=\"box box-algo\">\n      <div class=\"box-label\">Punti chiave da fissare</div>\n      <ul class=\"clean-list\">\n        <li id=\"s1\" class=\"cue-hidden\"><strong>Agente &amp; Harness</strong>: plan–act–observe–iterate; tools, context, permissions (<em>il modello propone, l'harness agisce</em>).</li>\n        <li id=\"s2\" class=\"cue-hidden\"><strong>3 Guardrail</strong>: istruzioni (guidano), harness (limita), controlli automatici (verificano).</li>\n        <li id=\"s3\" class=\"cue-hidden\"><strong>AGENTS.md</strong>: Context, Rules, Validate. Breve, specifico, vero — è contesto, non un controllo.</li>\n        <li id=\"s4\" class=\"cue-hidden\"><strong>Linter &amp; Ruff</strong>: legge senza eseguire; lint + format con unica config in <code>pyproject.toml</code>.</li>\n        <li id=\"s5\" class=\"cue-hidden\"><strong>pre-commit</strong>: hook prima del commit (saltabili); riformattazione a parte, versioni allineate.</li>\n        <li id=\"s6\" class=\"cue-hidden\"><strong>CI &amp; Persona</strong>: velocità vs fiducia; tutto verde ≠ correttezza; aggiorna il <em>threat model</em>.</li>\n      </ul>\n    </div>\n    <div id=\"s7\" class=\"box box-theorem cue-hidden\">\n      <div class=\"box-label\">Domande di verifica (1–11)</div>\n      <ol class=\"verify-list\" style=\"font-size:0.78rem;gap:2px;\">\n        <li>Chatbot vs agente AI? Descrivi il ciclo dell'agente.</li>\n        <li>Cos'è un harness? Cosa sono tools, context e permissions?</li>\n        <li>Perché lo stesso modello si comporta diversamente in harness diversi?</li>\n        <li>Quali sono i 3 tipi di guardrail e cosa fa ciascuno?</li>\n        <li>Cosa contiene <code>AGENTS.md</code>? Perché non è un controllo di qualità?</li>\n        <li>Differenza tra linter e analisi statica più profonda?</li>\n        <li>Come si legge una segnalazione di Ruff?</li>\n        <li>Cos'è pre-commit? Cosa succede quando un hook modifica file?</li>\n        <li>Quali sono le 2 trappole della prima esecuzione e come evitarle?</li>\n        <li>Perché servono sia pre-commit sia la CI?</li>\n        <li>Perché unit test verdi non bastano? Cosa controlla la persona?</li>\n      </ol>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 4.76,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Primo: un agente AI pianifica"
+        },
+        {
+          "at": 4.84,
+          "action": "highlight",
+          "target": "#s1",
+          "duration": 12.85
+        },
+        {
+          "at": 17.86,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Secondo: esistono tre tipi"
+        },
+        {
+          "at": 17.94,
+          "action": "highlight",
+          "target": "#s2",
+          "duration": 9.48
+        },
+        {
+          "at": 27.59,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Terzo: AGENTS.md raccoglie"
+        },
+        {
+          "at": 27.67,
+          "action": "highlight",
+          "target": "#s3",
+          "duration": 11.47
+        },
+        {
+          "at": 39.31,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Quarto: un linter analizza"
+        },
+        {
+          "at": 39.39,
+          "action": "highlight",
+          "target": "#s4",
+          "duration": 11.73
+        },
+        {
+          "at": 51.29,
+          "action": "show",
+          "target": "#s5",
+          "anchor": "Quinto: pre-commit avvia"
+        },
+        {
+          "at": 51.37,
+          "action": "highlight",
+          "target": "#s5",
+          "duration": 10.9
+        },
+        {
+          "at": 62.44,
+          "action": "show",
+          "target": "#s6",
+          "anchor": "Sesto: la CI ripete"
+        },
+        {
+          "at": 62.52,
+          "action": "highlight",
+          "target": "#s6",
+          "duration": 16.45
+        },
+        {
+          "at": 76.22,
+          "action": "show",
+          "target": "#s7",
+          "anchor": "Mettetevi alla prova rispondendo"
+        }
+      ],
+      "audio_file": "audio/scene-09.wav",
+      "subtitle_file": "subtitles/scene-09.json",
+      "duration_sec": 79.29
+    }
+  ]
+}

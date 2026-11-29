@@ -83,7 +83,7 @@
           "action": "highlight",
           "target": "#m-heal",
           "anchor": "rileva la differenza e avvia",
-          "duration": 5.0
+          "duration": 5
         }
       ],
       "audio_file": "audio/scene-01.wav",

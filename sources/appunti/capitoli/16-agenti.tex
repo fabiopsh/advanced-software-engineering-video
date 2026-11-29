@@ -1,0 +1,471 @@
+\chapter{Agenti AI e qualità del codice}
+\label{cap:agenti}
+
+\begin{inbreve}
+Un agente AI scrive codice e lancia comandi da solo, ma non sa come funziona il progetto e può sbagliare. Il capitolo
+spiega che cos'è un agente, che cos'è l'\emph{harness} che lo esegue e quali \emph{guardrail} lo guidano, lo limitano e
+lo controllano. Poi descrive gli strumenti di controllo: il file di istruzioni \mbox{AGENTS.md}, i linter, i controlli locali
+eseguiti a ogni commit e la continuous integration. Si chiude con il ruolo della persona che rivede il lavoro.
+Presuppone i capitoli~\ref{cap:testing} e~\ref{cap:devops}.
+\end{inbreve}
+
+\section{Il quadro d'insieme}
+\label{sec:agt-quadro}
+
+Un agente AI, i controlli locali e la pipeline di CI/CD lavorano insieme in cinque passi (\figrif{fig:agt-quadro}).
+\begin{description}[leftmargin=0pt, style=unboxed]
+  \item[\mbox{AGENTS.md}.] Un file di regole e comandi dice all'agente come funziona il progetto e come controllare il proprio
+    lavoro (\rif{sec:agt-agentsmd}).
+  \item[Persona e agente.] L'agente, eseguito dal suo harness, scrive il codice e può lanciare da solo i controlli
+    (\rif{sec:agt-agente}).
+  \item[Controlli locali.] Un linter, eseguito a ogni commit, dà un riscontro veloce (\rif{sec:agt-linter},
+    \rif{sec:agt-precommit}).
+  \item[CI.] Gli stessi controlli girano di nuovo su una macchina pulita, insieme ai test e all'analisi del codice
+    (\rif{sec:agt-ci}).
+  \item[Pull request.] Una persona legge le modifiche e le prove prodotte dalla CI, poi decide.
+\end{description}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[b/.style={draw, minimum width=2.15cm, minimum height=1.0cm, font=\footnotesize, align=center, fill=blu!8}]
+\node[b] (a) at (0,0) {AGENTS.md\\{\scriptsize regole e comandi}};
+\node[b] (p) at (2.6,0) {Persona\\+ agente\\{\scriptsize scrivono il codice}};
+\node[b] (l) at (5.2,0) {Controlli locali\\{\scriptsize pre-commit}};
+\node[b] (c) at (7.8,0) {CI\\{\scriptsize lint, test, analisi}};
+\node[b, fill=arancio!20] (r) at (10.4,0) {Pull request\\{\scriptsize revisione umana}};
+\foreach \x/\y in {a/p, p/l, l/c, c/r} \draw[->, thick, verde] (\x) -- (\y);
+\end{tikzpicture}
+\caption{Il flusso di lavoro con un agente. Le istruzioni guidano l'agente, che scrive il codice con la persona; i
+controlli girano prima in locale a ogni commit, poi nella CI; alla fine una persona rivede la pull request. Ogni pezzo
+copre ciò che gli altri non coprono.}
+\label{fig:agt-quadro}
+\end{figure}
+
+\begin{idea}[Ogni pezzo copre ciò che gli altri non coprono]
+\uline{L'AI genera, gli strumenti verificano, gli ingegneri decidono.}
+\end{idea}
+
+\section{Agenti e harness}
+\label{sec:agt-agente}
+
+\subsection{Che cos'è un agente}
+
+\begin{definizione}[Agente AI]
+A differenza di un chatbot, un \termine{agente AI} lavora verso un obiettivo. Pianifica, modifica file, lancia comandi
+e ne legge i risultati, in un ciclo (\figrif{fig:agt-ciclo}):
+\begin{enumerate}
+  \item \textbf{plan}: sceglie i passi;
+  \item \textbf{act}: modifica file, lancia comandi;
+  \item \textbf{observe}: legge i risultati;
+  \item \textbf{iterate}: corregge e ricomincia.
+\end{enumerate}
+\end{definizione}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[b/.style={draw, minimum width=2.1cm, minimum height=0.9cm, font=\small, align=center}]
+\node[b, fill=blu!8] (p) at (0,0) {PLAN\\{\scriptsize sceglie i passi}};
+\node[b, fill=arancio!20] (a) at (3.0,0) {ACT\\{\scriptsize modifica, esegue}};
+\node[b, fill=arancio!20] (o) at (6.0,0) {OBSERVE\\{\scriptsize legge i risultati}};
+\node[b, fill=blu!8] (i) at (9.0,0) {ITERATE\\{\scriptsize corregge}};
+\draw[->, thick, verde] (p) -- (a);
+\draw[->, thick, verde] (a) -- (o);
+\draw[->, thick, verde] (o) -- (i);
+\draw[->, thick, verde] (i.south) -- ++(0,-0.5) -| (p.south);
+\end{tikzpicture}
+\caption{Il ciclo di un agente. Le fasi act e observe (in arancio) sono quelle in cui l'harness esegue i comandi per
+l'agente, per esempio il linter e i test, se l'agente conosce i comandi.}
+\label{fig:agt-ciclo}
+\end{figure}
+
+\begin{attenzione}[La persona resta responsabile]
+Anche con un agente, è la persona che approva le modifiche, guarda le differenze nel codice (il \ingl{diff}) e giudica
+il risultato.
+\end{attenzione}
+
+\subsection{L'harness}
+\label{sec:agt-harness}
+
+\begin{definizione}[Harness]
+L'\termine{harness} è il programma che esegue il ciclo attorno al modello. Il \textbf{modello} ragiona e scrive testo e
+codice. L'harness agisce sul \textbf{progetto}: file, terminale, Git (\figrif{fig:agt-harness}).
+\end{definizione}
+
+L'harness controlla tre cose.
+\begin{description}[leftmargin=0pt, style=unboxed]
+  \item[Tools.] Gli strumenti dell'agente: leggere, cercare, modificare file, lanciare un comando. L'agente può usare
+    solo gli strumenti che l'harness gli dà.
+  \item[Context.] Il contesto: la domanda dell'utente, i file letti e le istruzioni del progetto, come \mbox{AGENTS.md}.
+  \item[Permissions.] I permessi: che cosa l'agente può fare da solo e che cosa richiede l'approvazione dell'utente.
+\end{description}
+\uline{Il modello propone; l'harness agisce, entro i limiti che si sono stabiliti.} Esempi di harness sono Copilot in
+modalità Agent in VS Code, Codex, Claude Code, Gemini CLI: l'idea è la stessa, ma cambiano menu, strumenti e file.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[b/.style={draw, minimum width=2.8cm, minimum height=1.0cm, font=\small, align=center}]
+\node[b, fill=blu!8] (m) at (0,0) {Model\\{\scriptsize ragiona, scrive testo e codice}};
+\node[b, fill=arancio!20] (h) at (4.6,0) {Harness\\{\scriptsize esegue il ciclo}};
+\node[b, fill=blu!8] (p) at (9.2,0) {Progetto\\{\scriptsize file, terminale, Git}};
+\draw[<->, thick, verde] (m) -- (h);
+\draw[<->, thick, verde] (h) -- (p);
+\node[font=\footnotesize, align=center, anchor=north] at (4.6,-0.8) {tools \quad context \quad permissions};
+\end{tikzpicture}
+\caption{Modello, harness e progetto. Il modello non tocca il progetto: le sue richieste passano dall'harness, che
+decide con quali strumenti, con quale contesto e con quali permessi eseguirle.}
+\label{fig:agt-harness}
+\end{figure}
+
+\begin{algoritmo}[Che cosa fa l'harness a ogni richiesta]
+\begin{enumerate}
+  \item Riceve il prompt dell'utente.
+  \item Costruisce il contesto: il prompt, le istruzioni (\mbox{AGENTS.md}), i file letti, l'elenco degli strumenti.
+  \item Chiama il modello.
+  \item Esegue le chiamate agli strumenti che il modello chiede, dopo l'approvazione dell'utente dove serve.
+  \item Restituisce i risultati al modello, e ripete finché il compito è finito.
+\end{enumerate}
+\end{algoritmo}
+
+Ne seguono alcune conseguenze.
+\begin{itemize}
+  \item Stesso modello, harness diverso: strumenti, prompt e permessi diversi, quindi un comportamento diverso.
+  \item Le istruzioni le legge l'harness. \mbox{AGENTS.md} è un formato aperto, letto da molti harness. Alcuni usano anche un
+    proprio file: \texttt{.github/copilot-instructions.md} per Copilot, \texttt{CLAUDE.md} per Claude Code.
+  \item Un \emph{custom agent} è un'impostazione dell'harness: gli strumenti che può usare più delle istruzioni.
+  \item Se l'agente ignora una regola, si controlla: il file è nel suo contesto? L'agente ha lo strumento? L'azione è
+    stata approvata?
+\end{itemize}
+
+\subsection{I guardrail}
+\label{sec:agt-guardrail}
+
+\begin{definizione}[Guardrail]
+Un \termine{guardrail} guida, limita o controlla ciò che fa un agente. Ce ne sono tre tipi, che lavorano insieme
+(\tabrif{tab:agt-guardrail}).
+\end{definizione}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{I tre tipi di guardrail.}
+\label{tab:agt-guardrail}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Istruzioni (\mbox{AGENTS.md}) & Limiti dell'harness (strumenti e approvazioni) & Controlli automatici (linter, test, CI) \\
+\midrule
+spiegano le regole del progetto & decidono quali strumenti ha l'agente & eseguono comandi espliciti \\
+guidano le scelte dell'agente & possono chiedere l'approvazione per le azioni rischiose & producono una prova di
+  riuscita o fallimento \\
+possono essere fraintese o ignorate & dipendono dall'harness e dalle sue impostazioni & fanno rispettare le proprietà
+  che si scelgono \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{idea}[Guidare, limitare, verificare]
+Le istruzioni \emph{guidano}, l'harness \emph{limita}, linter, test e CI \emph{verificano}.
+\end{idea}
+
+\section{Istruzioni per l'agente: AGENTS.md}
+\label{sec:agt-agentsmd}
+
+Un repository ha convenzioni che il modello non può indovinare.
+
+\begin{definizione}[AGENTS.md]
+\termine{AGENTS.md} è un file Markdown nella radice del repository. Dice agli agenti AI come funziona il progetto e
+come controllare il proprio lavoro. Documenta le regole, l'architettura e i comandi da eseguire. L'harness lo legge e lo
+carica nel contesto dell'agente.
+\end{definizione}
+
+\begin{attenzione}[Le istruzioni non sono un controllo]
+Le istruzioni sono contesto riutilizzabile, non un controllo di qualità automatico. Inoltre non tutti gli harness
+leggono il file, o non nello stesso modo: bisogna verificare che lo usino davvero.
+\end{attenzione}
+
+Il file ha tre parti.
+\begin{description}[leftmargin=0pt, style=unboxed]
+  \item[Context.] Che cos'è il progetto, con quali tecnologie, dove stanno i servizi, i test e i contratti.
+  \item[Rules.] Che cosa non deve mai rompersi (contratti, sicurezza, test) e che cosa chiedere prima di farlo (per
+    esempio aggiungere una dipendenza).
+  \item[Validate before finishing.] I comandi esatti che devono passare, da lanciare dalla radice del repository. Se un
+    comando non funziona dalla radice, l'agente non lo eseguirà.
+\end{description}
+\uline{Il file va tenuto breve, specifico e vero: un agente crede a ogni riga.}
+
+\begin{esempio}[Un estratto di AGENTS.md]
+Per un'applicazione a microservizi in Python (un gateway pubblicato, un servizio di autenticazione dietro di esso, tre
+servizi di calcolo):
+\begin{verbatim}
+# Project instructions
+## Context
+- Python 3.12, Flask, pytest, Docker Compose.
+- Tests are in tests/. THREAT_MODEL.md says what is protected.
+## Rules
+- Inspect and plan before editing. Make small, focused changes.
+- Ask before adding a dependency.
+- Preserve the existing HTTP contracts (paths, status codes).
+- Never weaken a security control: authentication (401),
+  roles (403), input validation, tokens, TLS.
+- Never read, print, copy or commit secrets/, .env, private keys.
+- Do not delete, skip or weaken a test to make it pass.
+## Validate before finishing
+    ruff check .
+    ruff format --check .
+    python -m pytest tests/unit -q
+\end{verbatim}
+Le regole sono le protezioni già presenti nell'applicazione, scritte come cose che l'agente non deve disfare. Sono i
+controlli di autenticazione e di ruolo, la validazione dell'input, i segreti (capitolo~\ref{cap:sicurezza-micro}) e i
+test.
+\end{esempio}
+
+\begin{esempio}[Tre prompt riutilizzabili]
+\begin{enumerate}
+  \item \textbf{Pianificare, in sola lettura}: ``ispeziona il repository e proponi un piano per la modifica; elenca ogni
+    file e ogni servizio da cambiare, e i test; non modificare ancora nessun file''. Si legge il piano prima che
+    l'agente modifichi qualcosa.
+  \item \textbf{Realizzare un passo}: ``realizza il passo 1 del piano, con i test; lascia invariati i contratti e i
+    controlli di sicurezza; esegui linter e test e mostrami l'output''.
+  \item \textbf{Rivedere}: ``rivedi il mio diff cercando bug, test mancanti e modifiche non pertinenti; non modificare
+    nessun file''.
+\end{enumerate}
+\end{esempio}
+
+\section{Linter e formatter}
+\label{sec:agt-linter}
+
+\begin{definizione}[Linter]
+Un \termine{linter} legge il codice \emph{senza eseguirlo} e segnala probabili bug, codice inutilizzato e problemi di
+stile.
+\end{definizione}
+
+Anche l'analisi statica più profonda legge il codice senza eseguirlo; il confine tra le due è sfumato
+(\tabrif{tab:agt-linter}).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Linter e analisi statica più profonda.}
+\label{tab:agt-linter}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & Linter & Analisi statica più profonda \\
+\midrule
+Che cosa cerca & stile, codice inutilizzato, errori comuni & flussi di dati, errori di tipo, vulnerabilità \\
+Portata & di solito un file alla volta, per schemi & tra funzioni e file diversi \\
+Velocità & molto veloce: a ogni salvataggio o commit & più lenta: spesso eseguita nella CI \\
+Esempi & Ruff, Flake8, Pylint, Bandit & CodeQL, Semgrep, mypy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Ruff}
+
+\termine{Ruff} è un linter e formatter per Python, molto veloce, scritto in Rust. Ha due comandi:
+\begin{itemize}
+  \item \texttt{ruff check} (\emph{lint}): trova problemi, come import inutilizzati e probabili bug. Alcuni si possono
+    correggere in automatico;
+  \item \texttt{ruff format} (\emph{format}): riscrive il codice in uno stile unico e coerente.
+\end{itemize}
+Il vantaggio è \textbf{un'unica configurazione per tutti}: sviluppatori, agenti AI e CI. La configurazione sta nel file
+\texttt{pyproject.toml}: versione di Python, regole scelte, lunghezza massima delle righe.
+
+\begin{esempio}[Leggere una segnalazione di Ruff]
+Il file \texttt{example.py} importa un modulo che non usa:
+\begin{verbatim}
+import os
+def add(a, b):
+    return a + b
+\end{verbatim}
+\begin{verbatim}
+$ ruff check --output-format concise .
+example.py:1:8: F401 [*] `os` imported but unused
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
+\end{verbatim}
+\begin{enumerate}
+  \item \texttt{example.py:1:8}: file, riga e colonna.
+  \item \texttt{F401}: il codice della regola, da cercare nella documentazione di Ruff.
+  \item \texttt{[*]}: la segnalazione si può correggere in automatico con l'opzione \texttt{--fix}.
+  \item Il messaggio, a parole: \texttt{os} è importato ma non usato.
+\end{enumerate}
+\end{esempio}
+
+\section{Controlli a ogni commit: pre-commit}
+\label{sec:agt-precommit}
+
+\begin{definizione}[Hook e pre-commit]
+Un \termine{hook} è un meccanismo che avvia automaticamente un'azione quando si verifica un evento specifico, per
+esempio un \texttt{git commit} durante il lavoro di un agente. \termine{pre-commit} esegue dei controlli, tramite hook,
+automaticamente a ogni \texttt{git commit}, \emph{prima} che il commit venga creato (\figrif{fig:agt-precommit}).
+\end{definizione}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[b/.style={draw, minimum width=1.9cm, minimum height=0.8cm, font=\small, align=center}]
+\node[b] (a) at (0,0) {git add};
+\node[b] (c) at (2.8,0) {git commit};
+\node[b, fill=blu!8] (h) at (5.6,0) {hook\\{\scriptsize pre-commit}};
+\node[b, draw=verde, thick, minimum width=2.6cm] (ok) at (9.2,0.9) {commit creato};
+\node[b, draw=rosso, thick, minimum width=2.6cm] (ko) at (9.2,-0.9) {commit bloccato};
+\draw[->, thick] (a) -- (c);
+\draw[->, thick] (c) -- (h);
+\draw[->, thick, verde] (h.east) -- node[above, sloped, font=\scriptsize] {pass} (ok.west);
+\draw[->, thick, rosso] (h.east) -- node[below, sloped, font=\scriptsize] {fail} (ko.west);
+\end{tikzpicture}
+\caption{pre-commit. Al comando \texttt{git commit} partono gli hook: se passano tutti il commit viene creato,
+altrimenti è bloccato.}
+\label{fig:agt-precommit}
+\end{figure}
+
+Un hook può eseguire qualsiasi comando: linter, formatter, perfino i test. Per esempio un hook
+\emph{detect-private-key} impedisce che una chiave privata finisca nel repository.
+
+\begin{attenzione}[Gli hook si possono saltare]
+Un hook si salta con \texttt{git commit --no-verify}, oppure non è installato su un clone. Per questo la CI deve
+ripetere gli stessi controlli (\rif{sec:agt-ci}).
+\end{attenzione}
+
+\subsection{Leggere un hook fallito}
+
+Un hook che \emph{corregge} i file, come il formatter, fa fallire il primo commit: ha modificato dei file, quindi il
+commit non viene creato. Si guarda che cosa ha cambiato con \texttt{git diff}, si aggiungono i file con \texttt{git add}
+e si fa di nuovo il commit: il secondo passa.
+\begin{verbatim}
+$ git commit -m "Add local quality checks"
+ruff check..............................Passed
+ruff format.............................Failed
+- hook id: ruff-format
+- files were modified by this hook
+1 file reformatted
+\end{verbatim}
+
+\subsection{Due trappole alla prima esecuzione}
+
+\begin{description}[leftmargin=0pt, style=unboxed]
+  \item[La riformattazione di massa.] Attivare il formatter in un progetto mai formattato può riscrivere molti file in
+    una volta. Si fa il commit della riformattazione \emph{da sola}, prima della nuova feature (per esempio
+    \texttt{git commit -m "Apply Ruff formatting"}). Così il diff della feature resta piccolo e leggibile.
+  \item[Le versioni che divergono.] La versione installata con \texttt{pip install ruff} e quella indicata nell'hook
+    (\texttt{rev}) possono essere diverse: allora controlli locali e CI danno risposte diverse. Si usa la stessa
+    versione ovunque, per esempio \texttt{rev: v0.17.3} nell'hook e \texttt{ruff==0.17.3} tra le dipendenze di
+    sviluppo. La CI può anche verificare che le due versioni coincidano.
+\end{description}
+\uline{Diff piccoli da rivedere, risultati riproducibili.}
+
+\section{Dai controlli locali alla CI}
+\label{sec:agt-ci}
+
+La continuous integration (\rif{sec:devops-ci}) esegue i controlli automaticamente su una macchina pulita, a ogni push
+e a ogni pull request, per esempio con GitHub Actions. Ripete i controlli locali e aggiunge il resto: i test e
+l'analisi. Gli stessi controlli girano quindi in due posti; cambiano chi li può saltare e quanto ci si può fidare
+(\tabrif{tab:agt-precommit-ci}).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{pre-commit e CI a confronto.}
+\label{tab:agt-precommit-ci}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & pre-commit & CI dopo il push \\
+\midrule
+Quando, dove & a \texttt{git commit}, sulla propria macchina & dopo \texttt{git push} o sulla pull request, su una
+  macchina pulita \\
+Si può saltare? & sì: \texttt{--no-verify}, hook non installato & no, se la si rende obbligatoria per il merge \\
+Che cosa esegue & controlli veloci: linter, formato, chiavi & anche quelli lenti: test, test dell'API, analisi di
+  sicurezza (Bandit, pip-audit, trivy) \\
+A che cosa serve & riscontro in pochi secondi, per chi scrive & le prove su cui decide il team \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{idea}[Velocità e fiducia]
+\uline{pre-commit serve alla velocità, la CI serve alla fiducia.}
+\end{idea}
+
+\subsection{Chi controlla che cosa}
+
+\begin{itemize}
+  \item \textbf{Ruff}: lo stile, gli import inutilizzati e le regole scelte.
+  \item \textbf{pre-commit}: esegue gli hook configurati, al commit e nella CI.
+  \item \textbf{pytest, Bruno}: il comportamento, nei limiti di ciò che i test descrivono (pytest per gli unit test,
+    Bruno per le richieste HTTP all'applicazione intera).
+  \item \textbf{Bandit, pip-audit, trivy}: debolezze note del codice, delle librerie e delle immagini
+    (\rif{sec:test-sicurezza}).
+  \item \textbf{GitHub Actions}: esegue tutto su un runner indipendente.
+  \item \textbf{La persona}: il \emph{significato} della modifica. È ciò che era stato chiesto? È sicura?
+\end{itemize}
+
+\begin{attenzione}[Tutto verde non prova la correttezza]
+\uline{Una CI tutta verde non dimostra che il software sia corretto} (\rif{sec:test-intro}). Inoltre una pull request
+verde è una prova che viene dai job della CI, non dalla risposta dell'agente.
+\end{attenzione}
+
+\subsection{Quando la CI è rossa}
+
+Si apre il job fallito, poi il passo, e se ne legge il log. Si legge \textbf{il primo errore}, non solo l'ultima riga.
+L'output del fallimento è proprio ciò che si incolla nel prompt per l'agente:
+\begin{quote}
+Il job ``unit'' della mia PR fallisce. Output: \ldots{} Spiega la causa probabile prima di modificare. Fai la modifica
+più piccola che soddisfa il requisito. Non indebolire né cancellare il test. Esegui di nuovo linter e test.
+\end{quote}
+Poi si rivede il diff, si fa di nuovo il push e la CI riparte.
+
+\begin{esempio}[Unit test verdi, pull request rossa]
+In un'applicazione a microservizi si aggiunge l'operazione di moltiplicazione. Una nuova operazione tocca quattro
+posti: il gateway (ruolo, validazione, controllo dell'intervallo, servizio di destinazione), il servizio di calcolo, il
+servizio di storico e i contratti delle API.
+\begin{itemize}
+  \item Prima si scrivono i test: al primo push gli unit test sono rossi, come devono, perché la feature non esiste.
+  \item L'agente realizza la feature: unit test e linter diventano verdi. Il test dell'applicazione intera fallisce: il
+    gateway risponde 502. Il servizio di storico ha un proprio elenco di operazioni e rifiuta la moltiplicazione.
+    Negli unit test lo storico è sostituito da un finto servizio, quindi non lo possono vedere.
+  \item La correzione è una riga nello storico, più uno unit test dello storico. Dopo, tutti i job sono verdi.
+\end{itemize}
+Un test sui casi limite trova anche un errore già presente. Un intero di 400 cifre è un intero Python valido, ma il
+controllo \texttt{math.isfinite} su un risultato così grande solleva \texttt{OverflowError}: il gateway rispondeva 500
+invece di 400. \uline{Un job verde non è una PR verde}: ogni job verifica cose diverse. Nella descrizione della PR va
+scritto che cosa ha cambiato l'agente e che cosa si è controllato di persona.
+\end{esempio}
+
+\section{Considerazioni finali}
+\label{sec:agt-conclusioni}
+
+\begin{itemize}
+  \item Le istruzioni guidano l'agente, l'harness lo limita, i controlli verificano il suo lavoro.
+  \item Il linter e gli hook rendono ripetibili i controlli locali.
+  \item La CI li ripete su una macchina pulita, insieme ai test e all'analisi.
+  \item Una CI verde è una prova, non una dimostrazione: una persona legge il diff.
+  \item Quando un agente entra nel progetto, va aggiornato il \emph{threat model}, il documento che dice che cosa è
+    protetto e da quali minacce. L'agente infatti è un nuovo soggetto che legge file e lancia comandi.
+\end{itemize}
+
+\begin{puntichiave}
+\begin{itemize}
+  \item Un agente AI pianifica, agisce, osserva e itera. L'harness esegue il ciclo attorno al modello e decide
+    strumenti, contesto e permessi: il modello propone, l'harness agisce.
+  \item Tre guardrail: istruzioni (guidano), limiti dell'harness (limitano), controlli automatici (verificano).
+  \item \mbox{AGENTS.md}: contesto, regole, comandi di validazione. Breve, specifico e vero. È contesto, non un controllo.
+  \item Un linter legge il codice senza eseguirlo; Ruff fa lint e format con un'unica configurazione per tutti.
+  \item pre-commit esegue gli hook prima di ogni commit; gli hook si possono saltare. Riformattazione di massa in un
+    commit a parte; stessa versione degli strumenti ovunque.
+  \item La CI ripete i controlli su una macchina pulita e aggiunge test e analisi: pre-commit per la velocità, CI per
+    la fiducia. Tutto verde non prova la correttezza; la persona giudica il significato della modifica.
+\end{itemize}
+\end{puntichiave}
+
+\begin{domande}
+\begin{enumerate}
+  \item Che differenza c'è tra un chatbot e un agente AI? Descrivere il ciclo di un agente.
+  \item Che cos'è un harness? Che cosa sono tools, context e permissions?
+  \item Perché lo stesso modello si comporta diversamente in harness diversi?
+  \item Quali sono i tre tipi di guardrail e che cosa fa ciascuno?
+  \item Che cosa contiene \mbox{AGENTS.md}? Perché non è un controllo di qualità?
+  \item Che differenza c'è tra un linter e un'analisi statica più profonda?
+  \item Come si legge una segnalazione di Ruff?
+  \item Che cos'è pre-commit? Che cosa succede quando un hook modifica dei file?
+  \item Quali sono le due trappole della prima esecuzione e come si evitano?
+  \item Perché servono sia pre-commit sia la CI?
+  \item Perché gli unit test verdi non bastano? Che cosa deve controllare la persona?
+\end{enumerate}
+\end{domande}

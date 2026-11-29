@@ -378,7 +378,7 @@ def draw_chapter_visual(chapter: int, width: int = 380, height: int = 350) -> An
         d.arc([340, 245, 420, 345], start=180, end=0, fill=INK, width=7)
         d.text((235, 585), "TLS · AuthN · AuthZ", font=f_sm, fill=RED)
 
-    else:
+    elif chapter == 15:
         # Chapter 15: Quantum Software Engineering (Qubit Bloch sphere)
         cx, cy, r = 380, 345, 175
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=PURPLE_S, outline=PURPLE, width=6)
@@ -387,6 +387,22 @@ def draw_chapter_visual(chapter: int, width: int = 380, height: int = 350) -> An
         d.text((cx - 24, cy - r - 48), "|0>", font=f_lbl, fill=INK)
         d.text((cx - 24, cy + r + 14), "|1>", font=f_lbl, fill=INK)
         d.text((cx + 122, cy - 142), "|ψ>", font=f_lbl, fill=AMBER)
+
+    else:
+        # Chapter 16: AI Agents, Harness & Quality Guardrails
+        boxes = [
+            (65, 250, 225, 410, "Model", BLUE, BLUE_S),
+            (290, 235, 470, 425, "Harness", AMBER, AMBER_S),
+            (535, 250, 695, 410, "Lint / CI", GREEN, GREEN_S),
+        ]
+        for x0, y0, x1, y1, txt, col, bg in boxes:
+            d.rounded_rectangle([x0, y0, x1, y1], radius=24, fill=bg, outline=col, width=6)
+            bb = d.textbbox((0, 0), txt, font=f_lbl)
+            d.text(((x0 + x1 - (bb[2] - bb[0])) // 2, (y0 + y1 - (bb[3] - bb[1])) // 2 - bb[1]), txt, font=f_lbl, fill=INK)
+        _draw_arrow(d, (232, 330), (284, 330), INK, width=6, head=16)
+        _draw_arrow(d, (476, 330), (528, 330), INK, width=6, head=16)
+        d.text((225, 145), "AGENTS.md · Guardrails", font=f_lbl, fill=BLUE)
+        d.text((210, 485), "Plan -> Act -> Observe -> Iterate", font=f_sm, fill=SOFT)
 
     return canvas.resize((width, height), Image.LANCZOS)
 

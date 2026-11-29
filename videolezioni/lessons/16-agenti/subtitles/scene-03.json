@@ -1,0 +1,997 @@
+{
+  "duration": 73.709,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 4.64,
+      "text": "Come impediamo a un agente di rompere il repository o introdurre bug silenziosi?",
+      "words": [
+        {
+          "text": "Come",
+          "start": 0.02,
+          "end": 0.18
+        },
+        {
+          "text": "impediamo",
+          "start": 0.24,
+          "end": 0.84
+        },
+        {
+          "text": "a",
+          "start": 0.9,
+          "end": 0.9400000000000001
+        },
+        {
+          "text": "un",
+          "start": 0.96,
+          "end": 1.04
+        },
+        {
+          "text": "agente",
+          "start": 1.06,
+          "end": 1.44
+        },
+        {
+          "text": "di",
+          "start": 1.56,
+          "end": 1.62
+        },
+        {
+          "text": "rompere",
+          "start": 1.7,
+          "end": 2.02
+        },
+        {
+          "text": "il",
+          "start": 2.06,
+          "end": 2.12
+        },
+        {
+          "text": "repository",
+          "start": 2.16,
+          "end": 2.78
+        },
+        {
+          "text": "o",
+          "start": 3.04,
+          "end": 3.08
+        },
+        {
+          "text": "introdurre",
+          "start": 3.2,
+          "end": 3.66
+        },
+        {
+          "text": "bug",
+          "start": 3.76,
+          "end": 3.92
+        },
+        {
+          "text": "silenziosi?",
+          "start": 4.02,
+          "end": 4.64
+        }
+      ]
+    },
+    {
+      "start": 5.46,
+      "end": 6.3,
+      "text": "Con i guardrail.",
+      "words": [
+        {
+          "text": "Con",
+          "start": 5.46,
+          "end": 5.6
+        },
+        {
+          "text": "i",
+          "start": 5.62,
+          "end": 5.66
+        },
+        {
+          "text": "guardrail.",
+          "start": 5.72,
+          "end": 6.3
+        }
+      ]
+    },
+    {
+      "start": 7.22,
+      "end": 12.081,
+      "text": "Un guardrail è un meccanismo che guida, limita o controlla ciò che fa un agente.",
+      "words": [
+        {
+          "text": "Un",
+          "start": 7.22,
+          "end": 7.32
+        },
+        {
+          "text": "guardrail",
+          "start": 7.38,
+          "end": 7.84
+        },
+        {
+          "text": "è",
+          "start": 7.96,
+          "end": 8.0
+        },
+        {
+          "text": "un",
+          "start": 8.1,
+          "end": 8.16
+        },
+        {
+          "text": "meccanismo",
+          "start": 8.2,
+          "end": 8.741
+        },
+        {
+          "text": "che",
+          "start": 8.801,
+          "end": 8.901
+        },
+        {
+          "text": "guida,",
+          "start": 9.001,
+          "end": 9.341
+        },
+        {
+          "text": "limita",
+          "start": 9.641,
+          "end": 10.021
+        },
+        {
+          "text": "o",
+          "start": 10.241,
+          "end": 10.281
+        },
+        {
+          "text": "controlla",
+          "start": 10.401,
+          "end": 10.961
+        },
+        {
+          "text": "ciò",
+          "start": 11.081,
+          "end": 11.181
+        },
+        {
+          "text": "che",
+          "start": 11.261,
+          "end": 11.341
+        },
+        {
+          "text": "fa",
+          "start": 11.421,
+          "end": 11.481
+        },
+        {
+          "text": "un",
+          "start": 11.561,
+          "end": 11.621
+        },
+        {
+          "text": "agente.",
+          "start": 11.641,
+          "end": 12.081
+        }
+      ]
+    },
+    {
+      "start": 13.081,
+      "end": 19.361,
+      "text": "Esistono tre tipi distinti di guardrail, progettati per lavorare insieme perché ciascuno compensa i limiti",
+      "words": [
+        {
+          "text": "Esistono",
+          "start": 13.081,
+          "end": 13.481
+        },
+        {
+          "text": "tre",
+          "start": 13.641,
+          "end": 13.781
+        },
+        {
+          "text": "tipi",
+          "start": 13.901,
+          "end": 14.121
+        },
+        {
+          "text": "distinti",
+          "start": 14.181,
+          "end": 14.661
+        },
+        {
+          "text": "di",
+          "start": 14.701,
+          "end": 14.761
+        },
+        {
+          "text": "guardrail,",
+          "start": 14.821,
+          "end": 15.321
+        },
+        {
+          "text": "progettati",
+          "start": 15.661,
+          "end": 16.181
+        },
+        {
+          "text": "per",
+          "start": 16.301,
+          "end": 16.421
+        },
+        {
+          "text": "lavorare",
+          "start": 16.501,
+          "end": 16.841
+        },
+        {
+          "text": "insieme",
+          "start": 16.881,
+          "end": 17.361
+        },
+        {
+          "text": "perché",
+          "start": 17.641,
+          "end": 17.841
+        },
+        {
+          "text": "ciascuno",
+          "start": 17.881,
+          "end": 18.241
+        },
+        {
+          "text": "compensa",
+          "start": 18.361,
+          "end": 18.981
+        },
+        {
+          "text": "i",
+          "start": 19.041,
+          "end": 19.081
+        },
+        {
+          "text": "limiti",
+          "start": 19.101,
+          "end": 19.361
+        }
+      ]
+    },
+    {
+      "start": 19.381,
+      "end": 19.901,
+      "text": "degli altri.",
+      "words": [
+        {
+          "text": "degli",
+          "start": 19.381,
+          "end": 19.581
+        },
+        {
+          "text": "altri.",
+          "start": 19.641,
+          "end": 19.901
+        }
+      ]
+    },
+    {
+      "start": 20.841,
+      "end": 24.621,
+      "text": "Il primo tipo sono le istruzioni, come il file AGENTS.md:",
+      "words": [
+        {
+          "text": "Il",
+          "start": 20.841,
+          "end": 20.921
+        },
+        {
+          "text": "primo",
+          "start": 20.941,
+          "end": 21.121
+        },
+        {
+          "text": "tipo",
+          "start": 21.161,
+          "end": 21.341
+        },
+        {
+          "text": "sono",
+          "start": 21.601,
+          "end": 21.761
+        },
+        {
+          "text": "le",
+          "start": 21.821,
+          "end": 21.881
+        },
+        {
+          "text": "istruzioni,",
+          "start": 21.941,
+          "end": 22.581
+        },
+        {
+          "text": "come",
+          "start": 22.881,
+          "end": 23.021
+        },
+        {
+          "text": "il",
+          "start": 23.061,
+          "end": 23.121
+        },
+        {
+          "text": "file",
+          "start": 23.161,
+          "end": 23.461
+        },
+        {
+          "text": "AGENTS.md:",
+          "start": 23.621,
+          "end": 24.621
+        }
+      ]
+    },
+    {
+      "start": 25.481,
+      "end": 28.582,
+      "text": "spiegano le regole del progetto e guidano le scelte dell'agente.",
+      "words": [
+        {
+          "text": "spiegano",
+          "start": 25.481,
+          "end": 25.922
+        },
+        {
+          "text": "le",
+          "start": 25.982,
+          "end": 26.042
+        },
+        {
+          "text": "regole",
+          "start": 26.102,
+          "end": 26.362
+        },
+        {
+          "text": "del",
+          "start": 26.402,
+          "end": 26.502
+        },
+        {
+          "text": "progetto",
+          "start": 26.542,
+          "end": 26.982
+        },
+        {
+          "text": "e",
+          "start": 27.142,
+          "end": 27.182
+        },
+        {
+          "text": "guidano",
+          "start": 27.222,
+          "end": 27.522
+        },
+        {
+          "text": "le",
+          "start": 27.562,
+          "end": 27.622
+        },
+        {
+          "text": "scelte",
+          "start": 27.682,
+          "end": 27.982
+        },
+        {
+          "text": "dell'agente.",
+          "start": 28.022,
+          "end": 28.582
+        }
+      ]
+    },
+    {
+      "start": 29.282,
+      "end": 34.182,
+      "text": "Il loro limite intrinseco è che sono testo: possono essere fraintese o ignorate dal modello.",
+      "words": [
+        {
+          "text": "Il",
+          "start": 29.282,
+          "end": 29.342
+        },
+        {
+          "text": "loro",
+          "start": 29.382,
+          "end": 29.522
+        },
+        {
+          "text": "limite",
+          "start": 29.562,
+          "end": 29.802
+        },
+        {
+          "text": "intrinseco",
+          "start": 29.862,
+          "end": 30.442
+        },
+        {
+          "text": "è",
+          "start": 30.562,
+          "end": 30.602
+        },
+        {
+          "text": "che",
+          "start": 30.662,
+          "end": 30.742
+        },
+        {
+          "text": "sono",
+          "start": 30.822,
+          "end": 31.002
+        },
+        {
+          "text": "testo:",
+          "start": 31.062,
+          "end": 31.442
+        },
+        {
+          "text": "possono",
+          "start": 31.862,
+          "end": 32.122
+        },
+        {
+          "text": "essere",
+          "start": 32.162,
+          "end": 32.382
+        },
+        {
+          "text": "fraintese",
+          "start": 32.442,
+          "end": 33.002
+        },
+        {
+          "text": "o",
+          "start": 33.062,
+          "end": 33.102
+        },
+        {
+          "text": "ignorate",
+          "start": 33.162,
+          "end": 33.642
+        },
+        {
+          "text": "dal",
+          "start": 33.682,
+          "end": 33.802
+        },
+        {
+          "text": "modello.",
+          "start": 33.842,
+          "end": 34.182
+        }
+      ]
+    },
+    {
+      "start": 35.002,
+      "end": 39.022,
+      "text": "Il secondo tipo sono i limiti dell'harness, cioè strumenti e approvazioni:",
+      "words": [
+        {
+          "text": "Il",
+          "start": 35.002,
+          "end": 35.082
+        },
+        {
+          "text": "secondo",
+          "start": 35.102,
+          "end": 35.382
+        },
+        {
+          "text": "tipo",
+          "start": 35.402,
+          "end": 35.602
+        },
+        {
+          "text": "sono",
+          "start": 35.802,
+          "end": 35.962
+        },
+        {
+          "text": "i",
+          "start": 36.042,
+          "end": 36.082
+        },
+        {
+          "text": "limiti",
+          "start": 36.142,
+          "end": 36.422
+        },
+        {
+          "text": "dell'harness,",
+          "start": 36.482,
+          "end": 37.062
+        },
+        {
+          "text": "cioè",
+          "start": 37.362,
+          "end": 37.502
+        },
+        {
+          "text": "strumenti",
+          "start": 37.642,
+          "end": 38.162
+        },
+        {
+          "text": "e",
+          "start": 38.302,
+          "end": 38.342
+        },
+        {
+          "text": "approvazioni:",
+          "start": 38.382,
+          "end": 39.022
+        }
+      ]
+    },
+    {
+      "start": 39.682,
+      "end": 45.463,
+      "text": "decidono quali strumenti l'agente possiede davvero e possono chiedere l'approvazione umana prima di azioni rischiose.",
+      "words": [
+        {
+          "text": "decidono",
+          "start": 39.682,
+          "end": 40.062
+        },
+        {
+          "text": "quali",
+          "start": 40.182,
+          "end": 40.442
+        },
+        {
+          "text": "strumenti",
+          "start": 40.482,
+          "end": 40.862
+        },
+        {
+          "text": "l'agente",
+          "start": 40.902,
+          "end": 41.242
+        },
+        {
+          "text": "possiede",
+          "start": 41.302,
+          "end": 41.662
+        },
+        {
+          "text": "davvero",
+          "start": 41.722,
+          "end": 42.142
+        },
+        {
+          "text": "e",
+          "start": 42.482,
+          "end": 42.522
+        },
+        {
+          "text": "possono",
+          "start": 42.602,
+          "end": 42.902
+        },
+        {
+          "text": "chiedere",
+          "start": 42.943,
+          "end": 43.243
+        },
+        {
+          "text": "l'approvazione",
+          "start": 43.283,
+          "end": 43.823
+        },
+        {
+          "text": "umana",
+          "start": 43.863,
+          "end": 44.103
+        },
+        {
+          "text": "prima",
+          "start": 44.243,
+          "end": 44.483
+        },
+        {
+          "text": "di",
+          "start": 44.543,
+          "end": 44.603
+        },
+        {
+          "text": "azioni",
+          "start": 44.643,
+          "end": 44.943
+        },
+        {
+          "text": "rischiose.",
+          "start": 44.983,
+          "end": 45.463
+        }
+      ]
+    },
+    {
+      "start": 46.263,
+      "end": 50.043,
+      "text": "Il loro limite è che dipendono dal particolare harness usato e dalle sue impostazioni.",
+      "words": [
+        {
+          "text": "Il",
+          "start": 46.263,
+          "end": 46.323
+        },
+        {
+          "text": "loro",
+          "start": 46.363,
+          "end": 46.483
+        },
+        {
+          "text": "limite",
+          "start": 46.523,
+          "end": 46.783
+        },
+        {
+          "text": "è",
+          "start": 46.803,
+          "end": 46.843
+        },
+        {
+          "text": "che",
+          "start": 46.863,
+          "end": 46.963
+        },
+        {
+          "text": "dipendono",
+          "start": 47.043,
+          "end": 47.483
+        },
+        {
+          "text": "dal",
+          "start": 47.543,
+          "end": 47.663
+        },
+        {
+          "text": "particolare",
+          "start": 47.723,
+          "end": 48.243
+        },
+        {
+          "text": "harness",
+          "start": 48.283,
+          "end": 48.563
+        },
+        {
+          "text": "usato",
+          "start": 48.623,
+          "end": 48.943
+        },
+        {
+          "text": "e",
+          "start": 49.023,
+          "end": 49.063
+        },
+        {
+          "text": "dalle",
+          "start": 49.083,
+          "end": 49.263
+        },
+        {
+          "text": "sue",
+          "start": 49.283,
+          "end": 49.383
+        },
+        {
+          "text": "impostazioni.",
+          "start": 49.423,
+          "end": 50.043
+        }
+      ]
+    },
+    {
+      "start": 51.063,
+      "end": 55.763,
+      "text": "Il terzo tipo sono i controlli automatici: linter, test e continuous integration.",
+      "words": [
+        {
+          "text": "Il",
+          "start": 51.063,
+          "end": 51.143
+        },
+        {
+          "text": "terzo",
+          "start": 51.163,
+          "end": 51.403
+        },
+        {
+          "text": "tipo",
+          "start": 51.423,
+          "end": 51.623
+        },
+        {
+          "text": "sono",
+          "start": 51.803,
+          "end": 51.983
+        },
+        {
+          "text": "i",
+          "start": 52.043,
+          "end": 52.083
+        },
+        {
+          "text": "controlli",
+          "start": 52.123,
+          "end": 52.563
+        },
+        {
+          "text": "automatici:",
+          "start": 52.603,
+          "end": 53.183
+        },
+        {
+          "text": "linter,",
+          "start": 53.563,
+          "end": 53.903
+        },
+        {
+          "text": "test",
+          "start": 54.103,
+          "end": 54.383
+        },
+        {
+          "text": "e",
+          "start": 54.583,
+          "end": 54.623
+        },
+        {
+          "text": "continuous",
+          "start": 54.703,
+          "end": 55.163
+        },
+        {
+          "text": "integration.",
+          "start": 55.243,
+          "end": 55.763
+        }
+      ]
+    },
+    {
+      "start": 56.483,
+      "end": 62.004,
+      "text": "Eseguono comandi espliciti, producono una prova oggettiva di riuscita o fallimento e fanno rispettare in",
+      "words": [
+        {
+          "text": "Eseguono",
+          "start": 56.483,
+          "end": 56.843
+        },
+        {
+          "text": "comandi",
+          "start": 56.903,
+          "end": 57.183
+        },
+        {
+          "text": "espliciti,",
+          "start": 57.223,
+          "end": 57.763
+        },
+        {
+          "text": "producono",
+          "start": 58.063,
+          "end": 58.463
+        },
+        {
+          "text": "una",
+          "start": 58.543,
+          "end": 58.663
+        },
+        {
+          "text": "prova",
+          "start": 58.723,
+          "end": 58.963
+        },
+        {
+          "text": "oggettiva",
+          "start": 59.003,
+          "end": 59.483
+        },
+        {
+          "text": "di",
+          "start": 59.563,
+          "end": 59.623
+        },
+        {
+          "text": "riuscita",
+          "start": 59.663,
+          "end": 60.083
+        },
+        {
+          "text": "o",
+          "start": 60.124,
+          "end": 60.164
+        },
+        {
+          "text": "fallimento",
+          "start": 60.204,
+          "end": 60.724
+        },
+        {
+          "text": "e",
+          "start": 61.024,
+          "end": 61.064
+        },
+        {
+          "text": "fanno",
+          "start": 61.124,
+          "end": 61.344
+        },
+        {
+          "text": "rispettare",
+          "start": 61.384,
+          "end": 61.924
+        },
+        {
+          "text": "in",
+          "start": 61.944,
+          "end": 62.004
+        }
+      ]
+    },
+    {
+      "start": 62.024,
+      "end": 64.604,
+      "text": "modo deterministico le proprietà che il team sceglie.",
+      "words": [
+        {
+          "text": "modo",
+          "start": 62.024,
+          "end": 62.184
+        },
+        {
+          "text": "deterministico",
+          "start": 62.264,
+          "end": 63.004
+        },
+        {
+          "text": "le",
+          "start": 63.184,
+          "end": 63.244
+        },
+        {
+          "text": "proprietà",
+          "start": 63.284,
+          "end": 63.684
+        },
+        {
+          "text": "che",
+          "start": 63.764,
+          "end": 63.844
+        },
+        {
+          "text": "il",
+          "start": 63.904,
+          "end": 63.964
+        },
+        {
+          "text": "team",
+          "start": 64.024,
+          "end": 64.144
+        },
+        {
+          "text": "sceglie.",
+          "start": 64.244,
+          "end": 64.604
+        }
+      ]
+    },
+    {
+      "start": 65.484,
+      "end": 69.284,
+      "text": "Riassumendo in una frase fondamentale per l'esame: le istruzioni guidano,",
+      "words": [
+        {
+          "text": "Riassumendo",
+          "start": 65.484,
+          "end": 66.004
+        },
+        {
+          "text": "in",
+          "start": 66.124,
+          "end": 66.184
+        },
+        {
+          "text": "una",
+          "start": 66.204,
+          "end": 66.324
+        },
+        {
+          "text": "frase",
+          "start": 66.364,
+          "end": 66.604
+        },
+        {
+          "text": "fondamentale",
+          "start": 66.684,
+          "end": 67.304
+        },
+        {
+          "text": "per",
+          "start": 67.344,
+          "end": 67.444
+        },
+        {
+          "text": "l'esame:",
+          "start": 67.464,
+          "end": 67.824
+        },
+        {
+          "text": "le",
+          "start": 68.264,
+          "end": 68.324
+        },
+        {
+          "text": "istruzioni",
+          "start": 68.364,
+          "end": 68.824
+        },
+        {
+          "text": "guidano,",
+          "start": 68.904,
+          "end": 69.284
+        }
+      ]
+    },
+    {
+      "start": 69.624,
+      "end": 73.304,
+      "text": "l'harness limita, e linter, test e CI verificano.",
+      "words": [
+        {
+          "text": "l'harness",
+          "start": 69.624,
+          "end": 70.004
+        },
+        {
+          "text": "limita,",
+          "start": 70.104,
+          "end": 70.444
+        },
+        {
+          "text": "e",
+          "start": 70.824,
+          "end": 70.864
+        },
+        {
+          "text": "linter,",
+          "start": 71.084,
+          "end": 71.464
+        },
+        {
+          "text": "test",
+          "start": 71.664,
+          "end": 71.924
+        },
+        {
+          "text": "e",
+          "start": 72.104,
+          "end": 72.144
+        },
+        {
+          "text": "CI",
+          "start": 72.224,
+          "end": 72.524
+        },
+        {
+          "text": "verificano.",
+          "start": 72.804,
+          "end": 73.304
+        }
+      ]
+    }
+  ]
+}

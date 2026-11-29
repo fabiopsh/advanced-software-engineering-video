@@ -1,6 +1,6 @@
 # Inventario delle fonti — Advanced Software Engineering
 
-Fonti: i PDF di "Slide Teoria" (lezioni 1–15, prof. Brogi). Ogni voce: pagina, tipo, contenuto, destinazione negli appunti.
+Fonti: i PDF di "Slide Teoria" (lezioni 1–15, prof. Brogi) e il laboratorio 13 (prof. Bocci, solo la teoria). Ogni voce: pagina, tipo, contenuto, destinazione negli appunti.
 Le immagini decorative (foto, fumetti, cartoni) sono escluse e riportate in `revisione.md`.
 
 ## Lezione 1 — Course introduction (1 Course introduction.pdf)
@@ -402,3 +402,27 @@ Le immagini decorative (foto, fumetti, cartoni) sono escluse e riportate in `rev
 - [x] p.97 ESCLUSO: "QSE: warning?" (vignetta senza testo)
 - [x] p.99–101 ESCLUSO: tesi disponibili, gruppo di ricerca, sito quantum.unipi.it (organizzativo)
 - [x] p.1–5,9,12,24,33–36,39,48–49,55,61,67,70,76–77,80,95,102 ESCLUSO: titoli, ritagli di giornale, risposta di ChatGPT, vignette e meme, indici di sezione, autori
+
+## Laboratorio 13 — AI Agents and Code Quality (Slide Laboratorio/Lab13_AI_Agents_Code_Quality.pdf)
+Si riporta solo la teoria; i task e le soluzioni del laboratorio sono esclusi, salvo esempi che illustrano un concetto.
+- [x] p.2,6 FIGURA quadro d'insieme AGENTS.md → persona+agente → controlli locali → CI → pull request → cap. 16 §16.1, figura 16.1
+- [x] p.7 DEF agente AI, ciclo plan/act/observe/iterate; la persona approva → cap. 16 §16.2.1, figura 16.2
+- [x] p.8 DEF harness: model, harness, progetto; tools, context, permissions → cap. 16 §16.2.2, figura 16.3
+- [x] p.36 ALGORITMO l'harness a ogni richiesta (5 passi) e conseguenze → cap. 16 §16.2.2
+- [x] p.9 DEF guardrail, tre tipi → cap. 16 §16.2.3, tabella 16.1
+- [x] p.10–11 DEF AGENTS.md, tre parti, "breve, specifico e vero" → cap. 16 §16.3
+- [x] p.35 ESEMPIO estratto di AGENTS.md → cap. 16 §16.3 (esempio, accorciato)
+- [x] p.27 ESEMPIO tre prompt riutilizzabili → cap. 16 §16.3
+- [x] p.12 DEF linter; TABELLA linter contro analisi statica → cap. 16 §16.4, tabella 16.2
+- [x] p.13 DEF Ruff, check e format, una configurazione → cap. 16 §16.4.1
+- [x] p.14 ESEMPIO leggere una segnalazione F401 → cap. 16 §16.4.1
+- [x] p.15 DEF pre-commit, hook; FIGURA; --no-verify → cap. 16 §16.5, figura 16.4
+- [x] p.17 ESEMPIO hook fallito, secondo commit → cap. 16 §16.5.1
+- [x] p.16 ELENCO riformattazione di massa, versioni che divergono → cap. 16 §16.5.2
+- [x] p.18–19 DEF CI su macchina pulita; TABELLA pre-commit contro CI → cap. 16 §16.6, tabella 16.3
+- [x] p.20 ELENCO chi controlla che cosa; tutto verde non prova la correttezza → cap. 16 §16.6.1
+- [x] p.26,29 ELENCO leggere la CI rossa, prompt per l'agente → cap. 16 §16.6.2
+- [x] p.38–40 ESEMPIO moltiplicazione: quattro posti, unit test verdi e PR rossa, OverflowError → cap. 16 §16.6.2 (esempio)
+- [x] p.31 ELENCO take away, threat model → cap. 16 §16.7
+- [x] p.34,37 detect-private-key; controllo delle versioni in CI → cap. 16 §16.5 e §16.5.2
+- [x] p.1,3–5,21–25,28,30,32,33 ESCLUSO: titolo, prerequisiti software, progetto da usare, richiamo dei laboratori, task 1–5, risorse, "if you are stuck", soluzione pyproject.toml (organizzativo / pratica di laboratorio)

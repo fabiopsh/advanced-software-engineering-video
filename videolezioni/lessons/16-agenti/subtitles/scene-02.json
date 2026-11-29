@@ -1,0 +1,1261 @@
+{
+  "duration": 92.68,
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 3.18,
+      "text": "Chi collega davvero il modello linguistico ai file del progetto?",
+      "words": [
+        {
+          "text": "Chi",
+          "start": 0.08,
+          "end": 0.18
+        },
+        {
+          "text": "collega",
+          "start": 0.26,
+          "end": 0.64
+        },
+        {
+          "text": "davvero",
+          "start": 0.7,
+          "end": 1.06
+        },
+        {
+          "text": "il",
+          "start": 1.1,
+          "end": 1.16
+        },
+        {
+          "text": "modello",
+          "start": 1.2,
+          "end": 1.52
+        },
+        {
+          "text": "linguistico",
+          "start": 1.56,
+          "end": 2.12
+        },
+        {
+          "text": "ai",
+          "start": 2.18,
+          "end": 2.22
+        },
+        {
+          "text": "file",
+          "start": 2.28,
+          "end": 2.52
+        },
+        {
+          "text": "del",
+          "start": 2.56,
+          "end": 2.66
+        },
+        {
+          "text": "progetto?",
+          "start": 2.7,
+          "end": 3.18
+        }
+      ]
+    },
+    {
+      "start": 3.94,
+      "end": 4.34,
+      "text": "L'harness.",
+      "words": [
+        {
+          "text": "L'harness.",
+          "start": 3.94,
+          "end": 4.34
+        }
+      ]
+    },
+    {
+      "start": 5.081,
+      "end": 8.161,
+      "text": "L'harness è il programma che esegue il ciclo attorno al modello:",
+      "words": [
+        {
+          "text": "L'harness",
+          "start": 5.081,
+          "end": 5.381
+        },
+        {
+          "text": "è",
+          "start": 5.481,
+          "end": 5.521
+        },
+        {
+          "text": "il",
+          "start": 5.581,
+          "end": 5.661
+        },
+        {
+          "text": "programma",
+          "start": 5.681,
+          "end": 6.061
+        },
+        {
+          "text": "che",
+          "start": 6.141,
+          "end": 6.221
+        },
+        {
+          "text": "esegue",
+          "start": 6.301,
+          "end": 6.661
+        },
+        {
+          "text": "il",
+          "start": 6.701,
+          "end": 6.761
+        },
+        {
+          "text": "ciclo",
+          "start": 6.841,
+          "end": 7.161
+        },
+        {
+          "text": "attorno",
+          "start": 7.221,
+          "end": 7.601
+        },
+        {
+          "text": "al",
+          "start": 7.621,
+          "end": 7.701
+        },
+        {
+          "text": "modello:",
+          "start": 7.741,
+          "end": 8.161
+        }
+      ]
+    },
+    {
+      "start": 8.761,
+      "end": 12.741,
+      "text": "il modello ragiona e scrive testo e codice, ma non tocca mai direttamente il progetto;",
+      "words": [
+        {
+          "text": "il",
+          "start": 8.761,
+          "end": 8.861
+        },
+        {
+          "text": "modello",
+          "start": 8.901,
+          "end": 9.201
+        },
+        {
+          "text": "ragiona",
+          "start": 9.261,
+          "end": 9.641
+        },
+        {
+          "text": "e",
+          "start": 9.681,
+          "end": 9.721
+        },
+        {
+          "text": "scrive",
+          "start": 9.741,
+          "end": 10.001
+        },
+        {
+          "text": "testo",
+          "start": 10.061,
+          "end": 10.301
+        },
+        {
+          "text": "e",
+          "start": 10.321,
+          "end": 10.361
+        },
+        {
+          "text": "codice,",
+          "start": 10.401,
+          "end": 10.801
+        },
+        {
+          "text": "ma",
+          "start": 10.921,
+          "end": 10.981
+        },
+        {
+          "text": "non",
+          "start": 11.061,
+          "end": 11.181
+        },
+        {
+          "text": "tocca",
+          "start": 11.221,
+          "end": 11.441
+        },
+        {
+          "text": "mai",
+          "start": 11.541,
+          "end": 11.701
+        },
+        {
+          "text": "direttamente",
+          "start": 11.721,
+          "end": 12.201
+        },
+        {
+          "text": "il",
+          "start": 12.221,
+          "end": 12.281
+        },
+        {
+          "text": "progetto;",
+          "start": 12.301,
+          "end": 12.741
+        }
+      ]
+    },
+    {
+      "start": 13.341,
+      "end": 16.162,
+      "text": "l'harness invece agisce su file, terminale e Git.",
+      "words": [
+        {
+          "text": "l'harness",
+          "start": 13.341,
+          "end": 13.641
+        },
+        {
+          "text": "invece",
+          "start": 13.721,
+          "end": 13.982
+        },
+        {
+          "text": "agisce",
+          "start": 14.142,
+          "end": 14.562
+        },
+        {
+          "text": "su",
+          "start": 14.642,
+          "end": 14.722
+        },
+        {
+          "text": "file,",
+          "start": 14.802,
+          "end": 15.182
+        },
+        {
+          "text": "terminale",
+          "start": 15.222,
+          "end": 15.742
+        },
+        {
+          "text": "e",
+          "start": 15.862,
+          "end": 15.902
+        },
+        {
+          "text": "Git.",
+          "start": 15.942,
+          "end": 16.162
+        }
+      ]
+    },
+    {
+      "start": 17.222,
+      "end": 20.182,
+      "text": "Il principio da ricordare è netto: il modello propone,",
+      "words": [
+        {
+          "text": "Il",
+          "start": 17.222,
+          "end": 17.282
+        },
+        {
+          "text": "principio",
+          "start": 17.302,
+          "end": 17.682
+        },
+        {
+          "text": "da",
+          "start": 17.722,
+          "end": 17.782
+        },
+        {
+          "text": "ricordare",
+          "start": 17.822,
+          "end": 18.222
+        },
+        {
+          "text": "è",
+          "start": 18.262,
+          "end": 18.302
+        },
+        {
+          "text": "netto:",
+          "start": 18.382,
+          "end": 18.682
+        },
+        {
+          "text": "il",
+          "start": 19.082,
+          "end": 19.182
+        },
+        {
+          "text": "modello",
+          "start": 19.222,
+          "end": 19.582
+        },
+        {
+          "text": "propone,",
+          "start": 19.702,
+          "end": 20.182
+        }
+      ]
+    },
+    {
+      "start": 20.502,
+      "end": 22.842,
+      "text": "l'harness agisce entro i limiti stabiliti.",
+      "words": [
+        {
+          "text": "l'harness",
+          "start": 20.502,
+          "end": 20.842
+        },
+        {
+          "text": "agisce",
+          "start": 21.022,
+          "end": 21.462
+        },
+        {
+          "text": "entro",
+          "start": 21.622,
+          "end": 21.902
+        },
+        {
+          "text": "i",
+          "start": 21.942,
+          "end": 21.982
+        },
+        {
+          "text": "limiti",
+          "start": 22.022,
+          "end": 22.302
+        },
+        {
+          "text": "stabiliti.",
+          "start": 22.362,
+          "end": 22.842
+        }
+      ]
+    },
+    {
+      "start": 23.803,
+      "end": 27.943,
+      "text": "Esempi di harness sono Copilot in modalità Agent in VS Code,",
+      "words": [
+        {
+          "text": "Esempi",
+          "start": 23.803,
+          "end": 24.063
+        },
+        {
+          "text": "di",
+          "start": 24.103,
+          "end": 24.143
+        },
+        {
+          "text": "harness",
+          "start": 24.203,
+          "end": 24.463
+        },
+        {
+          "text": "sono",
+          "start": 24.563,
+          "end": 24.783
+        },
+        {
+          "text": "Copilot",
+          "start": 25.183,
+          "end": 25.783
+        },
+        {
+          "text": "in",
+          "start": 25.863,
+          "end": 25.923
+        },
+        {
+          "text": "modalità",
+          "start": 25.963,
+          "end": 26.343
+        },
+        {
+          "text": "Agent",
+          "start": 26.503,
+          "end": 26.843
+        },
+        {
+          "text": "in",
+          "start": 27.023,
+          "end": 27.123
+        },
+        {
+          "text": "VS",
+          "start": 27.343,
+          "end": 27.623
+        },
+        {
+          "text": "Code,",
+          "start": 27.663,
+          "end": 27.943
+        }
+      ]
+    },
+    {
+      "start": 28.303,
+      "end": 30.123,
+      "text": "Codex, Claude Code e Gemini CLI:",
+      "words": [
+        {
+          "text": "Codex,",
+          "start": 28.303,
+          "end": 28.643
+        },
+        {
+          "text": "Claude",
+          "start": 28.763,
+          "end": 29.003
+        },
+        {
+          "text": "Code",
+          "start": 29.043,
+          "end": 29.363
+        },
+        {
+          "text": "e",
+          "start": 29.483,
+          "end": 29.523
+        },
+        {
+          "text": "Gemini",
+          "start": 29.623,
+          "end": 29.943
+        },
+        {
+          "text": "CLI:",
+          "start": 29.983,
+          "end": 30.123
+        }
+      ]
+    },
+    {
+      "start": 30.683,
+      "end": 33.764,
+      "text": "l'idea è identica, cambiano menu, strumenti e file.",
+      "words": [
+        {
+          "text": "l'idea",
+          "start": 30.683,
+          "end": 31.003
+        },
+        {
+          "text": "è",
+          "start": 31.123,
+          "end": 31.163
+        },
+        {
+          "text": "identica,",
+          "start": 31.243,
+          "end": 31.703
+        },
+        {
+          "text": "cambiano",
+          "start": 32.003,
+          "end": 32.303
+        },
+        {
+          "text": "menu,",
+          "start": 32.444,
+          "end": 32.644
+        },
+        {
+          "text": "strumenti",
+          "start": 32.844,
+          "end": 33.284
+        },
+        {
+          "text": "e",
+          "start": 33.324,
+          "end": 33.364
+        },
+        {
+          "text": "file.",
+          "start": 33.404,
+          "end": 33.764
+        }
+      ]
+    },
+    {
+      "start": 34.684,
+      "end": 36.104,
+      "text": "L'harness controlla tre leve:",
+      "words": [
+        {
+          "text": "L'harness",
+          "start": 34.684,
+          "end": 34.924
+        },
+        {
+          "text": "controlla",
+          "start": 34.984,
+          "end": 35.364
+        },
+        {
+          "text": "tre",
+          "start": 35.544,
+          "end": 35.704
+        },
+        {
+          "text": "leve:",
+          "start": 35.824,
+          "end": 36.104
+        }
+      ]
+    },
+    {
+      "start": 36.964,
+      "end": 42.085,
+      "text": "tools, cioè gli strumenti concessi per leggere, cercare, modificare file o lanciare comandi;",
+      "words": [
+        {
+          "text": "tools,",
+          "start": 36.964,
+          "end": 37.244
+        },
+        {
+          "text": "cioè",
+          "start": 37.564,
+          "end": 37.724
+        },
+        {
+          "text": "gli",
+          "start": 37.764,
+          "end": 37.884
+        },
+        {
+          "text": "strumenti",
+          "start": 37.904,
+          "end": 38.284
+        },
+        {
+          "text": "concessi",
+          "start": 38.344,
+          "end": 38.904
+        },
+        {
+          "text": "per",
+          "start": 38.944,
+          "end": 39.064
+        },
+        {
+          "text": "leggere,",
+          "start": 39.124,
+          "end": 39.544
+        },
+        {
+          "text": "cercare,",
+          "start": 39.684,
+          "end": 40.204
+        },
+        {
+          "text": "modificare",
+          "start": 40.304,
+          "end": 40.764
+        },
+        {
+          "text": "file",
+          "start": 40.824,
+          "end": 41.144
+        },
+        {
+          "text": "o",
+          "start": 41.224,
+          "end": 41.264
+        },
+        {
+          "text": "lanciare",
+          "start": 41.364,
+          "end": 41.684
+        },
+        {
+          "text": "comandi;",
+          "start": 41.725,
+          "end": 42.085
+        }
+      ]
+    },
+    {
+      "start": 42.905,
+      "end": 47.785,
+      "text": "context, ovvero prompt dell'utente, file letti e istruzioni come AGENTS.md;",
+      "words": [
+        {
+          "text": "context,",
+          "start": 42.905,
+          "end": 43.345
+        },
+        {
+          "text": "ovvero",
+          "start": 43.665,
+          "end": 43.905
+        },
+        {
+          "text": "prompt",
+          "start": 44.105,
+          "end": 44.465
+        },
+        {
+          "text": "dell'utente,",
+          "start": 44.565,
+          "end": 45.165
+        },
+        {
+          "text": "file",
+          "start": 45.225,
+          "end": 45.465
+        },
+        {
+          "text": "letti",
+          "start": 45.485,
+          "end": 45.805
+        },
+        {
+          "text": "e",
+          "start": 45.845,
+          "end": 45.885
+        },
+        {
+          "text": "istruzioni",
+          "start": 45.945,
+          "end": 46.465
+        },
+        {
+          "text": "come",
+          "start": 46.505,
+          "end": 46.665
+        },
+        {
+          "text": "AGENTS.md;",
+          "start": 46.885,
+          "end": 47.785
+        }
+      ]
+    },
+    {
+      "start": 48.525,
+      "end": 53.106,
+      "text": "e permissions, che stabiliscono cosa l'agente fa da solo e cosa richiede approvazione umana.",
+      "words": [
+        {
+          "text": "e",
+          "start": 48.525,
+          "end": 48.565
+        },
+        {
+          "text": "permissions,",
+          "start": 48.685,
+          "end": 49.265
+        },
+        {
+          "text": "che",
+          "start": 49.645,
+          "end": 49.705
+        },
+        {
+          "text": "stabiliscono",
+          "start": 49.725,
+          "end": 50.245
+        },
+        {
+          "text": "cosa",
+          "start": 50.345,
+          "end": 50.605
+        },
+        {
+          "text": "l'agente",
+          "start": 50.645,
+          "end": 50.965
+        },
+        {
+          "text": "fa",
+          "start": 51.005,
+          "end": 51.086
+        },
+        {
+          "text": "da",
+          "start": 51.146,
+          "end": 51.206
+        },
+        {
+          "text": "solo",
+          "start": 51.266,
+          "end": 51.486
+        },
+        {
+          "text": "e",
+          "start": 51.606,
+          "end": 51.646
+        },
+        {
+          "text": "cosa",
+          "start": 51.706,
+          "end": 51.926
+        },
+        {
+          "text": "richiede",
+          "start": 51.966,
+          "end": 52.226
+        },
+        {
+          "text": "approvazione",
+          "start": 52.286,
+          "end": 52.786
+        },
+        {
+          "text": "umana.",
+          "start": 52.846,
+          "end": 53.106
+        }
+      ]
+    },
+    {
+      "start": 54.406,
+      "end": 57.986,
+      "text": "A ogni richiesta l'harness segue cinque passi: riceve il prompt,",
+      "words": [
+        {
+          "text": "A",
+          "start": 54.406,
+          "end": 54.446
+        },
+        {
+          "text": "ogni",
+          "start": 54.506,
+          "end": 54.666
+        },
+        {
+          "text": "richiesta",
+          "start": 54.706,
+          "end": 55.146
+        },
+        {
+          "text": "l'harness",
+          "start": 55.366,
+          "end": 55.686
+        },
+        {
+          "text": "segue",
+          "start": 55.826,
+          "end": 56.066
+        },
+        {
+          "text": "cinque",
+          "start": 56.126,
+          "end": 56.426
+        },
+        {
+          "text": "passi:",
+          "start": 56.466,
+          "end": 56.786
+        },
+        {
+          "text": "riceve",
+          "start": 57.286,
+          "end": 57.586
+        },
+        {
+          "text": "il",
+          "start": 57.626,
+          "end": 57.666
+        },
+        {
+          "text": "prompt,",
+          "start": 57.706,
+          "end": 57.986
+        }
+      ]
+    },
+    {
+      "start": 58.486,
+      "end": 63.867,
+      "text": "costruisce il contesto, chiama il modello, esegue le tool call previa approvazione dove serve,",
+      "words": [
+        {
+          "text": "costruisce",
+          "start": 58.486,
+          "end": 59.026
+        },
+        {
+          "text": "il",
+          "start": 59.046,
+          "end": 59.106
+        },
+        {
+          "text": "contesto,",
+          "start": 59.126,
+          "end": 59.666
+        },
+        {
+          "text": "chiama",
+          "start": 60.086,
+          "end": 60.367
+        },
+        {
+          "text": "il",
+          "start": 60.407,
+          "end": 60.487
+        },
+        {
+          "text": "modello,",
+          "start": 60.507,
+          "end": 60.907
+        },
+        {
+          "text": "esegue",
+          "start": 61.427,
+          "end": 61.827
+        },
+        {
+          "text": "le",
+          "start": 61.867,
+          "end": 61.927
+        },
+        {
+          "text": "tool",
+          "start": 61.987,
+          "end": 62.147
+        },
+        {
+          "text": "call",
+          "start": 62.187,
+          "end": 62.447
+        },
+        {
+          "text": "previa",
+          "start": 62.567,
+          "end": 62.807
+        },
+        {
+          "text": "approvazione",
+          "start": 62.847,
+          "end": 63.387
+        },
+        {
+          "text": "dove",
+          "start": 63.427,
+          "end": 63.547
+        },
+        {
+          "text": "serve,",
+          "start": 63.607,
+          "end": 63.867
+        }
+      ]
+    },
+    {
+      "start": 64.427,
+      "end": 67.047,
+      "text": "restituisce i risultati e ripete fino a completamento.",
+      "words": [
+        {
+          "text": "restituisce",
+          "start": 64.427,
+          "end": 64.927
+        },
+        {
+          "text": "i",
+          "start": 64.947,
+          "end": 64.98700000000001
+        },
+        {
+          "text": "risultati",
+          "start": 65.007,
+          "end": 65.487
+        },
+        {
+          "text": "e",
+          "start": 65.647,
+          "end": 65.68700000000001
+        },
+        {
+          "text": "ripete",
+          "start": 65.807,
+          "end": 66.167
+        },
+        {
+          "text": "fino",
+          "start": 66.207,
+          "end": 66.367
+        },
+        {
+          "text": "a",
+          "start": 66.387,
+          "end": 66.427
+        },
+        {
+          "text": "completamento.",
+          "start": 66.447,
+          "end": 67.047
+        }
+      ]
+    },
+    {
+      "start": 67.887,
+      "end": 69.968,
+      "text": "Da qui discendono quattro conseguenze pratiche:",
+      "words": [
+        {
+          "text": "Da",
+          "start": 67.887,
+          "end": 67.967
+        },
+        {
+          "text": "qui",
+          "start": 67.987,
+          "end": 68.107
+        },
+        {
+          "text": "discendono",
+          "start": 68.227,
+          "end": 68.647
+        },
+        {
+          "text": "quattro",
+          "start": 68.747,
+          "end": 69.027
+        },
+        {
+          "text": "conseguenze",
+          "start": 69.067,
+          "end": 69.547
+        },
+        {
+          "text": "pratiche:",
+          "start": 69.588,
+          "end": 69.968
+        }
+      ]
+    },
+    {
+      "start": 70.608,
+      "end": 73.308,
+      "text": "lo stesso modello in harness diversi si comporta diversamente;",
+      "words": [
+        {
+          "text": "lo",
+          "start": 70.608,
+          "end": 70.688
+        },
+        {
+          "text": "stesso",
+          "start": 70.708,
+          "end": 70.948
+        },
+        {
+          "text": "modello",
+          "start": 70.988,
+          "end": 71.308
+        },
+        {
+          "text": "in",
+          "start": 71.348,
+          "end": 71.408
+        },
+        {
+          "text": "harness",
+          "start": 71.428,
+          "end": 71.668
+        },
+        {
+          "text": "diversi",
+          "start": 71.708,
+          "end": 72.088
+        },
+        {
+          "text": "si",
+          "start": 72.148,
+          "end": 72.228
+        },
+        {
+          "text": "comporta",
+          "start": 72.268,
+          "end": 72.648
+        },
+        {
+          "text": "diversamente;",
+          "start": 72.688,
+          "end": 73.308
+        }
+      ]
+    },
+    {
+      "start": 73.788,
+      "end": 80.249,
+      "text": "esistono formati propri oltre ad AGENTS.md, come copilot-instructions.md e CLAUDE.md;",
+      "words": [
+        {
+          "text": "esistono",
+          "start": 73.788,
+          "end": 74.148
+        },
+        {
+          "text": "formati",
+          "start": 74.228,
+          "end": 74.568
+        },
+        {
+          "text": "propri",
+          "start": 74.628,
+          "end": 75.008
+        },
+        {
+          "text": "oltre",
+          "start": 75.168,
+          "end": 75.448
+        },
+        {
+          "text": "ad",
+          "start": 75.488,
+          "end": 75.568
+        },
+        {
+          "text": "AGENTS.md,",
+          "start": 75.608,
+          "end": 76.448
+        },
+        {
+          "text": "come",
+          "start": 76.848,
+          "end": 77.028
+        },
+        {
+          "text": "copilot-instructions.md",
+          "start": 77.268,
+          "end": 78.889
+        },
+        {
+          "text": "e",
+          "start": 79.149,
+          "end": 79.18900000000001
+        },
+        {
+          "text": "CLAUDE.md;",
+          "start": 79.369,
+          "end": 80.249
+        }
+      ]
+    },
+    {
+      "start": 81.209,
+      "end": 85.309,
+      "text": "un custom agent è solo una configurazione di strumenti e istruzioni dell'harness;",
+      "words": [
+        {
+          "text": "un",
+          "start": 81.209,
+          "end": 81.289
+        },
+        {
+          "text": "custom",
+          "start": 81.349,
+          "end": 81.649
+        },
+        {
+          "text": "agent",
+          "start": 81.789,
+          "end": 82.009
+        },
+        {
+          "text": "è",
+          "start": 82.149,
+          "end": 82.18900000000001
+        },
+        {
+          "text": "solo",
+          "start": 82.329,
+          "end": 82.569
+        },
+        {
+          "text": "una",
+          "start": 82.609,
+          "end": 82.709
+        },
+        {
+          "text": "configurazione",
+          "start": 82.749,
+          "end": 83.389
+        },
+        {
+          "text": "di",
+          "start": 83.429,
+          "end": 83.489
+        },
+        {
+          "text": "strumenti",
+          "start": 83.549,
+          "end": 84.009
+        },
+        {
+          "text": "e",
+          "start": 84.129,
+          "end": 84.16900000000001
+        },
+        {
+          "text": "istruzioni",
+          "start": 84.229,
+          "end": 84.769
+        },
+        {
+          "text": "dell'harness;",
+          "start": 84.809,
+          "end": 85.309
+        }
+      ]
+    },
+    {
+      "start": 86.029,
+      "end": 89.77,
+      "text": "e se l'agente ignora una regola si verifica se il file è nel contesto,",
+      "words": [
+        {
+          "text": "e",
+          "start": 86.029,
+          "end": 86.069
+        },
+        {
+          "text": "se",
+          "start": 86.149,
+          "end": 86.229
+        },
+        {
+          "text": "l'agente",
+          "start": 86.289,
+          "end": 86.629
+        },
+        {
+          "text": "ignora",
+          "start": 86.709,
+          "end": 87.009
+        },
+        {
+          "text": "una",
+          "start": 87.069,
+          "end": 87.169
+        },
+        {
+          "text": "regola",
+          "start": 87.229,
+          "end": 87.489
+        },
+        {
+          "text": "si",
+          "start": 87.529,
+          "end": 87.589
+        },
+        {
+          "text": "verifica",
+          "start": 87.649,
+          "end": 88.009
+        },
+        {
+          "text": "se",
+          "start": 88.41,
+          "end": 88.49
+        },
+        {
+          "text": "il",
+          "start": 88.55,
+          "end": 88.61
+        },
+        {
+          "text": "file",
+          "start": 88.67,
+          "end": 88.97
+        },
+        {
+          "text": "è",
+          "start": 88.99,
+          "end": 89.03
+        },
+        {
+          "text": "nel",
+          "start": 89.05,
+          "end": 89.17
+        },
+        {
+          "text": "contesto,",
+          "start": 89.21,
+          "end": 89.77
+        }
+      ]
+    },
+    {
+      "start": 90.01,
+      "end": 92.43,
+      "text": "se ha lo strumento e se l'azione è stata approvata.",
+      "words": [
+        {
+          "text": "se",
+          "start": 90.01,
+          "end": 90.09
+        },
+        {
+          "text": "ha",
+          "start": 90.11,
+          "end": 90.15
+        },
+        {
+          "text": "lo",
+          "start": 90.19,
+          "end": 90.25
+        },
+        {
+          "text": "strumento",
+          "start": 90.29,
+          "end": 90.77
+        },
+        {
+          "text": "e",
+          "start": 91.01,
+          "end": 91.05000000000001
+        },
+        {
+          "text": "se",
+          "start": 91.19,
+          "end": 91.27
+        },
+        {
+          "text": "l'azione",
+          "start": 91.31,
+          "end": 91.67
+        },
+        {
+          "text": "è",
+          "start": 91.71,
+          "end": 91.75
+        },
+        {
+          "text": "stata",
+          "start": 91.77,
+          "end": 91.97
+        },
+        {
+          "text": "approvata.",
+          "start": 92.01,
+          "end": 92.43
+        }
+      ]
+    }
+  ]
+}

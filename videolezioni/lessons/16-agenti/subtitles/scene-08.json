@@ -1,0 +1,1423 @@
+{
+  "duration": 98.9,
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 2.78,
+      "text": "Cosa fare quando la CI diventa rossa?",
+      "words": [
+        {
+          "text": "Cosa",
+          "start": 0.08,
+          "end": 0.32
+        },
+        {
+          "text": "fare",
+          "start": 0.4,
+          "end": 0.72
+        },
+        {
+          "text": "quando",
+          "start": 0.86,
+          "end": 1.14
+        },
+        {
+          "text": "la",
+          "start": 1.2,
+          "end": 1.26
+        },
+        {
+          "text": "CI",
+          "start": 1.38,
+          "end": 1.74
+        },
+        {
+          "text": "diventa",
+          "start": 2.0,
+          "end": 2.38
+        },
+        {
+          "text": "rossa?",
+          "start": 2.44,
+          "end": 2.78
+        }
+      ]
+    },
+    {
+      "start": 3.58,
+      "end": 8.441,
+      "text": "Si apre il job fallito, poi il passo, e si legge il log partendo sempre",
+      "words": [
+        {
+          "text": "Si",
+          "start": 3.58,
+          "end": 3.66
+        },
+        {
+          "text": "apre",
+          "start": 3.78,
+          "end": 3.98
+        },
+        {
+          "text": "il",
+          "start": 4.04,
+          "end": 4.1
+        },
+        {
+          "text": "job",
+          "start": 4.16,
+          "end": 4.36
+        },
+        {
+          "text": "fallito,",
+          "start": 4.44,
+          "end": 4.901
+        },
+        {
+          "text": "poi",
+          "start": 5.261,
+          "end": 5.441
+        },
+        {
+          "text": "il",
+          "start": 5.481,
+          "end": 5.561
+        },
+        {
+          "text": "passo,",
+          "start": 5.641,
+          "end": 6.041
+        },
+        {
+          "text": "e",
+          "start": 6.461,
+          "end": 6.501
+        },
+        {
+          "text": "si",
+          "start": 6.581,
+          "end": 6.661
+        },
+        {
+          "text": "legge",
+          "start": 6.721,
+          "end": 6.981
+        },
+        {
+          "text": "il",
+          "start": 7.041,
+          "end": 7.101
+        },
+        {
+          "text": "log",
+          "start": 7.141,
+          "end": 7.341
+        },
+        {
+          "text": "partendo",
+          "start": 7.541,
+          "end": 7.961
+        },
+        {
+          "text": "sempre",
+          "start": 8.101,
+          "end": 8.441
+        }
+      ]
+    },
+    {
+      "start": 8.481,
+      "end": 10.821,
+      "text": "dal primo errore, non solo dall'ultima riga.",
+      "words": [
+        {
+          "text": "dal",
+          "start": 8.481,
+          "end": 8.621
+        },
+        {
+          "text": "primo",
+          "start": 8.661,
+          "end": 8.881
+        },
+        {
+          "text": "errore,",
+          "start": 8.941,
+          "end": 9.281
+        },
+        {
+          "text": "non",
+          "start": 9.601,
+          "end": 9.741
+        },
+        {
+          "text": "solo",
+          "start": 9.801,
+          "end": 10.041
+        },
+        {
+          "text": "dall'ultima",
+          "start": 10.101,
+          "end": 10.541
+        },
+        {
+          "text": "riga.",
+          "start": 10.601,
+          "end": 10.821
+        }
+      ]
+    },
+    {
+      "start": 11.621,
+      "end": 15.502,
+      "text": "Quell'output va incollato direttamente nel prompt per l'agente chiedendo:",
+      "words": [
+        {
+          "text": "Quell'output",
+          "start": 11.621,
+          "end": 12.261
+        },
+        {
+          "text": "va",
+          "start": 12.421,
+          "end": 12.501
+        },
+        {
+          "text": "incollato",
+          "start": 12.561,
+          "end": 13.041
+        },
+        {
+          "text": "direttamente",
+          "start": 13.141,
+          "end": 13.781
+        },
+        {
+          "text": "nel",
+          "start": 13.841,
+          "end": 13.961
+        },
+        {
+          "text": "prompt",
+          "start": 14.041,
+          "end": 14.281
+        },
+        {
+          "text": "per",
+          "start": 14.381,
+          "end": 14.501
+        },
+        {
+          "text": "l'agente",
+          "start": 14.541,
+          "end": 15.002
+        },
+        {
+          "text": "chiedendo:",
+          "start": 15.102,
+          "end": 15.502
+        }
+      ]
+    },
+    {
+      "start": 16.022,
+      "end": 21.162,
+      "text": "spiega la causa probabile prima di modificare, fai la modifica più piccola che soddisfa il",
+      "words": [
+        {
+          "text": "spiega",
+          "start": 16.022,
+          "end": 16.422
+        },
+        {
+          "text": "la",
+          "start": 16.482,
+          "end": 16.542
+        },
+        {
+          "text": "causa",
+          "start": 16.582,
+          "end": 16.862
+        },
+        {
+          "text": "probabile",
+          "start": 16.902,
+          "end": 17.382
+        },
+        {
+          "text": "prima",
+          "start": 17.462,
+          "end": 17.722
+        },
+        {
+          "text": "di",
+          "start": 17.762,
+          "end": 17.822
+        },
+        {
+          "text": "modificare,",
+          "start": 17.882,
+          "end": 18.462
+        },
+        {
+          "text": "fai",
+          "start": 18.942,
+          "end": 19.102
+        },
+        {
+          "text": "la",
+          "start": 19.142,
+          "end": 19.202
+        },
+        {
+          "text": "modifica",
+          "start": 19.242,
+          "end": 19.662
+        },
+        {
+          "text": "più",
+          "start": 19.742,
+          "end": 19.882
+        },
+        {
+          "text": "piccola",
+          "start": 20.002,
+          "end": 20.462
+        },
+        {
+          "text": "che",
+          "start": 20.502,
+          "end": 20.602
+        },
+        {
+          "text": "soddisfa",
+          "start": 20.662,
+          "end": 21.042
+        },
+        {
+          "text": "il",
+          "start": 21.102,
+          "end": 21.162
+        }
+      ]
+    },
+    {
+      "start": 21.182,
+      "end": 26.263,
+      "text": "requisito, non indebolire né cancellare il test, riesegui linter e test.",
+      "words": [
+        {
+          "text": "requisito,",
+          "start": 21.182,
+          "end": 21.702
+        },
+        {
+          "text": "non",
+          "start": 22.222,
+          "end": 22.402
+        },
+        {
+          "text": "indebolire",
+          "start": 22.462,
+          "end": 23.062
+        },
+        {
+          "text": "né",
+          "start": 23.162,
+          "end": 23.242
+        },
+        {
+          "text": "cancellare",
+          "start": 23.322,
+          "end": 23.862
+        },
+        {
+          "text": "il",
+          "start": 23.902,
+          "end": 23.942
+        },
+        {
+          "text": "test,",
+          "start": 24.002,
+          "end": 24.282
+        },
+        {
+          "text": "riesegui",
+          "start": 24.763,
+          "end": 25.223
+        },
+        {
+          "text": "linter",
+          "start": 25.343,
+          "end": 25.703
+        },
+        {
+          "text": "e",
+          "start": 25.883,
+          "end": 25.923
+        },
+        {
+          "text": "test.",
+          "start": 25.983,
+          "end": 26.263
+        }
+      ]
+    },
+    {
+      "start": 27.043,
+      "end": 28.983,
+      "text": "Poi si rivede il diff e si rifà push.",
+      "words": [
+        {
+          "text": "Poi",
+          "start": 27.043,
+          "end": 27.203
+        },
+        {
+          "text": "si",
+          "start": 27.363,
+          "end": 27.423
+        },
+        {
+          "text": "rivede",
+          "start": 27.463,
+          "end": 27.703
+        },
+        {
+          "text": "il",
+          "start": 27.743,
+          "end": 27.783
+        },
+        {
+          "text": "diff",
+          "start": 27.823,
+          "end": 27.983
+        },
+        {
+          "text": "e",
+          "start": 28.303,
+          "end": 28.343
+        },
+        {
+          "text": "si",
+          "start": 28.403,
+          "end": 28.463
+        },
+        {
+          "text": "rifà",
+          "start": 28.503,
+          "end": 28.663
+        },
+        {
+          "text": "push.",
+          "start": 28.743,
+          "end": 28.983
+        }
+      ]
+    },
+    {
+      "start": 29.923,
+      "end": 33.543,
+      "text": "Un esempio concreto mostra perché gli unit test verdi non bastano:",
+      "words": [
+        {
+          "text": "Un",
+          "start": 29.923,
+          "end": 30.003
+        },
+        {
+          "text": "esempio",
+          "start": 30.043,
+          "end": 30.343
+        },
+        {
+          "text": "concreto",
+          "start": 30.383,
+          "end": 30.803
+        },
+        {
+          "text": "mostra",
+          "start": 30.983,
+          "end": 31.263
+        },
+        {
+          "text": "perché",
+          "start": 31.363,
+          "end": 31.723
+        },
+        {
+          "text": "gli",
+          "start": 31.763,
+          "end": 31.923
+        },
+        {
+          "text": "unit",
+          "start": 32.063,
+          "end": 32.243
+        },
+        {
+          "text": "test",
+          "start": 32.263,
+          "end": 32.483
+        },
+        {
+          "text": "verdi",
+          "start": 32.563,
+          "end": 32.843
+        },
+        {
+          "text": "non",
+          "start": 32.943,
+          "end": 33.083
+        },
+        {
+          "text": "bastano:",
+          "start": 33.123,
+          "end": 33.543
+        }
+      ]
+    },
+    {
+      "start": 34.483,
+      "end": 39.204,
+      "text": "aggiungiamo la moltiplicazione in un'app a microservizi, toccando quattro posti — gateway,",
+      "words": [
+        {
+          "text": "aggiungiamo",
+          "start": 34.483,
+          "end": 34.964
+        },
+        {
+          "text": "la",
+          "start": 35.044,
+          "end": 35.104
+        },
+        {
+          "text": "moltiplicazione",
+          "start": 35.144,
+          "end": 35.924
+        },
+        {
+          "text": "in",
+          "start": 35.964,
+          "end": 36.024
+        },
+        {
+          "text": "un'app",
+          "start": 36.044,
+          "end": 36.284
+        },
+        {
+          "text": "a",
+          "start": 36.304,
+          "end": 36.344
+        },
+        {
+          "text": "microservizi,",
+          "start": 36.424,
+          "end": 37.164
+        },
+        {
+          "text": "toccando",
+          "start": 37.384,
+          "end": 37.744
+        },
+        {
+          "text": "quattro",
+          "start": 37.804,
+          "end": 38.064
+        },
+        {
+          "text": "posti",
+          "start": 38.104,
+          "end": 38.404
+        },
+        {
+          "text": "—",
+          "start": 38.404,
+          "end": 38.554
+        },
+        {
+          "text": "gateway,",
+          "start": 38.864,
+          "end": 39.204
+        }
+      ]
+    },
+    {
+      "start": 39.484,
+      "end": 41.864,
+      "text": "calcolo, storico e contratti API.",
+      "words": [
+        {
+          "text": "calcolo,",
+          "start": 39.484,
+          "end": 39.884
+        },
+        {
+          "text": "storico",
+          "start": 40.164,
+          "end": 40.584
+        },
+        {
+          "text": "e",
+          "start": 40.784,
+          "end": 40.824
+        },
+        {
+          "text": "contratti",
+          "start": 40.904,
+          "end": 41.404
+        },
+        {
+          "text": "API.",
+          "start": 41.484,
+          "end": 41.864
+        }
+      ]
+    },
+    {
+      "start": 42.644,
+      "end": 45.965,
+      "text": "Prima si scrivono i test, che al primo push sono giustamente rossi.",
+      "words": [
+        {
+          "text": "Prima",
+          "start": 42.644,
+          "end": 42.864
+        },
+        {
+          "text": "si",
+          "start": 43.024,
+          "end": 43.104
+        },
+        {
+          "text": "scrivono",
+          "start": 43.164,
+          "end": 43.504
+        },
+        {
+          "text": "i",
+          "start": 43.544,
+          "end": 43.584
+        },
+        {
+          "text": "test,",
+          "start": 43.604,
+          "end": 43.884
+        },
+        {
+          "text": "che",
+          "start": 44.144,
+          "end": 44.204
+        },
+        {
+          "text": "al",
+          "start": 44.244,
+          "end": 44.304
+        },
+        {
+          "text": "primo",
+          "start": 44.344,
+          "end": 44.525
+        },
+        {
+          "text": "push",
+          "start": 44.565,
+          "end": 44.785
+        },
+        {
+          "text": "sono",
+          "start": 44.925,
+          "end": 45.105
+        },
+        {
+          "text": "giustamente",
+          "start": 45.165,
+          "end": 45.625
+        },
+        {
+          "text": "rossi.",
+          "start": 45.665,
+          "end": 45.965
+        }
+      ]
+    },
+    {
+      "start": 46.725,
+      "end": 50.685,
+      "text": "Poi l'agente implementa la feature: unit test e linter diventano verdi,",
+      "words": [
+        {
+          "text": "Poi",
+          "start": 46.725,
+          "end": 46.905
+        },
+        {
+          "text": "l'agente",
+          "start": 47.045,
+          "end": 47.405
+        },
+        {
+          "text": "implementa",
+          "start": 47.465,
+          "end": 47.925
+        },
+        {
+          "text": "la",
+          "start": 47.965,
+          "end": 48.025
+        },
+        {
+          "text": "feature:",
+          "start": 48.065,
+          "end": 48.865
+        },
+        {
+          "text": "unit",
+          "start": 48.905,
+          "end": 49.105
+        },
+        {
+          "text": "test",
+          "start": 49.165,
+          "end": 49.405
+        },
+        {
+          "text": "e",
+          "start": 49.465,
+          "end": 49.505
+        },
+        {
+          "text": "linter",
+          "start": 49.545,
+          "end": 49.865
+        },
+        {
+          "text": "diventano",
+          "start": 49.925,
+          "end": 50.325
+        },
+        {
+          "text": "verdi,",
+          "start": 50.365,
+          "end": 50.685
+        }
+      ]
+    },
+    {
+      "start": 51.085,
+      "end": 55.346,
+      "text": "ma il test dell'applicazione intera fallisce con errore cinquecentodue dal gateway!",
+      "words": [
+        {
+          "text": "ma",
+          "start": 51.085,
+          "end": 51.145
+        },
+        {
+          "text": "il",
+          "start": 51.205,
+          "end": 51.265
+        },
+        {
+          "text": "test",
+          "start": 51.305,
+          "end": 51.525
+        },
+        {
+          "text": "dell'applicazione",
+          "start": 51.625,
+          "end": 52.305
+        },
+        {
+          "text": "intera",
+          "start": 52.345,
+          "end": 52.625
+        },
+        {
+          "text": "fallisce",
+          "start": 52.705,
+          "end": 53.285
+        },
+        {
+          "text": "con",
+          "start": 53.365,
+          "end": 53.505
+        },
+        {
+          "text": "errore",
+          "start": 53.565,
+          "end": 53.845
+        },
+        {
+          "text": "cinquecentodue",
+          "start": 53.905,
+          "end": 54.746
+        },
+        {
+          "text": "dal",
+          "start": 54.766,
+          "end": 54.886
+        },
+        {
+          "text": "gateway!",
+          "start": 54.946,
+          "end": 55.346
+        }
+      ]
+    },
+    {
+      "start": 56.266,
+      "end": 60.766,
+      "text": "Il servizio di storico ha un proprio elenco di operazioni e rifiuta la moltiplicazione,",
+      "words": [
+        {
+          "text": "Il",
+          "start": 56.266,
+          "end": 56.346
+        },
+        {
+          "text": "servizio",
+          "start": 56.386,
+          "end": 56.766
+        },
+        {
+          "text": "di",
+          "start": 56.786,
+          "end": 56.846
+        },
+        {
+          "text": "storico",
+          "start": 56.906,
+          "end": 57.346
+        },
+        {
+          "text": "ha",
+          "start": 57.486,
+          "end": 57.546
+        },
+        {
+          "text": "un",
+          "start": 57.646,
+          "end": 57.726
+        },
+        {
+          "text": "proprio",
+          "start": 57.786,
+          "end": 58.126
+        },
+        {
+          "text": "elenco",
+          "start": 58.166,
+          "end": 58.446
+        },
+        {
+          "text": "di",
+          "start": 58.486,
+          "end": 58.526
+        },
+        {
+          "text": "operazioni",
+          "start": 58.566,
+          "end": 59.146
+        },
+        {
+          "text": "e",
+          "start": 59.406,
+          "end": 59.446
+        },
+        {
+          "text": "rifiuta",
+          "start": 59.486,
+          "end": 59.906
+        },
+        {
+          "text": "la",
+          "start": 59.946,
+          "end": 60.006
+        },
+        {
+          "text": "moltiplicazione,",
+          "start": 60.026,
+          "end": 60.766
+        }
+      ]
+    },
+    {
+      "start": 61.046,
+      "end": 63.266,
+      "text": "ma negli unit test era sostituito da un mock.",
+      "words": [
+        {
+          "text": "ma",
+          "start": 61.046,
+          "end": 61.106
+        },
+        {
+          "text": "negli",
+          "start": 61.186,
+          "end": 61.406
+        },
+        {
+          "text": "unit",
+          "start": 61.506,
+          "end": 61.686
+        },
+        {
+          "text": "test",
+          "start": 61.726,
+          "end": 61.966
+        },
+        {
+          "text": "era",
+          "start": 62.166,
+          "end": 62.286
+        },
+        {
+          "text": "sostituito",
+          "start": 62.346,
+          "end": 62.826
+        },
+        {
+          "text": "da",
+          "start": 62.846,
+          "end": 62.906
+        },
+        {
+          "text": "un",
+          "start": 62.966,
+          "end": 63.026
+        },
+        {
+          "text": "mock.",
+          "start": 63.046,
+          "end": 63.266
+        }
+      ]
+    },
+    {
+      "start": 64.126,
+      "end": 67.147,
+      "text": "Basta una riga nello storico più uno unit test dedicato,",
+      "words": [
+        {
+          "text": "Basta",
+          "start": 64.126,
+          "end": 64.347
+        },
+        {
+          "text": "una",
+          "start": 64.387,
+          "end": 64.507
+        },
+        {
+          "text": "riga",
+          "start": 64.587,
+          "end": 64.807
+        },
+        {
+          "text": "nello",
+          "start": 64.847,
+          "end": 65.027
+        },
+        {
+          "text": "storico",
+          "start": 65.087,
+          "end": 65.527
+        },
+        {
+          "text": "più",
+          "start": 65.627,
+          "end": 65.727
+        },
+        {
+          "text": "uno",
+          "start": 65.807,
+          "end": 65.947
+        },
+        {
+          "text": "unit",
+          "start": 66.087,
+          "end": 66.267
+        },
+        {
+          "text": "test",
+          "start": 66.307,
+          "end": 66.527
+        },
+        {
+          "text": "dedicato,",
+          "start": 66.627,
+          "end": 67.147
+        }
+      ]
+    },
+    {
+      "start": 67.327,
+      "end": 68.027,
+      "text": "e tutto passa.",
+      "words": [
+        {
+          "text": "e",
+          "start": 67.327,
+          "end": 67.367
+        },
+        {
+          "text": "tutto",
+          "start": 67.427,
+          "end": 67.667
+        },
+        {
+          "text": "passa.",
+          "start": 67.707,
+          "end": 68.027
+        }
+      ]
+    },
+    {
+      "start": 68.927,
+      "end": 72.107,
+      "text": "Inoltre un test sui casi limite scova un bug preesistente:",
+      "words": [
+        {
+          "text": "Inoltre",
+          "start": 68.927,
+          "end": 69.247
+        },
+        {
+          "text": "un",
+          "start": 69.367,
+          "end": 69.467
+        },
+        {
+          "text": "test",
+          "start": 69.527,
+          "end": 69.767
+        },
+        {
+          "text": "sui",
+          "start": 69.867,
+          "end": 70.007
+        },
+        {
+          "text": "casi",
+          "start": 70.047,
+          "end": 70.227
+        },
+        {
+          "text": "limite",
+          "start": 70.267,
+          "end": 70.547
+        },
+        {
+          "text": "scova",
+          "start": 70.647,
+          "end": 70.887
+        },
+        {
+          "text": "un",
+          "start": 70.927,
+          "end": 70.987
+        },
+        {
+          "text": "bug",
+          "start": 71.047,
+          "end": 71.267
+        },
+        {
+          "text": "preesistente:",
+          "start": 71.347,
+          "end": 72.107
+        }
+      ]
+    },
+    {
+      "start": 72.687,
+      "end": 75.428,
+      "text": "un intero di quattrocento cifre è valido in Python,",
+      "words": [
+        {
+          "text": "un",
+          "start": 72.687,
+          "end": 72.767
+        },
+        {
+          "text": "intero",
+          "start": 72.807,
+          "end": 73.107
+        },
+        {
+          "text": "di",
+          "start": 73.147,
+          "end": 73.207
+        },
+        {
+          "text": "quattrocento",
+          "start": 73.307,
+          "end": 73.927
+        },
+        {
+          "text": "cifre",
+          "start": 73.967,
+          "end": 74.288
+        },
+        {
+          "text": "è",
+          "start": 74.448,
+          "end": 74.488
+        },
+        {
+          "text": "valido",
+          "start": 74.568,
+          "end": 74.928
+        },
+        {
+          "text": "in",
+          "start": 74.968,
+          "end": 75.028
+        },
+        {
+          "text": "Python,",
+          "start": 75.048,
+          "end": 75.428
+        }
+      ]
+    },
+    {
+      "start": 75.768,
+      "end": 82.228,
+      "text": "ma math punto isfinite solleva OverflowError facendo rispondere il gateway cinquecento invece di quattrocento.",
+      "words": [
+        {
+          "text": "ma",
+          "start": 75.768,
+          "end": 75.828
+        },
+        {
+          "text": "math",
+          "start": 76.068,
+          "end": 76.348
+        },
+        {
+          "text": "punto",
+          "start": 76.508,
+          "end": 76.768
+        },
+        {
+          "text": "isfinite",
+          "start": 76.828,
+          "end": 77.408
+        },
+        {
+          "text": "solleva",
+          "start": 77.568,
+          "end": 77.908
+        },
+        {
+          "text": "OverflowError",
+          "start": 78.088,
+          "end": 78.868
+        },
+        {
+          "text": "facendo",
+          "start": 79.208,
+          "end": 79.508
+        },
+        {
+          "text": "rispondere",
+          "start": 79.548,
+          "end": 79.948
+        },
+        {
+          "text": "il",
+          "start": 79.968,
+          "end": 80.028
+        },
+        {
+          "text": "gateway",
+          "start": 80.068,
+          "end": 80.348
+        },
+        {
+          "text": "cinquecento",
+          "start": 80.408,
+          "end": 81.068
+        },
+        {
+          "text": "invece",
+          "start": 81.208,
+          "end": 81.488
+        },
+        {
+          "text": "di",
+          "start": 81.508,
+          "end": 81.568
+        },
+        {
+          "text": "quattrocento.",
+          "start": 81.608,
+          "end": 82.228
+        }
+      ]
+    },
+    {
+      "start": 83.188,
+      "end": 85.449,
+      "text": "Un job verde non è una pull request verde:",
+      "words": [
+        {
+          "text": "Un",
+          "start": 83.188,
+          "end": 83.288
+        },
+        {
+          "text": "job",
+          "start": 83.328,
+          "end": 83.488
+        },
+        {
+          "text": "verde",
+          "start": 83.568,
+          "end": 83.888
+        },
+        {
+          "text": "non",
+          "start": 83.988,
+          "end": 84.129
+        },
+        {
+          "text": "è",
+          "start": 84.169,
+          "end": 84.209
+        },
+        {
+          "text": "una",
+          "start": 84.249,
+          "end": 84.369
+        },
+        {
+          "text": "pull",
+          "start": 84.449,
+          "end": 84.689
+        },
+        {
+          "text": "request",
+          "start": 84.729,
+          "end": 85.089
+        },
+        {
+          "text": "verde:",
+          "start": 85.169,
+          "end": 85.449
+        }
+      ]
+    },
+    {
+      "start": 85.969,
+      "end": 90.389,
+      "text": "nella PR scrivete sempre cosa ha cambiato l'agente e cosa avete verificato di persona.",
+      "words": [
+        {
+          "text": "nella",
+          "start": 85.969,
+          "end": 86.129
+        },
+        {
+          "text": "PR",
+          "start": 86.169,
+          "end": 86.489
+        },
+        {
+          "text": "scrivete",
+          "start": 86.649,
+          "end": 87.009
+        },
+        {
+          "text": "sempre",
+          "start": 87.069,
+          "end": 87.329
+        },
+        {
+          "text": "cosa",
+          "start": 87.389,
+          "end": 87.589
+        },
+        {
+          "text": "ha",
+          "start": 87.609,
+          "end": 87.649
+        },
+        {
+          "text": "cambiato",
+          "start": 87.709,
+          "end": 88.089
+        },
+        {
+          "text": "l'agente",
+          "start": 88.129,
+          "end": 88.569
+        },
+        {
+          "text": "e",
+          "start": 88.709,
+          "end": 88.74900000000001
+        },
+        {
+          "text": "cosa",
+          "start": 88.829,
+          "end": 89.049
+        },
+        {
+          "text": "avete",
+          "start": 89.109,
+          "end": 89.309
+        },
+        {
+          "text": "verificato",
+          "start": 89.349,
+          "end": 89.829
+        },
+        {
+          "text": "di",
+          "start": 89.869,
+          "end": 89.909
+        },
+        {
+          "text": "persona.",
+          "start": 89.949,
+          "end": 90.389
+        }
+      ]
+    },
+    {
+      "start": 91.089,
+      "end": 94.79,
+      "text": "Infine, quando un agente entra nel progetto va aggiornato il threat model:",
+      "words": [
+        {
+          "text": "Infine,",
+          "start": 91.089,
+          "end": 91.389
+        },
+        {
+          "text": "quando",
+          "start": 91.729,
+          "end": 91.949
+        },
+        {
+          "text": "un",
+          "start": 91.989,
+          "end": 92.049
+        },
+        {
+          "text": "agente",
+          "start": 92.069,
+          "end": 92.409
+        },
+        {
+          "text": "entra",
+          "start": 92.489,
+          "end": 92.689
+        },
+        {
+          "text": "nel",
+          "start": 92.749,
+          "end": 92.869
+        },
+        {
+          "text": "progetto",
+          "start": 92.909,
+          "end": 93.369
+        },
+        {
+          "text": "va",
+          "start": 93.549,
+          "end": 93.609
+        },
+        {
+          "text": "aggiornato",
+          "start": 93.649,
+          "end": 94.09
+        },
+        {
+          "text": "il",
+          "start": 94.11,
+          "end": 94.19
+        },
+        {
+          "text": "threat",
+          "start": 94.21,
+          "end": 94.43
+        },
+        {
+          "text": "model:",
+          "start": 94.51,
+          "end": 94.79
+        }
+      ]
+    },
+    {
+      "start": 95.19,
+      "end": 98.65,
+      "text": "l'agente è un nuovo soggetto che legge file e lancia comandi.",
+      "words": [
+        {
+          "text": "l'agente",
+          "start": 95.19,
+          "end": 95.59
+        },
+        {
+          "text": "è",
+          "start": 95.71,
+          "end": 95.75
+        },
+        {
+          "text": "un",
+          "start": 95.79,
+          "end": 95.87
+        },
+        {
+          "text": "nuovo",
+          "start": 95.91,
+          "end": 96.15
+        },
+        {
+          "text": "soggetto",
+          "start": 96.19,
+          "end": 96.69
+        },
+        {
+          "text": "che",
+          "start": 96.85,
+          "end": 96.95
+        },
+        {
+          "text": "legge",
+          "start": 97.03,
+          "end": 97.27
+        },
+        {
+          "text": "file",
+          "start": 97.35,
+          "end": 97.69
+        },
+        {
+          "text": "e",
+          "start": 97.89,
+          "end": 97.93
+        },
+        {
+          "text": "lancia",
+          "start": 97.99,
+          "end": 98.25
+        },
+        {
+          "text": "comandi.",
+          "start": 98.29,
+          "end": 98.65
+        }
+      ]
+    }
+  ]
+}

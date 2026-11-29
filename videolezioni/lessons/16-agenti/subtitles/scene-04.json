@@ -1,0 +1,1209 @@
+{
+  "duration": 95.71,
+  "segments": [
+    {
+      "start": 0.04,
+      "end": 4.181,
+      "text": "Un repository ha sempre convenzioni che il modello non può indovinare.",
+      "words": [
+        {
+          "text": "Un",
+          "start": 0.04,
+          "end": 0.12
+        },
+        {
+          "text": "repository",
+          "start": 0.18,
+          "end": 0.92
+        },
+        {
+          "text": "ha",
+          "start": 1.12,
+          "end": 1.18
+        },
+        {
+          "text": "sempre",
+          "start": 1.34,
+          "end": 1.64
+        },
+        {
+          "text": "convenzioni",
+          "start": 1.7,
+          "end": 2.521
+        },
+        {
+          "text": "che",
+          "start": 2.581,
+          "end": 2.681
+        },
+        {
+          "text": "il",
+          "start": 2.701,
+          "end": 2.761
+        },
+        {
+          "text": "modello",
+          "start": 2.801,
+          "end": 3.141
+        },
+        {
+          "text": "non",
+          "start": 3.201,
+          "end": 3.341
+        },
+        {
+          "text": "può",
+          "start": 3.401,
+          "end": 3.521
+        },
+        {
+          "text": "indovinare.",
+          "start": 3.601,
+          "end": 4.181
+        }
+      ]
+    },
+    {
+      "start": 4.961,
+      "end": 10.542,
+      "text": "AGENTS.md è un file Markdown nella radice del repository che documenta regole,",
+      "words": [
+        {
+          "text": "AGENTS.md",
+          "start": 4.961,
+          "end": 5.921
+        },
+        {
+          "text": "è",
+          "start": 6.481,
+          "end": 6.521
+        },
+        {
+          "text": "un",
+          "start": 6.561,
+          "end": 6.641
+        },
+        {
+          "text": "file",
+          "start": 6.681,
+          "end": 6.961
+        },
+        {
+          "text": "Markdown",
+          "start": 6.981,
+          "end": 7.662
+        },
+        {
+          "text": "nella",
+          "start": 7.802,
+          "end": 8.002
+        },
+        {
+          "text": "radice",
+          "start": 8.062,
+          "end": 8.402
+        },
+        {
+          "text": "del",
+          "start": 8.442,
+          "end": 8.562
+        },
+        {
+          "text": "repository",
+          "start": 8.582,
+          "end": 9.182
+        },
+        {
+          "text": "che",
+          "start": 9.482,
+          "end": 9.562
+        },
+        {
+          "text": "documenta",
+          "start": 9.602,
+          "end": 10.022
+        },
+        {
+          "text": "regole,",
+          "start": 10.142,
+          "end": 10.542
+        }
+      ]
+    },
+    {
+      "start": 10.862,
+      "end": 15.303,
+      "text": "architettura e comandi di verifica, caricato dall'harness nel contesto.",
+      "words": [
+        {
+          "text": "architettura",
+          "start": 10.862,
+          "end": 11.582
+        },
+        {
+          "text": "e",
+          "start": 11.962,
+          "end": 12.002
+        },
+        {
+          "text": "comandi",
+          "start": 12.063,
+          "end": 12.443
+        },
+        {
+          "text": "di",
+          "start": 12.483,
+          "end": 12.543
+        },
+        {
+          "text": "verifica,",
+          "start": 12.603,
+          "end": 13.063
+        },
+        {
+          "text": "caricato",
+          "start": 13.443,
+          "end": 13.883
+        },
+        {
+          "text": "dall'harness",
+          "start": 13.943,
+          "end": 14.483
+        },
+        {
+          "text": "nel",
+          "start": 14.623,
+          "end": 14.743
+        },
+        {
+          "text": "contesto.",
+          "start": 14.783,
+          "end": 15.303
+        }
+      ]
+    },
+    {
+      "start": 16.003,
+      "end": 21.484,
+      "text": "Attenzione: le istruzioni sono contesto riutilizzabile, non un controllo di qualità automatico,",
+      "words": [
+        {
+          "text": "Attenzione:",
+          "start": 16.003,
+          "end": 16.563
+        },
+        {
+          "text": "le",
+          "start": 17.044,
+          "end": 17.104
+        },
+        {
+          "text": "istruzioni",
+          "start": 17.164,
+          "end": 17.664
+        },
+        {
+          "text": "sono",
+          "start": 17.724,
+          "end": 17.904
+        },
+        {
+          "text": "contesto",
+          "start": 17.984,
+          "end": 18.504
+        },
+        {
+          "text": "riutilizzabile,",
+          "start": 18.544,
+          "end": 19.304
+        },
+        {
+          "text": "non",
+          "start": 19.644,
+          "end": 19.824
+        },
+        {
+          "text": "un",
+          "start": 19.884,
+          "end": 19.964
+        },
+        {
+          "text": "controllo",
+          "start": 20.004,
+          "end": 20.504
+        },
+        {
+          "text": "di",
+          "start": 20.524,
+          "end": 20.584
+        },
+        {
+          "text": "qualità",
+          "start": 20.624,
+          "end": 20.884
+        },
+        {
+          "text": "automatico,",
+          "start": 20.944,
+          "end": 21.484
+        }
+      ]
+    },
+    {
+      "start": 21.865,
+      "end": 25.065,
+      "text": "e bisogna sempre verificare che il proprio harness le legga davvero.",
+      "words": [
+        {
+          "text": "e",
+          "start": 21.865,
+          "end": 21.905
+        },
+        {
+          "text": "bisogna",
+          "start": 21.945,
+          "end": 22.285
+        },
+        {
+          "text": "sempre",
+          "start": 22.405,
+          "end": 22.725
+        },
+        {
+          "text": "verificare",
+          "start": 22.765,
+          "end": 23.305
+        },
+        {
+          "text": "che",
+          "start": 23.325,
+          "end": 23.405
+        },
+        {
+          "text": "il",
+          "start": 23.445,
+          "end": 23.485
+        },
+        {
+          "text": "proprio",
+          "start": 23.525,
+          "end": 23.805
+        },
+        {
+          "text": "harness",
+          "start": 23.845,
+          "end": 24.205
+        },
+        {
+          "text": "le",
+          "start": 24.325,
+          "end": 24.405
+        },
+        {
+          "text": "legga",
+          "start": 24.465,
+          "end": 24.665
+        },
+        {
+          "text": "davvero.",
+          "start": 24.705,
+          "end": 25.065
+        }
+      ]
+    },
+    {
+      "start": 26.225,
+      "end": 28.026,
+      "text": "Il file si articola in tre sezioni.",
+      "words": [
+        {
+          "text": "Il",
+          "start": 26.225,
+          "end": 26.305
+        },
+        {
+          "text": "file",
+          "start": 26.366,
+          "end": 26.666
+        },
+        {
+          "text": "si",
+          "start": 26.786,
+          "end": 26.846
+        },
+        {
+          "text": "articola",
+          "start": 26.906,
+          "end": 27.266
+        },
+        {
+          "text": "in",
+          "start": 27.326,
+          "end": 27.386
+        },
+        {
+          "text": "tre",
+          "start": 27.406,
+          "end": 27.526
+        },
+        {
+          "text": "sezioni.",
+          "start": 27.586,
+          "end": 28.026
+        }
+      ]
+    },
+    {
+      "start": 28.786,
+      "end": 33.287,
+      "text": "Context spiega cos'è il progetto, le tecnologie, dove stanno servizi,",
+      "words": [
+        {
+          "text": "Context",
+          "start": 28.786,
+          "end": 29.286
+        },
+        {
+          "text": "spiega",
+          "start": 29.486,
+          "end": 29.766
+        },
+        {
+          "text": "cos'è",
+          "start": 29.906,
+          "end": 30.106
+        },
+        {
+          "text": "il",
+          "start": 30.166,
+          "end": 30.226
+        },
+        {
+          "text": "progetto,",
+          "start": 30.246,
+          "end": 30.766
+        },
+        {
+          "text": "le",
+          "start": 31.086,
+          "end": 31.167
+        },
+        {
+          "text": "tecnologie,",
+          "start": 31.247,
+          "end": 31.927
+        },
+        {
+          "text": "dove",
+          "start": 32.307,
+          "end": 32.467
+        },
+        {
+          "text": "stanno",
+          "start": 32.507,
+          "end": 32.727
+        },
+        {
+          "text": "servizi,",
+          "start": 32.787,
+          "end": 33.287
+        }
+      ]
+    },
+    {
+      "start": 33.607,
+      "end": 35.047,
+      "text": "test e il threat model.",
+      "words": [
+        {
+          "text": "test",
+          "start": 33.607,
+          "end": 33.927
+        },
+        {
+          "text": "e",
+          "start": 34.227,
+          "end": 34.267
+        },
+        {
+          "text": "il",
+          "start": 34.307,
+          "end": 34.387
+        },
+        {
+          "text": "threat",
+          "start": 34.447,
+          "end": 34.667
+        },
+        {
+          "text": "model.",
+          "start": 34.747,
+          "end": 35.047
+        }
+      ]
+    },
+    {
+      "start": 36.028,
+      "end": 39.728,
+      "text": "Rules dichiara cosa non deve mai rompersi — come contratti HTTP,",
+      "words": [
+        {
+          "text": "Rules",
+          "start": 36.028,
+          "end": 36.308
+        },
+        {
+          "text": "dichiara",
+          "start": 36.448,
+          "end": 36.788
+        },
+        {
+          "text": "cosa",
+          "start": 36.868,
+          "end": 37.068
+        },
+        {
+          "text": "non",
+          "start": 37.128,
+          "end": 37.268
+        },
+        {
+          "text": "deve",
+          "start": 37.308,
+          "end": 37.488
+        },
+        {
+          "text": "mai",
+          "start": 37.548,
+          "end": 37.668
+        },
+        {
+          "text": "rompersi",
+          "start": 37.728,
+          "end": 38.188
+        },
+        {
+          "text": "—",
+          "start": 38.188,
+          "end": 38.338
+        },
+        {
+          "text": "come",
+          "start": 38.508,
+          "end": 38.648
+        },
+        {
+          "text": "contratti",
+          "start": 38.788,
+          "end": 39.208
+        },
+        {
+          "text": "HTTP,",
+          "start": 39.368,
+          "end": 39.728
+        }
+      ]
+    },
+    {
+      "start": 40.268,
+      "end": 46.81,
+      "text": "autenticazione quattrocentouno, ruoli quattrocentotré, validazione input, token, TLS, segreti,",
+      "words": [
+        {
+          "text": "autenticazione",
+          "start": 40.268,
+          "end": 40.969
+        },
+        {
+          "text": "quattrocentouno,",
+          "start": 41.009,
+          "end": 41.789
+        },
+        {
+          "text": "ruoli",
+          "start": 42.149,
+          "end": 42.389
+        },
+        {
+          "text": "quattrocentotré,",
+          "start": 42.409,
+          "end": 43.029
+        },
+        {
+          "text": "validazione",
+          "start": 43.549,
+          "end": 44.049
+        },
+        {
+          "text": "input,",
+          "start": 44.149,
+          "end": 44.469
+        },
+        {
+          "text": "token,",
+          "start": 44.689,
+          "end": 45.069
+        },
+        {
+          "text": "TLS,",
+          "start": 45.249,
+          "end": 45.85
+        },
+        {
+          "text": "segreti,",
+          "start": 46.35,
+          "end": 46.81
+        }
+      ]
+    },
+    {
+      "start": 47.17,
+      "end": 51.351,
+      "text": "file env, chiavi private e test esistenti — e cosa chiedere prima,",
+      "words": [
+        {
+          "text": "file",
+          "start": 47.17,
+          "end": 47.47
+        },
+        {
+          "text": "env,",
+          "start": 47.53,
+          "end": 47.71
+        },
+        {
+          "text": "chiavi",
+          "start": 48.15,
+          "end": 48.39
+        },
+        {
+          "text": "private",
+          "start": 48.45,
+          "end": 48.91
+        },
+        {
+          "text": "e",
+          "start": 49.01,
+          "end": 49.05
+        },
+        {
+          "text": "test",
+          "start": 49.11,
+          "end": 49.33
+        },
+        {
+          "text": "esistenti",
+          "start": 49.39,
+          "end": 49.97
+        },
+        {
+          "text": "—",
+          "start": 49.97,
+          "end": 50.12
+        },
+        {
+          "text": "e",
+          "start": 50.311,
+          "end": 50.351
+        },
+        {
+          "text": "cosa",
+          "start": 50.451,
+          "end": 50.691
+        },
+        {
+          "text": "chiedere",
+          "start": 50.731,
+          "end": 51.051
+        },
+        {
+          "text": "prima,",
+          "start": 51.091,
+          "end": 51.351
+        }
+      ]
+    },
+    {
+      "start": 51.651,
+      "end": 53.071,
+      "text": "come aggiungere una dipendenza.",
+      "words": [
+        {
+          "text": "come",
+          "start": 51.651,
+          "end": 51.811
+        },
+        {
+          "text": "aggiungere",
+          "start": 51.871,
+          "end": 52.331
+        },
+        {
+          "text": "una",
+          "start": 52.371,
+          "end": 52.471
+        },
+        {
+          "text": "dipendenza.",
+          "start": 52.511,
+          "end": 53.071
+        }
+      ]
+    },
+    {
+      "start": 54.091,
+      "end": 57.852,
+      "text": "Validate before finishing elenca i comandi esatti da lanciare dalla radice,",
+      "words": [
+        {
+          "text": "Validate",
+          "start": 54.091,
+          "end": 54.571
+        },
+        {
+          "text": "before",
+          "start": 54.611,
+          "end": 54.871
+        },
+        {
+          "text": "finishing",
+          "start": 54.911,
+          "end": 55.372
+        },
+        {
+          "text": "elenca",
+          "start": 55.592,
+          "end": 55.872
+        },
+        {
+          "text": "i",
+          "start": 55.972,
+          "end": 56.012
+        },
+        {
+          "text": "comandi",
+          "start": 56.032,
+          "end": 56.392
+        },
+        {
+          "text": "esatti",
+          "start": 56.432,
+          "end": 56.752
+        },
+        {
+          "text": "da",
+          "start": 56.792,
+          "end": 56.852
+        },
+        {
+          "text": "lanciare",
+          "start": 56.912,
+          "end": 57.272
+        },
+        {
+          "text": "dalla",
+          "start": 57.312,
+          "end": 57.472
+        },
+        {
+          "text": "radice,",
+          "start": 57.512,
+          "end": 57.852
+        }
+      ]
+    },
+    {
+      "start": 58.152,
+      "end": 61.353,
+      "text": "come ruff check, ruff format check e pytest:",
+      "words": [
+        {
+          "text": "come",
+          "start": 58.152,
+          "end": 58.312
+        },
+        {
+          "text": "ruff",
+          "start": 58.492,
+          "end": 58.652
+        },
+        {
+          "text": "check,",
+          "start": 58.752,
+          "end": 59.032
+        },
+        {
+          "text": "ruff",
+          "start": 59.432,
+          "end": 59.612
+        },
+        {
+          "text": "format",
+          "start": 59.732,
+          "end": 60.073
+        },
+        {
+          "text": "check",
+          "start": 60.153,
+          "end": 60.433
+        },
+        {
+          "text": "e",
+          "start": 60.773,
+          "end": 60.813
+        },
+        {
+          "text": "pytest:",
+          "start": 60.893,
+          "end": 61.353
+        }
+      ]
+    },
+    {
+      "start": 61.973,
+      "end": 65.194,
+      "text": "se un comando non funziona dalla radice, l'agente non lo eseguirà.",
+      "words": [
+        {
+          "text": "se",
+          "start": 61.973,
+          "end": 62.033
+        },
+        {
+          "text": "un",
+          "start": 62.093,
+          "end": 62.153
+        },
+        {
+          "text": "comando",
+          "start": 62.173,
+          "end": 62.493
+        },
+        {
+          "text": "non",
+          "start": 62.593,
+          "end": 62.753
+        },
+        {
+          "text": "funziona",
+          "start": 62.793,
+          "end": 63.173
+        },
+        {
+          "text": "dalla",
+          "start": 63.213,
+          "end": 63.373
+        },
+        {
+          "text": "radice,",
+          "start": 63.413,
+          "end": 63.773
+        },
+        {
+          "text": "l'agente",
+          "start": 64.033,
+          "end": 64.413
+        },
+        {
+          "text": "non",
+          "start": 64.533,
+          "end": 64.674
+        },
+        {
+          "text": "lo",
+          "start": 64.714,
+          "end": 64.774
+        },
+        {
+          "text": "eseguirà.",
+          "start": 64.814,
+          "end": 65.194
+        }
+      ]
+    },
+    {
+      "start": 66.054,
+      "end": 70.355,
+      "text": "Tenetelo breve, specifico e vero: un agente crede a ogni riga.",
+      "words": [
+        {
+          "text": "Tenetelo",
+          "start": 66.054,
+          "end": 66.454
+        },
+        {
+          "text": "breve,",
+          "start": 66.514,
+          "end": 66.834
+        },
+        {
+          "text": "specifico",
+          "start": 67.154,
+          "end": 67.754
+        },
+        {
+          "text": "e",
+          "start": 68.094,
+          "end": 68.134
+        },
+        {
+          "text": "vero:",
+          "start": 68.214,
+          "end": 68.474
+        },
+        {
+          "text": "un",
+          "start": 68.854,
+          "end": 68.934
+        },
+        {
+          "text": "agente",
+          "start": 68.974,
+          "end": 69.314
+        },
+        {
+          "text": "crede",
+          "start": 69.374,
+          "end": 69.695
+        },
+        {
+          "text": "a",
+          "start": 69.755,
+          "end": 69.795
+        },
+        {
+          "text": "ogni",
+          "start": 69.855,
+          "end": 70.055
+        },
+        {
+          "text": "riga.",
+          "start": 70.115,
+          "end": 70.355
+        }
+      ]
+    },
+    {
+      "start": 71.355,
+      "end": 74.976,
+      "text": "Per lavorare bene si usano tre prompt riutilizzabili: primo,",
+      "words": [
+        {
+          "text": "Per",
+          "start": 71.355,
+          "end": 71.475
+        },
+        {
+          "text": "lavorare",
+          "start": 71.515,
+          "end": 71.855
+        },
+        {
+          "text": "bene",
+          "start": 71.895,
+          "end": 72.135
+        },
+        {
+          "text": "si",
+          "start": 72.375,
+          "end": 72.435
+        },
+        {
+          "text": "usano",
+          "start": 72.495,
+          "end": 72.735
+        },
+        {
+          "text": "tre",
+          "start": 72.815,
+          "end": 72.935
+        },
+        {
+          "text": "prompt",
+          "start": 73.035,
+          "end": 73.275
+        },
+        {
+          "text": "riutilizzabili:",
+          "start": 73.375,
+          "end": 74.155
+        },
+        {
+          "text": "primo,",
+          "start": 74.696,
+          "end": 74.976
+        }
+      ]
+    },
+    {
+      "start": 75.176,
+      "end": 80.737,
+      "text": "pianificare in sola lettura elencando file, servizi e test senza modificare nulla;",
+      "words": [
+        {
+          "text": "pianificare",
+          "start": 75.176,
+          "end": 75.856
+        },
+        {
+          "text": "in",
+          "start": 75.896,
+          "end": 75.956
+        },
+        {
+          "text": "sola",
+          "start": 76.036,
+          "end": 76.256
+        },
+        {
+          "text": "lettura",
+          "start": 76.316,
+          "end": 76.736
+        },
+        {
+          "text": "elencando",
+          "start": 76.996,
+          "end": 77.456
+        },
+        {
+          "text": "file,",
+          "start": 77.556,
+          "end": 77.956
+        },
+        {
+          "text": "servizi",
+          "start": 78.236,
+          "end": 78.816
+        },
+        {
+          "text": "e",
+          "start": 79.077,
+          "end": 79.117
+        },
+        {
+          "text": "test",
+          "start": 79.237,
+          "end": 79.537
+        },
+        {
+          "text": "senza",
+          "start": 79.697,
+          "end": 79.957
+        },
+        {
+          "text": "modificare",
+          "start": 79.997,
+          "end": 80.437
+        },
+        {
+          "text": "nulla;",
+          "start": 80.497,
+          "end": 80.737
+        }
+      ]
+    },
+    {
+      "start": 81.497,
+      "end": 86.638,
+      "text": "secondo, realizzare un passo del piano con i test lasciando intatti contratti e sicurezza ed",
+      "words": [
+        {
+          "text": "secondo,",
+          "start": 81.497,
+          "end": 81.917
+        },
+        {
+          "text": "realizzare",
+          "start": 82.137,
+          "end": 82.637
+        },
+        {
+          "text": "un",
+          "start": 82.677,
+          "end": 82.737
+        },
+        {
+          "text": "passo",
+          "start": 82.777,
+          "end": 83.037
+        },
+        {
+          "text": "del",
+          "start": 83.077,
+          "end": 83.177
+        },
+        {
+          "text": "piano",
+          "start": 83.217,
+          "end": 83.457
+        },
+        {
+          "text": "con",
+          "start": 83.497,
+          "end": 83.617
+        },
+        {
+          "text": "i",
+          "start": 83.637,
+          "end": 83.677
+        },
+        {
+          "text": "test",
+          "start": 83.697,
+          "end": 83.958
+        },
+        {
+          "text": "lasciando",
+          "start": 84.398,
+          "end": 84.738
+        },
+        {
+          "text": "intatti",
+          "start": 84.778,
+          "end": 85.098
+        },
+        {
+          "text": "contratti",
+          "start": 85.178,
+          "end": 85.698
+        },
+        {
+          "text": "e",
+          "start": 85.758,
+          "end": 85.798
+        },
+        {
+          "text": "sicurezza",
+          "start": 85.838,
+          "end": 86.358
+        },
+        {
+          "text": "ed",
+          "start": 86.558,
+          "end": 86.638
+        }
+      ]
+    },
+    {
+      "start": 86.678,
+      "end": 88.118,
+      "text": "eseguendo linter e test;",
+      "words": [
+        {
+          "text": "eseguendo",
+          "start": 86.678,
+          "end": 87.098
+        },
+        {
+          "text": "linter",
+          "start": 87.198,
+          "end": 87.578
+        },
+        {
+          "text": "e",
+          "start": 87.738,
+          "end": 87.778
+        },
+        {
+          "text": "test;",
+          "start": 87.858,
+          "end": 88.118
+        }
+      ]
+    },
+    {
+      "start": 89.059,
+      "end": 92.699,
+      "text": "terzo, far rivedere il diff in sola lettura cercando bug,",
+      "words": [
+        {
+          "text": "terzo,",
+          "start": 89.059,
+          "end": 89.439
+        },
+        {
+          "text": "far",
+          "start": 89.699,
+          "end": 89.859
+        },
+        {
+          "text": "rivedere",
+          "start": 89.939,
+          "end": 90.359
+        },
+        {
+          "text": "il",
+          "start": 90.399,
+          "end": 90.479
+        },
+        {
+          "text": "diff",
+          "start": 90.539,
+          "end": 90.739
+        },
+        {
+          "text": "in",
+          "start": 90.839,
+          "end": 90.899
+        },
+        {
+          "text": "sola",
+          "start": 90.979,
+          "end": 91.179
+        },
+        {
+          "text": "lettura",
+          "start": 91.219,
+          "end": 91.619
+        },
+        {
+          "text": "cercando",
+          "start": 91.919,
+          "end": 92.319
+        },
+        {
+          "text": "bug,",
+          "start": 92.439,
+          "end": 92.699
+        }
+      ]
+    },
+    {
+      "start": 93.039,
+      "end": 95.46,
+      "text": "test mancanti e modifiche non pertinenti.",
+      "words": [
+        {
+          "text": "test",
+          "start": 93.039,
+          "end": 93.239
+        },
+        {
+          "text": "mancanti",
+          "start": 93.299,
+          "end": 93.8
+        },
+        {
+          "text": "e",
+          "start": 94.1,
+          "end": 94.14
+        },
+        {
+          "text": "modifiche",
+          "start": 94.2,
+          "end": 94.62
+        },
+        {
+          "text": "non",
+          "start": 94.72,
+          "end": 94.86
+        },
+        {
+          "text": "pertinenti.",
+          "start": 94.9,
+          "end": 95.46
+        }
+      ]
+    }
+  ]
+}

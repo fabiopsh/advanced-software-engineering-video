@@ -1,0 +1,1093 @@
+{
+  "duration": 77.62,
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 4.561,
+      "text": "Benvenuti al sedicesimo capitolo: agenti AI e qualità del codice.",
+      "words": [
+        {
+          "text": "Benvenuti",
+          "start": 0.08,
+          "end": 0.54
+        },
+        {
+          "text": "al",
+          "start": 0.6,
+          "end": 0.68
+        },
+        {
+          "text": "sedicesimo",
+          "start": 0.78,
+          "end": 1.32
+        },
+        {
+          "text": "capitolo:",
+          "start": 1.36,
+          "end": 1.78
+        },
+        {
+          "text": "agenti",
+          "start": 2.2,
+          "end": 2.66
+        },
+        {
+          "text": "AI",
+          "start": 2.76,
+          "end": 3.16
+        },
+        {
+          "text": "e",
+          "start": 3.4,
+          "end": 3.44
+        },
+        {
+          "text": "qualità",
+          "start": 3.6,
+          "end": 3.941
+        },
+        {
+          "text": "del",
+          "start": 4.001,
+          "end": 4.141
+        },
+        {
+          "text": "codice.",
+          "start": 4.201,
+          "end": 4.561
+        }
+      ]
+    },
+    {
+      "start": 5.641,
+      "end": 8.621,
+      "text": "Un agente AI scrive codice e lancia comandi da solo,",
+      "words": [
+        {
+          "text": "Un",
+          "start": 5.641,
+          "end": 5.741
+        },
+        {
+          "text": "agente",
+          "start": 5.761,
+          "end": 6.041
+        },
+        {
+          "text": "AI",
+          "start": 6.121,
+          "end": 6.461
+        },
+        {
+          "text": "scrive",
+          "start": 6.641,
+          "end": 6.921
+        },
+        {
+          "text": "codice",
+          "start": 7.001,
+          "end": 7.401
+        },
+        {
+          "text": "e",
+          "start": 7.521,
+          "end": 7.561
+        },
+        {
+          "text": "lancia",
+          "start": 7.621,
+          "end": 7.881
+        },
+        {
+          "text": "comandi",
+          "start": 7.921,
+          "end": 8.201
+        },
+        {
+          "text": "da",
+          "start": 8.241,
+          "end": 8.301
+        },
+        {
+          "text": "solo,",
+          "start": 8.361,
+          "end": 8.621
+        }
+      ]
+    },
+    {
+      "start": 8.961,
+      "end": 12.042,
+      "text": "ma non conosce le convenzioni del progetto e può sbagliare.",
+      "words": [
+        {
+          "text": "ma",
+          "start": 8.961,
+          "end": 9.021
+        },
+        {
+          "text": "non",
+          "start": 9.161,
+          "end": 9.301
+        },
+        {
+          "text": "conosce",
+          "start": 9.361,
+          "end": 9.841
+        },
+        {
+          "text": "le",
+          "start": 9.881,
+          "end": 9.941
+        },
+        {
+          "text": "convenzioni",
+          "start": 9.981,
+          "end": 10.461
+        },
+        {
+          "text": "del",
+          "start": 10.501,
+          "end": 10.601
+        },
+        {
+          "text": "progetto",
+          "start": 10.621,
+          "end": 11.101
+        },
+        {
+          "text": "e",
+          "start": 11.261,
+          "end": 11.301
+        },
+        {
+          "text": "può",
+          "start": 11.381,
+          "end": 11.481
+        },
+        {
+          "text": "sbagliare.",
+          "start": 11.541,
+          "end": 12.042
+        }
+      ]
+    },
+    {
+      "start": 12.722,
+      "end": 17.722,
+      "text": "Per questo agente, controlli locali e continuous integration lavorano insieme in cinque passi:",
+      "words": [
+        {
+          "text": "Per",
+          "start": 12.722,
+          "end": 12.822
+        },
+        {
+          "text": "questo",
+          "start": 12.862,
+          "end": 13.062
+        },
+        {
+          "text": "agente,",
+          "start": 13.102,
+          "end": 13.482
+        },
+        {
+          "text": "controlli",
+          "start": 13.662,
+          "end": 14.142
+        },
+        {
+          "text": "locali",
+          "start": 14.202,
+          "end": 14.582
+        },
+        {
+          "text": "e",
+          "start": 14.682,
+          "end": 14.722
+        },
+        {
+          "text": "continuous",
+          "start": 14.782,
+          "end": 15.262
+        },
+        {
+          "text": "integration",
+          "start": 15.322,
+          "end": 15.862
+        },
+        {
+          "text": "lavorano",
+          "start": 16.022,
+          "end": 16.362
+        },
+        {
+          "text": "insieme",
+          "start": 16.402,
+          "end": 16.762
+        },
+        {
+          "text": "in",
+          "start": 16.902,
+          "end": 16.982
+        },
+        {
+          "text": "cinque",
+          "start": 17.042,
+          "end": 17.342
+        },
+        {
+          "text": "passi:",
+          "start": 17.382,
+          "end": 17.722
+        }
+      ]
+    },
+    {
+      "start": 18.582,
+      "end": 23.743,
+      "text": "AGENTS.md fornisce regole e comandi; persona e agente scrivono il codice;",
+      "words": [
+        {
+          "text": "AGENTS.md",
+          "start": 18.582,
+          "end": 19.663
+        },
+        {
+          "text": "fornisce",
+          "start": 19.983,
+          "end": 20.423
+        },
+        {
+          "text": "regole",
+          "start": 20.483,
+          "end": 20.763
+        },
+        {
+          "text": "e",
+          "start": 20.803,
+          "end": 20.843
+        },
+        {
+          "text": "comandi;",
+          "start": 20.863,
+          "end": 21.263
+        },
+        {
+          "text": "persona",
+          "start": 21.763,
+          "end": 22.183
+        },
+        {
+          "text": "e",
+          "start": 22.243,
+          "end": 22.283
+        },
+        {
+          "text": "agente",
+          "start": 22.323,
+          "end": 22.783
+        },
+        {
+          "text": "scrivono",
+          "start": 22.883,
+          "end": 23.223
+        },
+        {
+          "text": "il",
+          "start": 23.263,
+          "end": 23.323
+        },
+        {
+          "text": "codice;",
+          "start": 23.363,
+          "end": 23.743
+        }
+      ]
+    },
+    {
+      "start": 24.403,
+      "end": 28.324,
+      "text": "i controlli locali pre-commit danno un riscontro veloce a ogni commit;",
+      "words": [
+        {
+          "text": "i",
+          "start": 24.403,
+          "end": 24.443
+        },
+        {
+          "text": "controlli",
+          "start": 24.463,
+          "end": 24.823
+        },
+        {
+          "text": "locali",
+          "start": 24.883,
+          "end": 25.223
+        },
+        {
+          "text": "pre-commit",
+          "start": 25.383,
+          "end": 26.063
+        },
+        {
+          "text": "danno",
+          "start": 26.243,
+          "end": 26.483
+        },
+        {
+          "text": "un",
+          "start": 26.543,
+          "end": 26.603
+        },
+        {
+          "text": "riscontro",
+          "start": 26.643,
+          "end": 27.063
+        },
+        {
+          "text": "veloce",
+          "start": 27.103,
+          "end": 27.464
+        },
+        {
+          "text": "a",
+          "start": 27.604,
+          "end": 27.644
+        },
+        {
+          "text": "ogni",
+          "start": 27.724,
+          "end": 27.884
+        },
+        {
+          "text": "commit;",
+          "start": 27.944,
+          "end": 28.324
+        }
+      ]
+    },
+    {
+      "start": 29.084,
+      "end": 32.804,
+      "text": "la CI ripete tutto su una macchina pulita con test e analisi;",
+      "words": [
+        {
+          "text": "la",
+          "start": 29.084,
+          "end": 29.164
+        },
+        {
+          "text": "CI",
+          "start": 29.344,
+          "end": 29.724
+        },
+        {
+          "text": "ripete",
+          "start": 29.924,
+          "end": 30.224
+        },
+        {
+          "text": "tutto",
+          "start": 30.304,
+          "end": 30.584
+        },
+        {
+          "text": "su",
+          "start": 30.664,
+          "end": 30.724
+        },
+        {
+          "text": "una",
+          "start": 30.764,
+          "end": 30.864
+        },
+        {
+          "text": "macchina",
+          "start": 30.884,
+          "end": 31.204
+        },
+        {
+          "text": "pulita",
+          "start": 31.244,
+          "end": 31.584
+        },
+        {
+          "text": "con",
+          "start": 31.644,
+          "end": 31.784
+        },
+        {
+          "text": "test",
+          "start": 31.864,
+          "end": 32.144
+        },
+        {
+          "text": "e",
+          "start": 32.264,
+          "end": 32.304
+        },
+        {
+          "text": "analisi;",
+          "start": 32.384,
+          "end": 32.804
+        }
+      ]
+    },
+    {
+      "start": 33.264,
+      "end": 36.065,
+      "text": "infine una persona rivede la pull request e decide.",
+      "words": [
+        {
+          "text": "infine",
+          "start": 33.264,
+          "end": 33.564
+        },
+        {
+          "text": "una",
+          "start": 33.684,
+          "end": 33.804
+        },
+        {
+          "text": "persona",
+          "start": 33.844,
+          "end": 34.284
+        },
+        {
+          "text": "rivede",
+          "start": 34.424,
+          "end": 34.704
+        },
+        {
+          "text": "la",
+          "start": 34.744,
+          "end": 34.804
+        },
+        {
+          "text": "pull",
+          "start": 34.844,
+          "end": 35.025
+        },
+        {
+          "text": "request",
+          "start": 35.025,
+          "end": 35.405
+        },
+        {
+          "text": "e",
+          "start": 35.625,
+          "end": 35.665
+        },
+        {
+          "text": "decide.",
+          "start": 35.725,
+          "end": 36.065
+        }
+      ]
+    },
+    {
+      "start": 37.105,
+      "end": 39.125,
+      "text": "Ogni pezzo copre ciò che gli altri non coprono:",
+      "words": [
+        {
+          "text": "Ogni",
+          "start": 37.105,
+          "end": 37.265
+        },
+        {
+          "text": "pezzo",
+          "start": 37.305,
+          "end": 37.585
+        },
+        {
+          "text": "copre",
+          "start": 37.705,
+          "end": 37.925
+        },
+        {
+          "text": "ciò",
+          "start": 37.985,
+          "end": 38.085
+        },
+        {
+          "text": "che",
+          "start": 38.125,
+          "end": 38.205
+        },
+        {
+          "text": "gli",
+          "start": 38.225,
+          "end": 38.305
+        },
+        {
+          "text": "altri",
+          "start": 38.345,
+          "end": 38.565
+        },
+        {
+          "text": "non",
+          "start": 38.605,
+          "end": 38.725
+        },
+        {
+          "text": "coprono:",
+          "start": 38.765,
+          "end": 39.125
+        }
+      ]
+    },
+    {
+      "start": 39.565,
+      "end": 43.446,
+      "text": "l'AI genera, gli strumenti verificano, gli ingegneri decidono.",
+      "words": [
+        {
+          "text": "l'AI",
+          "start": 39.565,
+          "end": 39.905
+        },
+        {
+          "text": "genera,",
+          "start": 40.005,
+          "end": 40.365
+        },
+        {
+          "text": "gli",
+          "start": 40.625,
+          "end": 40.765
+        },
+        {
+          "text": "strumenti",
+          "start": 40.825,
+          "end": 41.245
+        },
+        {
+          "text": "verificano,",
+          "start": 41.265,
+          "end": 41.745
+        },
+        {
+          "text": "gli",
+          "start": 41.925,
+          "end": 42.085
+        },
+        {
+          "text": "ingegneri",
+          "start": 42.245,
+          "end": 42.786
+        },
+        {
+          "text": "decidono.",
+          "start": 42.986,
+          "end": 43.446
+        }
+      ]
+    },
+    {
+      "start": 44.426,
+      "end": 47.206,
+      "text": "Che differenza c'è tra un chatbot e un agente AI?",
+      "words": [
+        {
+          "text": "Che",
+          "start": 44.426,
+          "end": 44.486
+        },
+        {
+          "text": "differenza",
+          "start": 44.526,
+          "end": 44.886
+        },
+        {
+          "text": "c'è",
+          "start": 44.966,
+          "end": 45.066
+        },
+        {
+          "text": "tra",
+          "start": 45.166,
+          "end": 45.286
+        },
+        {
+          "text": "un",
+          "start": 45.386,
+          "end": 45.466
+        },
+        {
+          "text": "chatbot",
+          "start": 45.546,
+          "end": 46.046
+        },
+        {
+          "text": "e",
+          "start": 46.346,
+          "end": 46.386
+        },
+        {
+          "text": "un",
+          "start": 46.466,
+          "end": 46.526
+        },
+        {
+          "text": "agente",
+          "start": 46.546,
+          "end": 46.846
+        },
+        {
+          "text": "AI?",
+          "start": 46.906,
+          "end": 47.206
+        }
+      ]
+    },
+    {
+      "start": 48.086,
+      "end": 52.167,
+      "text": "A differenza di un chatbot, un agente lavora verso un obiettivo in un ciclo continuo",
+      "words": [
+        {
+          "text": "A",
+          "start": 48.086,
+          "end": 48.126
+        },
+        {
+          "text": "differenza",
+          "start": 48.146,
+          "end": 48.526
+        },
+        {
+          "text": "di",
+          "start": 48.566,
+          "end": 48.606
+        },
+        {
+          "text": "un",
+          "start": 48.626,
+          "end": 48.706
+        },
+        {
+          "text": "chatbot,",
+          "start": 48.746,
+          "end": 49.206
+        },
+        {
+          "text": "un",
+          "start": 49.426,
+          "end": 49.506
+        },
+        {
+          "text": "agente",
+          "start": 49.526,
+          "end": 49.826
+        },
+        {
+          "text": "lavora",
+          "start": 49.866,
+          "end": 50.106
+        },
+        {
+          "text": "verso",
+          "start": 50.146,
+          "end": 50.366
+        },
+        {
+          "text": "un",
+          "start": 50.406,
+          "end": 50.467
+        },
+        {
+          "text": "obiettivo",
+          "start": 50.507,
+          "end": 51.027
+        },
+        {
+          "text": "in",
+          "start": 51.167,
+          "end": 51.227
+        },
+        {
+          "text": "un",
+          "start": 51.287,
+          "end": 51.347
+        },
+        {
+          "text": "ciclo",
+          "start": 51.407,
+          "end": 51.687
+        },
+        {
+          "text": "continuo",
+          "start": 51.727,
+          "end": 52.167
+        }
+      ]
+    },
+    {
+      "start": 52.207,
+      "end": 54.867,
+      "text": "di quattro fasi: plan, per scegliere i passi;",
+      "words": [
+        {
+          "text": "di",
+          "start": 52.207,
+          "end": 52.247
+        },
+        {
+          "text": "quattro",
+          "start": 52.287,
+          "end": 52.547
+        },
+        {
+          "text": "fasi:",
+          "start": 52.587,
+          "end": 52.887
+        },
+        {
+          "text": "plan,",
+          "start": 53.347,
+          "end": 53.647
+        },
+        {
+          "text": "per",
+          "start": 54.007,
+          "end": 54.127
+        },
+        {
+          "text": "scegliere",
+          "start": 54.167,
+          "end": 54.467
+        },
+        {
+          "text": "i",
+          "start": 54.507,
+          "end": 54.547
+        },
+        {
+          "text": "passi;",
+          "start": 54.547,
+          "end": 54.867
+        }
+      ]
+    },
+    {
+      "start": 55.487,
+      "end": 57.907,
+      "text": "act, per modificare file e lanciare comandi;",
+      "words": [
+        {
+          "text": "act,",
+          "start": 55.487,
+          "end": 55.707
+        },
+        {
+          "text": "per",
+          "start": 56.007,
+          "end": 56.127
+        },
+        {
+          "text": "modificare",
+          "start": 56.187,
+          "end": 56.627
+        },
+        {
+          "text": "file",
+          "start": 56.667,
+          "end": 56.987
+        },
+        {
+          "text": "e",
+          "start": 57.107,
+          "end": 57.147
+        },
+        {
+          "text": "lanciare",
+          "start": 57.187,
+          "end": 57.507
+        },
+        {
+          "text": "comandi;",
+          "start": 57.547,
+          "end": 57.907
+        }
+      ]
+    },
+    {
+      "start": 58.528,
+      "end": 63.268,
+      "text": "observe, per leggere i risultati; e iterate, per correggere e ricominciare.",
+      "words": [
+        {
+          "text": "observe,",
+          "start": 58.528,
+          "end": 58.968
+        },
+        {
+          "text": "per",
+          "start": 59.288,
+          "end": 59.408
+        },
+        {
+          "text": "leggere",
+          "start": 59.488,
+          "end": 59.808
+        },
+        {
+          "text": "i",
+          "start": 59.868,
+          "end": 59.908
+        },
+        {
+          "text": "risultati;",
+          "start": 59.928,
+          "end": 60.468
+        },
+        {
+          "text": "e",
+          "start": 60.828,
+          "end": 60.868
+        },
+        {
+          "text": "iterate,",
+          "start": 61.048,
+          "end": 61.528
+        },
+        {
+          "text": "per",
+          "start": 61.748,
+          "end": 61.888
+        },
+        {
+          "text": "correggere",
+          "start": 61.948,
+          "end": 62.468
+        },
+        {
+          "text": "e",
+          "start": 62.608,
+          "end": 62.648
+        },
+        {
+          "text": "ricominciare.",
+          "start": 62.688,
+          "end": 63.268
+        }
+      ]
+    },
+    {
+      "start": 63.948,
+      "end": 67.869,
+      "text": "Le fasi act e observe sono quelle in cui l'harness esegue comandi reali,",
+      "words": [
+        {
+          "text": "Le",
+          "start": 63.948,
+          "end": 64.008
+        },
+        {
+          "text": "fasi",
+          "start": 64.048,
+          "end": 64.268
+        },
+        {
+          "text": "act",
+          "start": 64.528,
+          "end": 64.768
+        },
+        {
+          "text": "e",
+          "start": 64.988,
+          "end": 65.028
+        },
+        {
+          "text": "observe",
+          "start": 65.048,
+          "end": 65.508
+        },
+        {
+          "text": "sono",
+          "start": 65.668,
+          "end": 65.828
+        },
+        {
+          "text": "quelle",
+          "start": 65.868,
+          "end": 66.029
+        },
+        {
+          "text": "in",
+          "start": 66.069,
+          "end": 66.10900000000001
+        },
+        {
+          "text": "cui",
+          "start": 66.129,
+          "end": 66.269
+        },
+        {
+          "text": "l'harness",
+          "start": 66.329,
+          "end": 66.709
+        },
+        {
+          "text": "esegue",
+          "start": 66.769,
+          "end": 67.069
+        },
+        {
+          "text": "comandi",
+          "start": 67.129,
+          "end": 67.469
+        },
+        {
+          "text": "reali,",
+          "start": 67.509,
+          "end": 67.869
+        }
+      ]
+    },
+    {
+      "start": 68.109,
+      "end": 70.569,
+      "text": "come linter e test, se l'agente li conosce.",
+      "words": [
+        {
+          "text": "come",
+          "start": 68.109,
+          "end": 68.269
+        },
+        {
+          "text": "linter",
+          "start": 68.429,
+          "end": 68.809
+        },
+        {
+          "text": "e",
+          "start": 68.989,
+          "end": 69.02900000000001
+        },
+        {
+          "text": "test,",
+          "start": 69.109,
+          "end": 69.389
+        },
+        {
+          "text": "se",
+          "start": 69.629,
+          "end": 69.709
+        },
+        {
+          "text": "l'agente",
+          "start": 69.769,
+          "end": 70.069
+        },
+        {
+          "text": "li",
+          "start": 70.109,
+          "end": 70.169
+        },
+        {
+          "text": "conosce.",
+          "start": 70.189,
+          "end": 70.569
+        }
+      ]
+    },
+    {
+      "start": 71.189,
+      "end": 75.05,
+      "text": "Ricordate sempre: la persona resta responsabile, approva le modifiche,",
+      "words": [
+        {
+          "text": "Ricordate",
+          "start": 71.189,
+          "end": 71.569
+        },
+        {
+          "text": "sempre:",
+          "start": 71.609,
+          "end": 71.889
+        },
+        {
+          "text": "la",
+          "start": 72.209,
+          "end": 72.269
+        },
+        {
+          "text": "persona",
+          "start": 72.309,
+          "end": 72.689
+        },
+        {
+          "text": "resta",
+          "start": 72.889,
+          "end": 73.109
+        },
+        {
+          "text": "responsabile,",
+          "start": 73.169,
+          "end": 73.77
+        },
+        {
+          "text": "approva",
+          "start": 74.17,
+          "end": 74.51
+        },
+        {
+          "text": "le",
+          "start": 74.55,
+          "end": 74.61
+        },
+        {
+          "text": "modifiche,",
+          "start": 74.63,
+          "end": 75.05
+        }
+      ]
+    },
+    {
+      "start": 75.39,
+      "end": 77.37,
+      "text": "legge il diff e giudica il risultato.",
+      "words": [
+        {
+          "text": "legge",
+          "start": 75.39,
+          "end": 75.65
+        },
+        {
+          "text": "il",
+          "start": 75.69,
+          "end": 75.75
+        },
+        {
+          "text": "diff",
+          "start": 75.77,
+          "end": 75.97
+        },
+        {
+          "text": "e",
+          "start": 76.33,
+          "end": 76.37
+        },
+        {
+          "text": "giudica",
+          "start": 76.47,
+          "end": 76.77
+        },
+        {
+          "text": "il",
+          "start": 76.81,
+          "end": 76.87
+        },
+        {
+          "text": "risultato.",
+          "start": 76.89,
+          "end": 77.37
+        }
+      ]
+    }
+  ]
+}

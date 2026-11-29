@@ -1,5 +1,56 @@
 # Revisione didattica — Advanced Software Engineering
 
+## Versione 9 (2026-11-28)
+
+Aggiunta la teoria del laboratorio 13 (AI Agents and Code Quality, prof. Bocci, 40 slide) come capitolo 16, in coda
+alla Parte IV. Su richiesta dell'utente sono esclusi i task del laboratorio e le soluzioni operative; restano i
+concetti e gli esempi che li illustrano. Il PDF è copiato in `Slide Laboratorio/`. Nessun capitolo esistente
+modificato; guida: una frase nella Parte IV e la sigla PR.
+
+PDF: `ASE_Appunti_v9.pdf`, 161 pagine.
+
+### Indici
+
+| Cap. | Titolo | Parole | Gulpease prima | Gulpease dopo | Frasi > 30 prima | dopo | Comprensibilità |
+|---|---|---|---|---|---|---|---|
+| 16 | Agenti AI e qualità del codice | 2034 | 65,8 | 66,2 | 2,3% | 0,6% | 8 |
+
+Gulpease di tutto il documento: 63,0. La frase lunga rimasta è un blocco di codice.
+
+### Errori corretti
+
+| # | Dove | Problema | Correzione | Origine |
+|---|---|---|---|---|
+| 1 | cap. 16 | "AGENTS.md" sillabato a fine riga ("AGEN-TS.md") | Racchiuso in `\mbox` nel testo | stesura |
+| 2 | cap. 16 | Tre frasi oltre 30 parole | Spezzate | stesura |
+
+### Scelte e deduzioni
+
+- §16.5: la definizione di hook delle slide parla di eventi "nel flusso di lavoro di un agente AI"; il testo la
+  riporta così e la collega al `git commit`, che è l'evento usato da pre-commit.
+- §16.3: l'estratto di AGENTS.md è accorciato (tolti i nomi dei servizi e la riga su `ROLES_FOR`, specifici
+  dell'applicazione del laboratorio).
+- §16.6.2: l'esempio della moltiplicazione riassume le slide di soluzione 38–40 senza il codice dei test.
+- Figure 16.1–16.4 ridisegnate dalle slide 6, 7, 8, 15, con le etichette tradotte dove non sono termini tecnici.
+
+### Aggiunte
+
+Brevi glosse non segnate: pull request (guida), Bruno come strumento di test delle richieste HTTP (§16.6.1), threat model
+come documento delle protezioni e delle minacce, e il motivo per cui va aggiornato quando entra un agente (§16.7). Nessun
+approfondimento con la nota "[contenuto aggiuntivo]".
+
+### Escluso dalle fonti
+
+- Prerequisiti software, scelta del progetto, richiamo dei laboratori precedenti (p.3–5).
+- I cinque task e la loro panoramica (p.21–25, 28), le risorse (p.30), "if you are stuck" (p.32).
+- Le soluzioni operative: `pyproject.toml` (p.33), `.pre-commit-config.yaml` (p.34, resta solo detect-private-key), il
+  job `quality` di GitHub Actions (p.37, resta solo l'idea del controllo delle versioni).
+
+### Limiti
+
+- Figure riguardate a grandezza reale; non riletto a schermo ogni pagina.
+- Il quiz in `quiz/` non contiene domande sul capitolo 16.
+
 ## Versione 8 (2026-11-25)
 
 Aggiunta la lezione 15 (Quantum Software Engineering 101, 102 slide) come capitolo 15, in coda alla Parte IV (secondo

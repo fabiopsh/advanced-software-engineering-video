@@ -193,6 +193,17 @@
       "status": "ready",
       "scenes_count": 12,
       "estimated_minutes": 16
+    },
+    {
+      "id": "16-agenti",
+      "chapter": 16,
+      "part": "parte-4",
+      "icon": "code",
+      "title": "Agenti AI e qualità del codice",
+      "summary": "Agenti AI e ciclo plan-act-observe-iterate, harness (tools, context, permissions), guardrail, AGENTS.md, Ruff, pre-commit, CI e revisione umana.",
+      "status": "ready",
+      "scenes_count": 9,
+      "estimated_minutes": 13
     }
   ]
 }

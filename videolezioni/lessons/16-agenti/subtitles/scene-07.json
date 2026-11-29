@@ -1,0 +1,1252 @@
+{
+  "duration": 86.97,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 4.981,
+      "text": "Perché eseguire gli stessi controlli sia in locale sia nella continuous integration?",
+      "words": [
+        {
+          "text": "Perché",
+          "start": 0.02,
+          "end": 0.32
+        },
+        {
+          "text": "eseguire",
+          "start": 0.46,
+          "end": 0.96
+        },
+        {
+          "text": "gli",
+          "start": 0.98,
+          "end": 1.12
+        },
+        {
+          "text": "stessi",
+          "start": 1.18,
+          "end": 1.5
+        },
+        {
+          "text": "controlli",
+          "start": 1.56,
+          "end": 2.14
+        },
+        {
+          "text": "sia",
+          "start": 2.42,
+          "end": 2.56
+        },
+        {
+          "text": "in",
+          "start": 2.62,
+          "end": 2.68
+        },
+        {
+          "text": "locale",
+          "start": 2.72,
+          "end": 3.16
+        },
+        {
+          "text": "sia",
+          "start": 3.44,
+          "end": 3.58
+        },
+        {
+          "text": "nella",
+          "start": 3.64,
+          "end": 3.8
+        },
+        {
+          "text": "continuous",
+          "start": 3.84,
+          "end": 4.3
+        },
+        {
+          "text": "integration?",
+          "start": 4.381,
+          "end": 4.981
+        }
+      ]
+    },
+    {
+      "start": 5.701,
+      "end": 8.861,
+      "text": "Cambiano chi li può saltare e quanto ci si può fidare.",
+      "words": [
+        {
+          "text": "Cambiano",
+          "start": 5.701,
+          "end": 6.141
+        },
+        {
+          "text": "chi",
+          "start": 6.241,
+          "end": 6.361
+        },
+        {
+          "text": "li",
+          "start": 6.421,
+          "end": 6.501
+        },
+        {
+          "text": "può",
+          "start": 6.541,
+          "end": 6.621
+        },
+        {
+          "text": "saltare",
+          "start": 6.761,
+          "end": 7.281
+        },
+        {
+          "text": "e",
+          "start": 7.481,
+          "end": 7.521
+        },
+        {
+          "text": "quanto",
+          "start": 7.621,
+          "end": 8.001
+        },
+        {
+          "text": "ci",
+          "start": 8.041,
+          "end": 8.121
+        },
+        {
+          "text": "si",
+          "start": 8.181,
+          "end": 8.241
+        },
+        {
+          "text": "può",
+          "start": 8.281,
+          "end": 8.361
+        },
+        {
+          "text": "fidare.",
+          "start": 8.461,
+          "end": 8.861
+        }
+      ]
+    },
+    {
+      "start": 9.681,
+      "end": 14.102,
+      "text": "pre-commit gira al git commit sulla propria macchina, si può saltare con",
+      "words": [
+        {
+          "text": "pre-commit",
+          "start": 9.681,
+          "end": 10.221
+        },
+        {
+          "text": "gira",
+          "start": 10.461,
+          "end": 10.701
+        },
+        {
+          "text": "al",
+          "start": 10.861,
+          "end": 10.981
+        },
+        {
+          "text": "git",
+          "start": 11.141,
+          "end": 11.301
+        },
+        {
+          "text": "commit",
+          "start": 11.421,
+          "end": 11.821
+        },
+        {
+          "text": "sulla",
+          "start": 11.961,
+          "end": 12.121
+        },
+        {
+          "text": "propria",
+          "start": 12.141,
+          "end": 12.401
+        },
+        {
+          "text": "macchina,",
+          "start": 12.401,
+          "end": 12.801
+        },
+        {
+          "text": "si",
+          "start": 13.162,
+          "end": 13.222
+        },
+        {
+          "text": "può",
+          "start": 13.262,
+          "end": 13.342
+        },
+        {
+          "text": "saltare",
+          "start": 13.422,
+          "end": 13.842
+        },
+        {
+          "text": "con",
+          "start": 13.902,
+          "end": 14.102
+        }
+      ]
+    },
+    {
+      "start": 14.982,
+      "end": 19.822,
+      "text": "no-verify, esegue solo controlli veloci come linter, formato e chiavi,",
+      "words": [
+        {
+          "text": "no-verify,",
+          "start": 14.982,
+          "end": 15.702
+        },
+        {
+          "text": "esegue",
+          "start": 16.302,
+          "end": 16.642
+        },
+        {
+          "text": "solo",
+          "start": 16.762,
+          "end": 16.982
+        },
+        {
+          "text": "controlli",
+          "start": 17.022,
+          "end": 17.402
+        },
+        {
+          "text": "veloci",
+          "start": 17.442,
+          "end": 17.842
+        },
+        {
+          "text": "come",
+          "start": 17.942,
+          "end": 18.142
+        },
+        {
+          "text": "linter,",
+          "start": 18.202,
+          "end": 18.682
+        },
+        {
+          "text": "formato",
+          "start": 18.822,
+          "end": 19.322
+        },
+        {
+          "text": "e",
+          "start": 19.382,
+          "end": 19.422
+        },
+        {
+          "text": "chiavi,",
+          "start": 19.482,
+          "end": 19.822
+        }
+      ]
+    },
+    {
+      "start": 20.262,
+      "end": 22.163,
+      "text": "e dà riscontro in pochi secondi a chi scrive.",
+      "words": [
+        {
+          "text": "e",
+          "start": 20.262,
+          "end": 20.302
+        },
+        {
+          "text": "dà",
+          "start": 20.342,
+          "end": 20.402
+        },
+        {
+          "text": "riscontro",
+          "start": 20.462,
+          "end": 20.862
+        },
+        {
+          "text": "in",
+          "start": 20.922,
+          "end": 20.982
+        },
+        {
+          "text": "pochi",
+          "start": 21.022,
+          "end": 21.222
+        },
+        {
+          "text": "secondi",
+          "start": 21.262,
+          "end": 21.622
+        },
+        {
+          "text": "a",
+          "start": 21.662,
+          "end": 21.701999999999998
+        },
+        {
+          "text": "chi",
+          "start": 21.742,
+          "end": 21.823
+        },
+        {
+          "text": "scrive.",
+          "start": 21.843,
+          "end": 22.163
+        }
+      ]
+    },
+    {
+      "start": 23.083,
+      "end": 26.763,
+      "text": "La CI gira dopo il push o sulla pull request su una macchina pulita,",
+      "words": [
+        {
+          "text": "La",
+          "start": 23.083,
+          "end": 23.163
+        },
+        {
+          "text": "CI",
+          "start": 23.243,
+          "end": 23.323
+        },
+        {
+          "text": "gira",
+          "start": 23.623,
+          "end": 23.823
+        },
+        {
+          "text": "dopo",
+          "start": 23.883,
+          "end": 24.063
+        },
+        {
+          "text": "il",
+          "start": 24.103,
+          "end": 24.183
+        },
+        {
+          "text": "push",
+          "start": 24.223,
+          "end": 24.503
+        },
+        {
+          "text": "o",
+          "start": 24.743,
+          "end": 24.782999999999998
+        },
+        {
+          "text": "sulla",
+          "start": 24.943,
+          "end": 25.143
+        },
+        {
+          "text": "pull",
+          "start": 25.163,
+          "end": 25.303
+        },
+        {
+          "text": "request",
+          "start": 25.343,
+          "end": 25.743
+        },
+        {
+          "text": "su",
+          "start": 25.863,
+          "end": 25.923
+        },
+        {
+          "text": "una",
+          "start": 25.963,
+          "end": 26.063
+        },
+        {
+          "text": "macchina",
+          "start": 26.103,
+          "end": 26.383
+        },
+        {
+          "text": "pulita,",
+          "start": 26.423,
+          "end": 26.763
+        }
+      ]
+    },
+    {
+      "start": 27.363,
+      "end": 30.043,
+      "text": "non si può saltare se resa obbligatoria per il merge,",
+      "words": [
+        {
+          "text": "non",
+          "start": 27.363,
+          "end": 27.523
+        },
+        {
+          "text": "si",
+          "start": 27.623,
+          "end": 27.703
+        },
+        {
+          "text": "può",
+          "start": 27.743,
+          "end": 27.823
+        },
+        {
+          "text": "saltare",
+          "start": 27.943,
+          "end": 28.403
+        },
+        {
+          "text": "se",
+          "start": 28.483,
+          "end": 28.563
+        },
+        {
+          "text": "resa",
+          "start": 28.663,
+          "end": 28.803
+        },
+        {
+          "text": "obbligatoria",
+          "start": 28.863,
+          "end": 29.383
+        },
+        {
+          "text": "per",
+          "start": 29.423,
+          "end": 29.543
+        },
+        {
+          "text": "il",
+          "start": 29.583,
+          "end": 29.643
+        },
+        {
+          "text": "merge,",
+          "start": 29.703,
+          "end": 30.043
+        }
+      ]
+    },
+    {
+      "start": 30.524,
+      "end": 35.484,
+      "text": "esegue anche controlli lenti come test, test API e analisi di sicurezza con Bandit,",
+      "words": [
+        {
+          "text": "esegue",
+          "start": 30.524,
+          "end": 30.844
+        },
+        {
+          "text": "anche",
+          "start": 30.924,
+          "end": 31.084
+        },
+        {
+          "text": "controlli",
+          "start": 31.144,
+          "end": 31.584
+        },
+        {
+          "text": "lenti",
+          "start": 31.644,
+          "end": 31.924
+        },
+        {
+          "text": "come",
+          "start": 31.984,
+          "end": 32.144
+        },
+        {
+          "text": "test,",
+          "start": 32.224,
+          "end": 32.564
+        },
+        {
+          "text": "test",
+          "start": 32.964,
+          "end": 33.184
+        },
+        {
+          "text": "API",
+          "start": 33.204,
+          "end": 33.384
+        },
+        {
+          "text": "e",
+          "start": 33.744,
+          "end": 33.784
+        },
+        {
+          "text": "analisi",
+          "start": 33.864,
+          "end": 34.204
+        },
+        {
+          "text": "di",
+          "start": 34.244,
+          "end": 34.304
+        },
+        {
+          "text": "sicurezza",
+          "start": 34.344,
+          "end": 34.784
+        },
+        {
+          "text": "con",
+          "start": 34.824,
+          "end": 34.964
+        },
+        {
+          "text": "Bandit,",
+          "start": 35.044,
+          "end": 35.484
+        }
+      ]
+    },
+    {
+      "start": 35.644,
+      "end": 39.225,
+      "text": "pip-audit e trivy, e fornisce le prove su cui decide il team.",
+      "words": [
+        {
+          "text": "pip-audit",
+          "start": 35.644,
+          "end": 36.244
+        },
+        {
+          "text": "e",
+          "start": 36.404,
+          "end": 36.444
+        },
+        {
+          "text": "trivy,",
+          "start": 36.524,
+          "end": 36.784
+        },
+        {
+          "text": "e",
+          "start": 37.304,
+          "end": 37.344
+        },
+        {
+          "text": "fornisce",
+          "start": 37.404,
+          "end": 37.824
+        },
+        {
+          "text": "le",
+          "start": 37.864,
+          "end": 37.924
+        },
+        {
+          "text": "prove",
+          "start": 37.964,
+          "end": 38.224
+        },
+        {
+          "text": "su",
+          "start": 38.264,
+          "end": 38.344
+        },
+        {
+          "text": "cui",
+          "start": 38.384,
+          "end": 38.544
+        },
+        {
+          "text": "decide",
+          "start": 38.564,
+          "end": 38.844
+        },
+        {
+          "text": "il",
+          "start": 38.904,
+          "end": 38.964
+        },
+        {
+          "text": "team.",
+          "start": 39.004,
+          "end": 39.225
+        }
+      ]
+    },
+    {
+      "start": 40.185,
+      "end": 44.305,
+      "text": "In una frase: pre-commit serve alla velocità, la CI serve alla fiducia.",
+      "words": [
+        {
+          "text": "In",
+          "start": 40.185,
+          "end": 40.245
+        },
+        {
+          "text": "una",
+          "start": 40.285,
+          "end": 40.385
+        },
+        {
+          "text": "frase:",
+          "start": 40.425,
+          "end": 40.705
+        },
+        {
+          "text": "pre-commit",
+          "start": 40.945,
+          "end": 41.465
+        },
+        {
+          "text": "serve",
+          "start": 41.565,
+          "end": 41.805
+        },
+        {
+          "text": "alla",
+          "start": 41.845,
+          "end": 41.965
+        },
+        {
+          "text": "velocità,",
+          "start": 42.005,
+          "end": 42.405
+        },
+        {
+          "text": "la",
+          "start": 42.865,
+          "end": 42.945
+        },
+        {
+          "text": "CI",
+          "start": 43.005,
+          "end": 43.305
+        },
+        {
+          "text": "serve",
+          "start": 43.485,
+          "end": 43.725
+        },
+        {
+          "text": "alla",
+          "start": 43.745,
+          "end": 43.885
+        },
+        {
+          "text": "fiducia.",
+          "start": 43.925,
+          "end": 44.305
+        }
+      ]
+    },
+    {
+      "start": 45.405,
+      "end": 47.745,
+      "text": "Vediamo la mappa esatta di chi controlla che cosa:",
+      "words": [
+        {
+          "text": "Vediamo",
+          "start": 45.405,
+          "end": 45.685
+        },
+        {
+          "text": "la",
+          "start": 45.725,
+          "end": 45.805
+        },
+        {
+          "text": "mappa",
+          "start": 45.845,
+          "end": 46.045
+        },
+        {
+          "text": "esatta",
+          "start": 46.085,
+          "end": 46.405
+        },
+        {
+          "text": "di",
+          "start": 46.445,
+          "end": 46.525
+        },
+        {
+          "text": "chi",
+          "start": 46.585,
+          "end": 46.665
+        },
+        {
+          "text": "controlla",
+          "start": 46.765,
+          "end": 47.245
+        },
+        {
+          "text": "che",
+          "start": 47.305,
+          "end": 47.385
+        },
+        {
+          "text": "cosa:",
+          "start": 47.465,
+          "end": 47.745
+        }
+      ]
+    },
+    {
+      "start": 48.666,
+      "end": 52.006,
+      "text": "Ruff controlla stile, import inutilizzati e regole;",
+      "words": [
+        {
+          "text": "Ruff",
+          "start": 48.666,
+          "end": 48.906
+        },
+        {
+          "text": "controlla",
+          "start": 49.146,
+          "end": 49.606
+        },
+        {
+          "text": "stile,",
+          "start": 49.686,
+          "end": 50.046
+        },
+        {
+          "text": "import",
+          "start": 50.326,
+          "end": 50.646
+        },
+        {
+          "text": "inutilizzati",
+          "start": 50.666,
+          "end": 51.346
+        },
+        {
+          "text": "e",
+          "start": 51.546,
+          "end": 51.586
+        },
+        {
+          "text": "regole;",
+          "start": 51.706,
+          "end": 52.006
+        }
+      ]
+    },
+    {
+      "start": 52.766,
+      "end": 55.566,
+      "text": "pre-commit esegue gli hook al commit e in CI;",
+      "words": [
+        {
+          "text": "pre-commit",
+          "start": 52.766,
+          "end": 53.306
+        },
+        {
+          "text": "esegue",
+          "start": 53.546,
+          "end": 53.846
+        },
+        {
+          "text": "gli",
+          "start": 53.866,
+          "end": 53.986
+        },
+        {
+          "text": "hook",
+          "start": 54.026,
+          "end": 54.226
+        },
+        {
+          "text": "al",
+          "start": 54.266,
+          "end": 54.346
+        },
+        {
+          "text": "commit",
+          "start": 54.426,
+          "end": 54.806
+        },
+        {
+          "text": "e",
+          "start": 54.986,
+          "end": 55.025999999999996
+        },
+        {
+          "text": "in",
+          "start": 55.086,
+          "end": 55.166
+        },
+        {
+          "text": "CI;",
+          "start": 55.246,
+          "end": 55.566
+        }
+      ]
+    },
+    {
+      "start": 56.346,
+      "end": 61.787,
+      "text": "pytest verifica gli unit test e Bruno testa le richieste HTTP sull'applicazione intera;",
+      "words": [
+        {
+          "text": "pytest",
+          "start": 56.346,
+          "end": 56.907
+        },
+        {
+          "text": "verifica",
+          "start": 57.107,
+          "end": 57.487
+        },
+        {
+          "text": "gli",
+          "start": 57.527,
+          "end": 57.667
+        },
+        {
+          "text": "unit",
+          "start": 57.807,
+          "end": 58.007
+        },
+        {
+          "text": "test",
+          "start": 58.067,
+          "end": 58.407
+        },
+        {
+          "text": "e",
+          "start": 58.827,
+          "end": 58.867
+        },
+        {
+          "text": "Bruno",
+          "start": 58.927,
+          "end": 59.247
+        },
+        {
+          "text": "testa",
+          "start": 59.327,
+          "end": 59.567
+        },
+        {
+          "text": "le",
+          "start": 59.607,
+          "end": 59.667
+        },
+        {
+          "text": "richieste",
+          "start": 59.707,
+          "end": 60.087
+        },
+        {
+          "text": "HTTP",
+          "start": 60.267,
+          "end": 60.667
+        },
+        {
+          "text": "sull'applicazione",
+          "start": 60.767,
+          "end": 61.427
+        },
+        {
+          "text": "intera;",
+          "start": 61.467,
+          "end": 61.787
+        }
+      ]
+    },
+    {
+      "start": 62.667,
+      "end": 66.328,
+      "text": "Bandit, pip-audit e trivy cercano debolezze note in codice,",
+      "words": [
+        {
+          "text": "Bandit,",
+          "start": 62.667,
+          "end": 63.167
+        },
+        {
+          "text": "pip-audit",
+          "start": 63.287,
+          "end": 63.907
+        },
+        {
+          "text": "e",
+          "start": 64.047,
+          "end": 64.087
+        },
+        {
+          "text": "trivy",
+          "start": 64.187,
+          "end": 64.507
+        },
+        {
+          "text": "cercano",
+          "start": 64.627,
+          "end": 64.967
+        },
+        {
+          "text": "debolezze",
+          "start": 65.007,
+          "end": 65.448
+        },
+        {
+          "text": "note",
+          "start": 65.488,
+          "end": 65.708
+        },
+        {
+          "text": "in",
+          "start": 65.768,
+          "end": 65.828
+        },
+        {
+          "text": "codice,",
+          "start": 65.908,
+          "end": 66.328
+        }
+      ]
+    },
+    {
+      "start": 66.488,
+      "end": 71.248,
+      "text": "librerie e immagini; GitHub Actions esegue tutto su un runner indipendente;",
+      "words": [
+        {
+          "text": "librerie",
+          "start": 66.488,
+          "end": 66.948
+        },
+        {
+          "text": "e",
+          "start": 67.128,
+          "end": 67.168
+        },
+        {
+          "text": "immagini;",
+          "start": 67.248,
+          "end": 67.688
+        },
+        {
+          "text": "GitHub",
+          "start": 68.468,
+          "end": 68.768
+        },
+        {
+          "text": "Actions",
+          "start": 68.828,
+          "end": 69.208
+        },
+        {
+          "text": "esegue",
+          "start": 69.328,
+          "end": 69.628
+        },
+        {
+          "text": "tutto",
+          "start": 69.688,
+          "end": 69.968
+        },
+        {
+          "text": "su",
+          "start": 70.028,
+          "end": 70.088
+        },
+        {
+          "text": "un",
+          "start": 70.168,
+          "end": 70.228
+        },
+        {
+          "text": "runner",
+          "start": 70.288,
+          "end": 70.568
+        },
+        {
+          "text": "indipendente;",
+          "start": 70.608,
+          "end": 71.248
+        }
+      ]
+    },
+    {
+      "start": 71.948,
+      "end": 76.009,
+      "text": "infine la persona giudica il significato della modifica — è davvero ciò che era stato",
+      "words": [
+        {
+          "text": "infine",
+          "start": 71.948,
+          "end": 72.288
+        },
+        {
+          "text": "la",
+          "start": 72.328,
+          "end": 72.388
+        },
+        {
+          "text": "persona",
+          "start": 72.428,
+          "end": 72.768
+        },
+        {
+          "text": "giudica",
+          "start": 72.828,
+          "end": 73.088
+        },
+        {
+          "text": "il",
+          "start": 73.148,
+          "end": 73.208
+        },
+        {
+          "text": "significato",
+          "start": 73.248,
+          "end": 73.748
+        },
+        {
+          "text": "della",
+          "start": 73.788,
+          "end": 73.929
+        },
+        {
+          "text": "modifica",
+          "start": 73.969,
+          "end": 74.369
+        },
+        {
+          "text": "—",
+          "start": 74.369,
+          "end": 74.519
+        },
+        {
+          "text": "è",
+          "start": 74.869,
+          "end": 74.909
+        },
+        {
+          "text": "davvero",
+          "start": 74.989,
+          "end": 75.329
+        },
+        {
+          "text": "ciò",
+          "start": 75.429,
+          "end": 75.529
+        },
+        {
+          "text": "che",
+          "start": 75.589,
+          "end": 75.669
+        },
+        {
+          "text": "era",
+          "start": 75.689,
+          "end": 75.789
+        },
+        {
+          "text": "stato",
+          "start": 75.829,
+          "end": 76.009
+        }
+      ]
+    },
+    {
+      "start": 76.069,
+      "end": 77.289,
+      "text": "chiesto ed è sicura?",
+      "words": [
+        {
+          "text": "chiesto",
+          "start": 76.069,
+          "end": 76.429
+        },
+        {
+          "text": "ed",
+          "start": 76.669,
+          "end": 76.729
+        },
+        {
+          "text": "è",
+          "start": 76.769,
+          "end": 76.80900000000001
+        },
+        {
+          "text": "sicura?",
+          "start": 76.869,
+          "end": 77.289
+        }
+      ]
+    },
+    {
+      "start": 78.249,
+      "end": 82.069,
+      "text": "Attenzione: una CI tutta verde non dimostra che il software sia corretto,",
+      "words": [
+        {
+          "text": "Attenzione:",
+          "start": 78.249,
+          "end": 78.769
+        },
+        {
+          "text": "una",
+          "start": 79.149,
+          "end": 79.249
+        },
+        {
+          "text": "CI",
+          "start": 79.309,
+          "end": 79.509
+        },
+        {
+          "text": "tutta",
+          "start": 79.529,
+          "end": 79.749
+        },
+        {
+          "text": "verde",
+          "start": 79.789,
+          "end": 80.069
+        },
+        {
+          "text": "non",
+          "start": 80.169,
+          "end": 80.309
+        },
+        {
+          "text": "dimostra",
+          "start": 80.349,
+          "end": 80.789
+        },
+        {
+          "text": "che",
+          "start": 80.829,
+          "end": 80.909
+        },
+        {
+          "text": "il",
+          "start": 80.929,
+          "end": 80.989
+        },
+        {
+          "text": "software",
+          "start": 81.029,
+          "end": 81.389
+        },
+        {
+          "text": "sia",
+          "start": 81.429,
+          "end": 81.569
+        },
+        {
+          "text": "corretto,",
+          "start": 81.609,
+          "end": 82.069
+        }
+      ]
+    },
+    {
+      "start": 82.449,
+      "end": 85.03,
+      "text": "e la pull request verde è una prova dei job CI,",
+      "words": [
+        {
+          "text": "e",
+          "start": 82.449,
+          "end": 82.489
+        },
+        {
+          "text": "la",
+          "start": 82.509,
+          "end": 82.569
+        },
+        {
+          "text": "pull",
+          "start": 82.609,
+          "end": 82.75
+        },
+        {
+          "text": "request",
+          "start": 82.77,
+          "end": 83.15
+        },
+        {
+          "text": "verde",
+          "start": 83.25,
+          "end": 83.59
+        },
+        {
+          "text": "è",
+          "start": 83.73,
+          "end": 83.77000000000001
+        },
+        {
+          "text": "una",
+          "start": 83.81,
+          "end": 83.89
+        },
+        {
+          "text": "prova",
+          "start": 83.93,
+          "end": 84.15
+        },
+        {
+          "text": "dei",
+          "start": 84.17,
+          "end": 84.29
+        },
+        {
+          "text": "job",
+          "start": 84.33,
+          "end": 84.53
+        },
+        {
+          "text": "CI,",
+          "start": 84.67,
+          "end": 85.03
+        }
+      ]
+    },
+    {
+      "start": 85.39,
+      "end": 86.71,
+      "text": "mai della risposta dell'agente.",
+      "words": [
+        {
+          "text": "mai",
+          "start": 85.39,
+          "end": 85.59
+        },
+        {
+          "text": "della",
+          "start": 85.63,
+          "end": 85.79
+        },
+        {
+          "text": "risposta",
+          "start": 85.83,
+          "end": 86.19
+        },
+        {
+          "text": "dell'agente.",
+          "start": 86.21,
+          "end": 86.71
+        }
+      ]
+    }
+  ]
+}
