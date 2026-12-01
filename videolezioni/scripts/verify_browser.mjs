@@ -371,6 +371,21 @@ try {
               svgOverlaps.push('OOB:' + t.txt);
             }
           }
+          // Detect SVG <text> spilling outside its enclosing <rect>/<circle>/<ellipse>/<polygon> box
+          const shapes = Array.from(svg.querySelectorAll('rect, circle, ellipse, polygon'))
+            .map((sh) => ({ r: sh.getBoundingClientRect() }))
+            .filter((s) => s.r.width > 12 && s.r.height > 10)
+            .map((s) => ({ ...s, area: s.r.width * s.r.height }));
+          for (const t of texts) {
+            const cx = (t.r.left + t.r.right) / 2;
+            const cy = (t.r.top + t.r.bottom) / 2;
+            const box = shapes
+              .filter((s) => cx >= s.r.left && cx <= s.r.right && cy >= s.r.top && cy <= s.r.bottom)
+              .sort((a, b) => a.area - b.area)[0];
+            if (box && (box.r.left - t.r.left > 3 || t.r.right - box.r.right > 3 || box.r.top - t.r.top > 3 || t.r.bottom - box.r.bottom > 3)) {
+              svgOverlaps.push('SPILL:' + t.txt);
+            }
+          }
           for (let a = 0; a < texts.length; a++) {
             for (let b = a + 1; b < texts.length; b++) {
               const r1 = texts[a].r, r2 = texts[b].r;
@@ -522,6 +537,22 @@ try {
     if (mob.bodyOv) report.mobileIssues.push("Mobile 390x844 horizontal body overflow");
     if (mob.tagOv) report.mobileIssues.push("Mobile topbar chapter tag overflow");
     if (!mob.kdScrollable) report.mobileIssues.push("Mobile .katex-display missing overflow-x: auto");
+
+    // iPad Portrait (820x1180) & Landscape w/ Safari bars (1180x710) vertical fit check
+    for (const [iw, ih, label] of [[820, 1180, "iPad 820x1180"], [1180, 710, "iPad 1180x710"]]) {
+      activeContext = `ipad:${iw}x${ih}`;
+      await setViewport(iw, ih, true);
+      await navigate(`/lesson.html?id=${encodeURIComponent(targetSample.lessonId)}&scena=${targetSample.idx + 1}`);
+      await sleep(300);
+      const ipad = await evalJs(`(() => {
+        const bar = document.getElementById('control-bar')?.getBoundingClientRect();
+        const bodyOv = document.documentElement.scrollWidth > window.innerWidth + 1;
+        const barClipped = !bar || bar.bottom > window.innerHeight + 1 || bar.top < 0;
+        return { bodyOv, barClipped };
+      })()`);
+      if (ipad.bodyOv) report.mobileIssues.push(`${label} horizontal body overflow`);
+      if (ipad.barClipped) report.mobileIssues.push(`${label} control-bar clipped outside viewport`);
+    }
   }
 
   cdp.close();

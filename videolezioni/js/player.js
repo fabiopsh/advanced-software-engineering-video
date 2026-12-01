@@ -409,6 +409,15 @@ function applyCuesAt(t) {
       } else {
         endAt = cue.at + 4.2;
       }
+      // Bridge short dead gaps so highlights never blink off and back on prematurely
+      if (next && next.at > endAt) {
+        const gapAfter = next.at - endAt;
+        if (next.target === cue.target && gapAfter <= 0.8) {
+          endAt = next.at;
+        } else if (gapAfter <= 0.35) {
+          endAt = next.at - 0.01;
+        }
+      }
       if (t >= cue.at && t <= endAt) {
         dom.stage.querySelectorAll(cue.target).forEach((el) => el.classList.add("cue-highlight"));
       }
@@ -536,7 +545,7 @@ function fitSlideScale() {
   const vpStyle = vp ? getComputedStyle(vp) : null;
   const vpPadY = vpStyle ? (parseFloat(vpStyle.paddingTop) || 0) + (parseFloat(vpStyle.paddingBottom) || 0) : 0;
   const availW = Math.max(300, dom.stage.clientWidth - padX);
-  const availH = vp ? Math.max(340, vp.clientHeight - vpPadY - padY - 12) : Math.max(340, dom.stage.clientHeight - padY - 12);
+  const availH = vp ? Math.max(180, vp.clientHeight - vpPadY - padY - 10) : Math.max(180, dom.stage.clientHeight - padY - 10);
 
   // Never narrow logical layout below 660px on desktop (580px on tablet)
   const minLogicalW = window.innerWidth <= 1024 ? 580 : 660;
@@ -1070,8 +1079,9 @@ function setupControls() {
     }
   });
 
-  // Start with sidebar collapsed on tablets and phones so slides use full width immediately
-  if (isDrawerViewport()) {
+  // Start with sidebar collapsed on tablets (including iPad landscape touch) and phones so slides use full width immediately
+  const isTouchTablet = window.innerWidth <= 1220 && typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
+  if (isDrawerViewport() || isTouchTablet) {
     dom.sidebar.classList.add("collapsed");
     setPressed(dom.toggleSidebar, false);
   }
@@ -1202,19 +1212,19 @@ function setupControls() {
     });
   }
 
-  const syncMobileViewportHeight = () => {
-    if (isDrawerViewport()) {
-      const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+  document.documentElement.classList.add("player-html");
+  const syncViewportHeight = () => {
+    const vv = window.visualViewport;
+    const vh = vv ? Math.min(window.innerHeight, vv.height) : window.innerHeight;
+    if (vh > 0) {
       document.documentElement.style.setProperty("--app-h", `${Math.round(vh)}px`);
-    } else {
-      document.documentElement.style.removeProperty("--app-h");
     }
   };
-  syncMobileViewportHeight();
+  syncViewportHeight();
 
   let resizeRaf = null;
   const scheduleFit = () => {
-    syncMobileViewportHeight();
+    syncViewportHeight();
     if (resizeRaf) cancelAnimationFrame(resizeRaf);
     resizeRaf = requestAnimationFrame(() => {
       resizeRaf = null;
@@ -1222,8 +1232,13 @@ function setupControls() {
     });
   };
   window.addEventListener("resize", scheduleFit);
+  window.addEventListener("orientationchange", () => {
+    scheduleFit();
+    setTimeout(scheduleFit, 220);
+  });
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", scheduleFit);
+    window.visualViewport.addEventListener("scroll", scheduleFit);
   }
   if (typeof ResizeObserver !== "undefined") {
     let lastW = 0;

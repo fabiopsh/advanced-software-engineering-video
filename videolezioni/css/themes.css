@@ -46,7 +46,9 @@ code, pre {
   color-scheme: light;
   --bg-paper: #F6F6F3;
   --bg-surface: #FFFFFF;
+  --surface: #FFFFFF;
   --bg-subtle: #EFEFEC;
+  --bg-muted: #EFEFEC;
   --bg-algo: #F4F4F0;
   --ink: #141413;
   --ink-soft: #464642;
@@ -58,10 +60,13 @@ code, pre {
   --blue-soft: rgba(29, 78, 216, 0.075);
   --blue-glow: rgba(29, 78, 216, 0.16);
   --red: #C82829;
+  --red-soft: rgba(200, 40, 41, 0.09);
   --accent: #B91C1C;
   --accent-soft: rgba(185, 28, 28, 0.055);
   --green: #15803D;
+  --green-soft: rgba(21, 128, 61, 0.10);
   --orange: #B45309;
+  --orange-soft: rgba(180, 83, 9, 0.10);
   --amber-wash: rgba(217, 119, 6, 0.18);
 
   --voice-underline: #1D4ED8;
@@ -76,7 +81,9 @@ code, pre {
   color-scheme: dark;
   --bg-paper: #09090B;
   --bg-surface: #121215;
+  --surface: #121215;
   --bg-subtle: #1A1A1F;
+  --bg-muted: #1A1A1F;
   --bg-algo: #151519;
   --ink: #F4F4F5;
   --ink-soft: #A1A1AA;
@@ -85,13 +92,16 @@ code, pre {
   --border-strong: rgba(255, 255, 255, 0.16);
 
   --blue: #7AA2F7;
-  --blue-soft: rgba(122, 162, 247, 0.10);
+  --blue-soft: rgba(122, 162, 247, 0.12);
   --blue-glow: rgba(122, 162, 247, 0.22);
   --red: #F87171;
+  --red-soft: rgba(248, 113, 113, 0.13);
   --accent: #F87171;
   --accent-soft: rgba(248, 113, 113, 0.09);
   --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.12);
   --orange: #F5B942;
+  --orange-soft: rgba(245, 185, 66, 0.13);
   --amber-wash: rgba(245, 185, 66, 0.18);
 
   --voice-underline: #F5B942;
@@ -106,7 +116,9 @@ code, pre {
   color-scheme: light;
   --bg-paper: #E7EEF8;
   --bg-surface: rgba(255, 255, 255, 0.68);
+  --surface: rgba(255, 255, 255, 0.78);
   --bg-subtle: rgba(255, 255, 255, 0.52);
+  --bg-muted: rgba(255, 255, 255, 0.52);
   --bg-algo: rgba(245, 249, 255, 0.72);
   --ink: #0F172A;
   --ink-soft: #334155;
@@ -118,10 +130,13 @@ code, pre {
   --blue-soft: rgba(0, 113, 227, 0.10);
   --blue-glow: rgba(0, 113, 227, 0.24);
   --red: #E11D48;
+  --red-soft: rgba(225, 29, 72, 0.10);
   --accent: #E11D48;
   --accent-soft: rgba(225, 29, 72, 0.08);
   --green: #0D9488;
+  --green-soft: rgba(13, 148, 136, 0.11);
   --orange: #D97706;
+  --orange-soft: rgba(217, 119, 6, 0.11);
   --amber-wash: rgba(245, 158, 11, 0.22);
 
   --voice-underline: #0071E3;
@@ -136,7 +151,9 @@ code, pre {
   color-scheme: dark;
   --bg-paper: #0D1122;
   --bg-surface: #161E3A;
+  --surface: #161E3A;
   --bg-subtle: #1F2A52;
+  --bg-muted: #1F2A52;
   --bg-algo: #121830;
   --ink: #F8FAFF;
   --ink-soft: #D0D8F5;
@@ -148,10 +165,13 @@ code, pre {
   --blue-soft: rgba(79, 209, 255, 0.14);
   --blue-glow: rgba(79, 209, 255, 0.30);
   --red: #FF5C77;
+  --red-soft: rgba(255, 92, 119, 0.15);
   --accent: #FF5C77;
   --accent-soft: rgba(255, 92, 119, 0.12);
   --green: #4ADE80;
+  --green-soft: rgba(74, 222, 128, 0.15);
   --orange: #FFD447;
+  --orange-soft: rgba(255, 212, 71, 0.15);
   --amber-wash: rgba(255, 212, 71, 0.24);
 
   --voice-underline: #FFD447;
@@ -632,13 +652,19 @@ td.cue-highlight {
 
 /* Dark SVG Auto-Adaptation (shared cleanly by Carbon & 16-bit Arcade — ZERO neon blur) */
 :root[data-theme="carbon"] .diagram-svg rect[fill="#FFFFFF"],
+:root[data-theme="carbon"] .diagram-svg rect[fill="#ffffff"],
+:root[data-theme="carbon"] .diagram-svg rect[fill="#fff"],
 :root[data-theme="carbon"] .diagram-svg rect[fill^="rgba(255,255,255"],
 :root[data-theme="carbon"] .diagram-svg circle[fill="#FFFFFF"],
+:root[data-theme="carbon"] .diagram-svg circle[fill="#fff"],
 :root[data-theme="carbon"] .diagram-svg rect[fill="#FAF9F5"],
 :root[data-theme="carbon"] .diagram-svg rect[fill="#F4F3EF"] { fill: #0F0F12 !important; }
 :root[data-theme="arcade"] .diagram-svg rect[fill="#FFFFFF"],
+:root[data-theme="arcade"] .diagram-svg rect[fill="#ffffff"],
+:root[data-theme="arcade"] .diagram-svg rect[fill="#fff"],
 :root[data-theme="arcade"] .diagram-svg rect[fill^="rgba(255,255,255"],
 :root[data-theme="arcade"] .diagram-svg circle[fill="#FFFFFF"],
+:root[data-theme="arcade"] .diagram-svg circle[fill="#fff"],
 :root[data-theme="arcade"] .diagram-svg rect[fill="#FAF9F5"],
 :root[data-theme="arcade"] .diagram-svg rect[fill="#F4F3EF"] { fill: #121830 !important; }
 
@@ -751,6 +777,16 @@ td.cue-highlight {
 :root[data-theme="arcade"] .svg-math-sm,
 :root[data-theme="arcade"] .svg-symbol,
 :root[data-theme="arcade"] .svg-legend { fill: var(--ink); }
+:root[data-theme="carbon"] .svg-caption,
+:root[data-theme="carbon"] .svg-tick,
+:root[data-theme="carbon"] .svg-weight,
+:root[data-theme="carbon"] .svg-muted,
+:root[data-theme="carbon"] .diagram-svg text[fill="var(--muted)"] { fill: #B4B4BE !important; }
+:root[data-theme="arcade"] .svg-caption,
+:root[data-theme="arcade"] .svg-tick,
+:root[data-theme="arcade"] .svg-weight,
+:root[data-theme="arcade"] .svg-muted,
+:root[data-theme="arcade"] .diagram-svg text[fill="var(--muted)"] { fill: #B8C6EE !important; }
 :root[data-theme="carbon"] .svg-blue,
 :root[data-theme="arcade"] .svg-blue { fill: var(--blue) !important; }
 :root[data-theme="carbon"] .svg-red,
@@ -2270,7 +2306,7 @@ body.theater-mode .control-bar {
   grid-template-columns: minmax(150px, 1fr) minmax(300px, 640px) minmax(110px, 1fr);
   align-items: center;
   gap: 16px;
-  padding: 10px 22px 11px;
+  padding: 10px 22px calc(11px + env(safe-area-inset-bottom, 0px));
   background: var(--bg-surface);
   border-top: 1px solid var(--border);
 }
@@ -2900,6 +2936,46 @@ body.clean-mode .slide-frame {
 .spotify-scene-badge {
   border-radius: 999px;
   padding: 3px 9px;
+}
+
+/* ---------- COMPACT HEIGHT MODE (iPad Landscape w/ Safari bars, Split View, short screens <= 760px tall) ---------- */
+@media (max-height: 760px) and (min-width: 681px) {
+  .topbar {
+    height: 46px;
+    padding: 0 14px;
+  }
+
+  .stage-viewport {
+    padding: 8px 18px 4px;
+  }
+
+  .slide-frame {
+    padding: 16px 24px;
+  }
+
+  .subtitle-dock {
+    padding: 2px 18px 5px;
+  }
+
+  .subtitle-box {
+    height: 70px;
+    min-height: 70px;
+    max-height: 70px;
+    padding: 6px 16px;
+  }
+
+  .sub-current {
+    font-size: 0.94rem;
+  }
+
+  .sub-next {
+    font-size: 0.8rem;
+  }
+
+  .control-bar.spotify-bar {
+    padding: 7px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 12px;
+  }
 }
 
 /* ---------- TABLET MODE (<= 1024px) — ZERO DESKTOP IMPACT ---------- */

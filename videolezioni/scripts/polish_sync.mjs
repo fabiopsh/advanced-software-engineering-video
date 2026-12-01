@@ -253,9 +253,9 @@ for (const lesson of lessons) {
         if (hlCuesByEl.has(li) || !li.id) continue;
         const sAt = showAtMap.get(li);
         const nextAt = i + 1 < showLis.length ? showAtMap.get(showLis[i + 1]) : totalDur - 0.15;
-        const dur = nextAt - sAt - 0.25;
+        const dur = nextAt - sAt - 0.04;
         if (dur >= 1.2) {
-          newCues.push({ at: r2(sAt + 0.08), action: "highlight", target: `#${li.id}`, duration: r2(dur) });
+          newCues.push({ at: r2(sAt), action: "highlight", target: `#${li.id}`, duration: r2(dur) });
           hlCuesByEl.set(li, [newCues[newCues.length - 1]]);
           stats.recapLiHlAdded++;
         }
@@ -382,7 +382,7 @@ for (const lesson of lessons) {
         !bEl.classList.contains("grid-3") &&
         !bEl.classList.contains("split-visual")
       ) {
-        newCues.push({ at: r2(bStart + 0.1), action: "highlight", target: `#${bEl.id}`, duration: r2(Math.max(1.5, bEnd - bStart - 0.3)) });
+        newCues.push({ at: r2(bStart), action: "highlight", target: `#${bEl.id}`, duration: r2(Math.max(1.5, bEnd - bStart - 0.05)) });
         stats.blockHlAdded++;
       }
     }
@@ -392,8 +392,8 @@ for (const lesson of lessons) {
     for (let i = 0; i < hlOnly.length; i++) {
       const cur = hlOnly[i];
       const next = i + 1 < hlOnly.length ? hlOnly[i + 1] : null;
-      if (next && next.at > cur.at + 0.1 && cur.at + (cur.duration || 4) > next.at - 0.1) {
-        cur.duration = r2(Math.max(0.8, next.at - cur.at - 0.12));
+      if (next && next.at > cur.at + 0.1 && cur.at + (cur.duration || 4) > next.at - 0.02) {
+        cur.duration = r2(Math.max(0.8, next.at - cur.at - 0.03));
       }
     }
 

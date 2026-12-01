@@ -296,11 +296,27 @@ button {
    LESSON PLAYER LAYOUT (lesson.html)
    ========================================================================== */
 
-body.player-body {
-  height: 100vh;
+html:has(body.player-body),
+html.player-html {
+  height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.player-body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--app-h, 100dvh);
+  max-height: var(--app-h, 100dvh);
+  overflow: hidden;
+  overscroll-behavior: none;
   display: flex;
   flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .topbar {
@@ -503,8 +519,11 @@ body.player-body {
 
 /* Main Stage Area */
 .stage-column {
-  flex: 1;
+  flex: 1 1 0%;
   min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--bg-paper);

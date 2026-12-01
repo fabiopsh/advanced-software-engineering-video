@@ -27,14 +27,14 @@
           "at": 11.04,
           "action": "highlight",
           "target": "#b-plan",
-          "duration": 24.85,
+          "duration": 26.8,
           "anchor": "confrontiamoli con lo sviluppo"
         },
         {
           "at": 38.51,
           "action": "highlight",
           "target": "#b-agile",
-          "duration": 9.95,
+          "duration": 11.5,
           "anchor": "L'Agile software engineering ribalta"
         },
         {
@@ -114,7 +114,7 @@
           "at": 36.82,
           "action": "highlight",
           "target": "#p-qual",
-          "duration": 10.27,
+          "duration": 11.5,
           "anchor": "Su qualità e ritmo"
         },
         {
@@ -176,7 +176,7 @@
       "section": "2.3 · Extreme Programming (XP)",
       "title": "Le dieci pratiche di Extreme Programming",
       "tts_text": "Tra i metodi agili storici spicca Extreme Programming, abbreviato in X P, che porta all'estremo le buone pratiche ingegneristiche riunendone dieci. [pause:0.5] Vediamo le prime cinque nella tabella in alto. [pause:0.4] Incremental planning con user stories: nessun piano generale rigido, i requisiti nascono col rappresentante del cliente e si scelgono per tempo e priorità. Small releases: si rilascia subito il minimo insieme utile di valore e si aggiungono funzioni con frequenza. [pause:0.5] Test-driven development: si scrivono prima i test automatici e poi il codice, così ogni modifica è subito verificata. Continuous integration: appena un task è pronto si integra nel sistema ed eseguono automaticamente tutti gli unit test. E refactoring: migliorare continuamente struttura, leggibilità, efficienza e sicurezza del codice. [pause:0.6] In basso trovate le altre cinque pratiche. [pause:0.4] Simple design: progettare solo ciò che serve ora, lasciando al refactoring i cambi futuri, applicando il principio dieci. Pair programming: due sviluppatori alla stessa postazione, uno scrive e l'altro controlla. [pause:0.4] Collective ownership: chiunque può modificare qualsiasi parte del codice, protetto dagli unit test. Sustainable pace: niente straordinari continui, secondo il principio otto. Infine on-site customer: un cliente sempre presente con il team, in linea con il principio quattro.",
-      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">2.3 · Extreme Programming (XP)</div>\n  <h2 class=\"slide-title\">Le dieci pratiche fondamentali di Extreme Programming</h2>\n  <table id=\"s1\" class=\"acad-table cue-hidden\">\n    <thead>\n      <tr><th>Pratica XP (1–5)</th><th>Descrizione operativa</th></tr>\n    </thead>\n    <tbody>\n      <tr id=\"xp-1\"><td><strong>Incremental planning</strong></td><td>Nessun piano generale: requisiti come <em>user stories</em> con il cliente, scelti per tempo e priorità.</td></tr>\n      <tr id=\"xp-2\"><td><strong>Small releases</strong></td><td>Minimo insieme utile con valore di business, seguito da release frequenti e incrementali.</td></tr>\n      <tr id=\"xp-3\"><td><strong>Test-driven development</strong></td><td>Prima i test poi il codice: suite automatica di unit test eseguita a ogni modifica.</td></tr>\n      <tr id=\"xp-4\"><td><strong>Continuous integration</strong></td><td>Task integrato subito nel sistema; tutti gli unit test devono passare prima di accettare la versione.</td></tr>\n      <tr id=\"xp-5\"><td><strong>Refactoring</strong></td><td>Miglioramento continuo di struttura, leggibilità, efficienza e sicurezza del codice.</td></tr>\n    </tbody>\n  </table>\n  <div id=\"s2\" class=\"grid-2 cue-hidden\">\n    <div class=\"box box-primary\">\n      <div class=\"box-label\">Design &amp; Collaborazione (6–8)</div>\n      <ul class=\"clean-list\">\n        <li id=\"xp-6\"><strong>Simple design</strong>: soluzione più semplice per i requisiti di <em>adesso</em> (Principio 10).</li>\n        <li id=\"xp-7\"><strong>Pair programming</strong>: due dev alla stessa postazione; revisione immediata e conoscenza condivisa.</li>\n        <li id=\"xp-8\"><strong>Collective ownership</strong>: codice di tutto il team; unit test proteggono le modifiche.</li>\n      </ul>\n    </div>\n    <div class=\"box box-def\">\n      <div class=\"box-label\">Ritmo &amp; Cliente (9–10)</div>\n      <ul class=\"clean-list\">\n        <li id=\"xp-9\"><strong>Sustainable pace</strong>: evitare straordinario continuo per preservare la qualità (Principio 8).</li>\n        <li id=\"xp-10\"><strong>On-site customer</strong>: rappresentante cliente sempre col team per dubbi e priorità (Principio 4).</li>\n      </ul>\n    </div>\n  </div>\n</div>\n",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">2.3 · Extreme Programming (XP)</div>\n  <h2 class=\"slide-title\">Le dieci pratiche fondamentali di Extreme Programming</h2>\n  <div class=\"split-visual\">\n    <table id=\"s1\" class=\"acad-table cue-hidden\">\n      <thead>\n        <tr><th>Pratica XP (1–5)</th><th>Descrizione operativa</th></tr>\n      </thead>\n      <tbody>\n        <tr id=\"xp-1\"><td><strong>Incremental planning</strong></td><td>Nessun piano rigido: <em>user stories</em> con il cliente per tempo e priorità.</td></tr>\n        <tr id=\"xp-2\"><td><strong>Small releases</strong></td><td>Minimo insieme utile di valore, poi release frequenti.</td></tr>\n        <tr id=\"xp-3\"><td><strong>TDD</strong></td><td>Prima i test automatici, poi il codice: suite eseguita a ogni modifica.</td></tr>\n        <tr id=\"xp-4\"><td><strong>Continuous integration</strong></td><td>Task integrato subito; tutti gli unit test devono passare.</td></tr>\n        <tr id=\"xp-5\"><td><strong>Refactoring</strong></td><td>Miglioramento continuo di struttura, leggibilità ed efficienza.</td></tr>\n      </tbody>\n    </table>\n    <div id=\"s2\" class=\"formula-col cue-hidden\">\n      <div class=\"box box-primary\">\n        <div class=\"box-label\">Design &amp; Collaborazione (6–8)</div>\n        <ul class=\"clean-list\">\n          <li id=\"xp-6\"><strong>Simple design</strong>: soluzione più semplice per i requisiti di <em>adesso</em> (Principio 10).</li>\n          <li id=\"xp-7\"><strong>Pair programming</strong>: due dev alla stessa postazione; revisione immediata.</li>\n          <li id=\"xp-8\"><strong>Collective ownership</strong>: codice di tutto il team; unit test a protezione.</li>\n        </ul>\n      </div>\n      <div class=\"box box-def\">\n        <div class=\"box-label\">Ritmo &amp; Cliente (9–10)</div>\n        <ul class=\"clean-list\">\n          <li id=\"xp-9\"><strong>Sustainable pace</strong>: evitare straordinario continuo (Principio 8).</li>\n          <li id=\"xp-10\"><strong>On-site customer</strong>: cliente sempre col team per dubbi e priorità (Principio 4).</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</div>\n",
       "cues": [
         {
           "at": 0.14,
@@ -277,7 +277,7 @@
       "section": "2.4 · Scrum: Ruoli, Artefatti e Ciclo",
       "title": "Il framework Scrum e il ciclo dello sprint",
       "tts_text": "Passiamo ora a Scrum, il framework più diffuso per organizzare un progetto agile. Scrum introduce ruoli designati che fanno da interfaccia tra il team di sviluppo e il resto dell'organizzazione. [pause:0.5] Nel diagramma in alto osserviamo l'intero ciclo di Scrum. [pause:0.4] Tutto parte dal product backlog, l'elenco di feature, bug e miglioramenti da fare. Si selezionano le voci a priorità più alta e, con la fase di plan sprint, si crea lo sprint backlog. [pause:0.5] Durante lo sprint, che dura da due a quattro settimane, il team sviluppa, collauda e tiene lo scrum quotidiano. L'obiettivo è produrre un incremento potenzialmente consegnabile al cliente; le voci incomplete tornano nel product backlog. [pause:0.5] Alla fine, la review sprint valuta il risultato e cerca miglioramenti per lo sprint successivo, richiamando il Toyota Kata: dare potere al team per individuare problemi e soluzioni. [pause:0.6] In basso riassumiamo i tre ruoli chiave: il Development team auto-organizzato di quattro otto persone; il Product Owner che definisce feature, rivede e collauda il lavoro; e lo ScrumMaster, coach del team che garantisce l'uso efficace di Scrum.",
-      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">2.4 · Scrum: Ruoli, Artefatti &amp; Ciclo</div>\n  <h2 class=\"slide-title\">Il framework Scrum e il ciclo continuo degli sprint</h2>\n  <div id=\"s1\" class=\"svg-panel cue-hidden\">\n    <svg viewBox=\"0 0 680 185\" class=\"diagram-svg\" aria-label=\"Ciclo di Scrum\">\n      <defs>\n        <marker id=\"arr-sc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n          <path d=\"M0 1 L9 5 L0 9 z\" fill=\"var(--ink-soft)\"/>\n        </marker>\n      </defs>\n      <g id=\"sc-pb\">\n        <rect x=\"68\" y=\"14\" width=\"150\" height=\"38\" rx=\"7\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.7\"/>\n        <text x=\"143\" y=\"37\" text-anchor=\"middle\" class=\"svg-math\">Product backlog</text>\n      </g>\n      <line x1=\"218\" y1=\"33\" x2=\"262\" y2=\"33\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-sel\">\n        <rect x=\"266\" y=\"14\" width=\"154\" height=\"38\" rx=\"7\" fill=\"none\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\"/>\n        <text x=\"343\" y=\"31\" text-anchor=\"middle\" class=\"svg-tick\">Select items</text>\n        <text x=\"343\" y=\"44\" text-anchor=\"middle\" class=\"svg-caption\">to implement</text>\n      </g>\n      <line x1=\"420\" y1=\"33\" x2=\"464\" y2=\"33\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-plan\">\n        <rect x=\"468\" y=\"14\" width=\"154\" height=\"38\" rx=\"7\" fill=\"none\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\"/>\n        <text x=\"545\" y=\"37\" text-anchor=\"middle\" class=\"svg-tick\">Plan sprint</text>\n      </g>\n      <line x1=\"545\" y1=\"52\" x2=\"545\" y2=\"74\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-sb\">\n        <rect x=\"468\" y=\"78\" width=\"154\" height=\"40\" rx=\"7\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.7\"/>\n        <text x=\"545\" y=\"102\" text-anchor=\"middle\" class=\"svg-math\">Sprint backlog</text>\n      </g>\n      <line x1=\"468\" y1=\"98\" x2=\"424\" y2=\"98\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-sp\">\n        <rect x=\"266\" y=\"76\" width=\"154\" height=\"44\" rx=\"7\" fill=\"var(--orange-soft, rgba(217,119,6,0.12))\" stroke=\"var(--orange)\" stroke-width=\"1.7\"/>\n        <text x=\"343\" y=\"94\" text-anchor=\"middle\" class=\"svg-math\">Sprint (2–4 sett.)</text>\n        <text x=\"343\" y=\"110\" text-anchor=\"middle\" class=\"svg-caption\">dev, test, daily scrum</text>\n      </g>\n      <line x1=\"266\" y1=\"98\" x2=\"222\" y2=\"98\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-inc\">\n        <rect x=\"68\" y=\"76\" width=\"150\" height=\"44\" rx=\"7\" fill=\"var(--green-soft, rgba(21,128,61,0.12))\" stroke=\"var(--green)\" stroke-width=\"1.7\"/>\n        <text x=\"143\" y=\"95\" text-anchor=\"middle\" class=\"svg-tick\">Shippable product</text>\n        <text x=\"143\" y=\"110\" text-anchor=\"middle\" class=\"svg-tick\">increment</text>\n      </g>\n      <line x1=\"143\" y1=\"120\" x2=\"143\" y2=\"140\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-rev\">\n        <rect x=\"68\" y=\"144\" width=\"150\" height=\"32\" rx=\"7\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/>\n        <text x=\"143\" y=\"164\" text-anchor=\"middle\" class=\"svg-tick\">Review sprint (Toyota Kata)</text>\n      </g>\n      <path d=\"M 68 160 L 24 160 L 24 33 L 64 33\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <text x=\"28\" y=\"94\" text-anchor=\"start\" class=\"svg-caption\">review</text>\n      <text x=\"28\" y=\"106\" text-anchor=\"start\" class=\"svg-caption\">backlog</text>\n    </svg>\n  </div>\n  <div id=\"s2\" class=\"grid-3 cue-hidden\">\n    <div id=\"r-dev\" class=\"box box-def\">\n      <div class=\"box-label\">Development Team</div>\n      <p>Piccolo team auto-organizzato (<strong>4–8 persone</strong>), responsabile dello sviluppo del prodotto.</p>\n    </div>\n    <div id=\"r-po\" class=\"box box-primary\">\n      <div class=\"box-label\">Product Owner</div>\n      <p>Identifica <em>feature</em> e attributi del prodotto, rivede il lavoro svolto e aiuta a collaudarlo.</p>\n    </div>\n    <div id=\"r-sm\" class=\"box box-idea\">\n      <div class=\"box-label\">ScrumMaster</div>\n      <p><strong>Coach</strong> del team: lo guida a usare Scrum in modo efficace e fa da interfaccia esterna.</p>\n    </div>\n  </div>\n</div>\n",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">2.4 · Scrum: Ruoli, Artefatti &amp; Ciclo</div>\n  <h2 class=\"slide-title\">Il framework Scrum e il ciclo continuo degli sprint</h2>\n  <div id=\"s1\" class=\"svg-panel cue-hidden\">\n    <svg viewBox=\"0 0 680 185\" class=\"diagram-svg\" aria-label=\"Ciclo di Scrum\">\n      <defs>\n        <marker id=\"arr-sc\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n          <path d=\"M0 1 L9 5 L0 9 z\" fill=\"var(--ink-soft)\"/>\n        </marker>\n      </defs>\n      <g id=\"sc-pb\">\n        <rect x=\"68\" y=\"14\" width=\"150\" height=\"38\" rx=\"7\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.7\"/>\n        <text x=\"143\" y=\"37\" text-anchor=\"middle\" class=\"svg-math-sm\">Product backlog</text>\n      </g>\n      <line x1=\"218\" y1=\"33\" x2=\"254\" y2=\"33\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-sel\">\n        <rect x=\"258\" y=\"14\" width=\"168\" height=\"38\" rx=\"7\" fill=\"none\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\"/>\n        <text x=\"342\" y=\"31\" text-anchor=\"middle\" class=\"svg-tick\">Select items</text>\n        <text x=\"342\" y=\"44\" text-anchor=\"middle\" class=\"svg-caption\">to implement</text>\n      </g>\n      <line x1=\"426\" y1=\"33\" x2=\"464\" y2=\"33\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-plan\">\n        <rect x=\"468\" y=\"14\" width=\"154\" height=\"38\" rx=\"7\" fill=\"none\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\"/>\n        <text x=\"545\" y=\"37\" text-anchor=\"middle\" class=\"svg-tick\">Plan sprint</text>\n      </g>\n      <line x1=\"545\" y1=\"52\" x2=\"545\" y2=\"74\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-sb\">\n        <rect x=\"468\" y=\"78\" width=\"154\" height=\"40\" rx=\"7\" fill=\"var(--blue-soft)\" stroke=\"var(--blue)\" stroke-width=\"1.7\"/>\n        <text x=\"545\" y=\"102\" text-anchor=\"middle\" class=\"svg-math-sm\">Sprint backlog</text>\n      </g>\n      <line x1=\"468\" y1=\"98\" x2=\"430\" y2=\"98\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-sp\">\n        <rect x=\"258\" y=\"76\" width=\"168\" height=\"44\" rx=\"7\" fill=\"var(--orange-soft)\" stroke=\"var(--orange)\" stroke-width=\"1.7\"/>\n        <text x=\"342\" y=\"94\" text-anchor=\"middle\" class=\"svg-math-sm\">Sprint (2–4 sett.)</text>\n        <text x=\"342\" y=\"110\" text-anchor=\"middle\" class=\"svg-caption\">dev, test, daily scrum</text>\n      </g>\n      <line x1=\"258\" y1=\"98\" x2=\"222\" y2=\"98\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-inc\">\n        <rect x=\"68\" y=\"76\" width=\"150\" height=\"44\" rx=\"7\" fill=\"var(--green-soft)\" stroke=\"var(--green)\" stroke-width=\"1.7\"/>\n        <text x=\"143\" y=\"95\" text-anchor=\"middle\" class=\"svg-tick\">Shippable product</text>\n        <text x=\"143\" y=\"110\" text-anchor=\"middle\" class=\"svg-tick\">increment</text>\n      </g>\n      <line x1=\"143\" y1=\"120\" x2=\"143\" y2=\"138\" stroke=\"var(--ink-soft)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <g id=\"sc-rev\">\n        <rect x=\"68\" y=\"140\" width=\"150\" height=\"38\" rx=\"7\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/>\n        <text x=\"143\" y=\"156\" text-anchor=\"middle\" class=\"svg-tick\">Review sprint</text>\n        <text x=\"143\" y=\"170\" text-anchor=\"middle\" class=\"svg-caption\">(Toyota Kata)</text>\n      </g>\n      <path d=\"M 68 159 L 24 159 L 24 33 L 64 33\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.5\" marker-end=\"url(#arr-sc)\"/>\n      <text x=\"28\" y=\"94\" text-anchor=\"start\" class=\"svg-caption\">review</text>\n      <text x=\"28\" y=\"106\" text-anchor=\"start\" class=\"svg-caption\">backlog</text>\n    </svg>\n  </div>\n  <div id=\"s2\" class=\"grid-3 cue-hidden\">\n    <div id=\"r-dev\" class=\"box box-def\">\n      <div class=\"box-label\">Development Team</div>\n      <p>Piccolo team auto-organizzato (<strong>4–8 persone</strong>), responsabile dello sviluppo del prodotto.</p>\n    </div>\n    <div id=\"r-po\" class=\"box box-primary\">\n      <div class=\"box-label\">Product Owner</div>\n      <p>Identifica <em>feature</em> e attributi del prodotto, rivede il lavoro svolto e aiuta a collaudarlo.</p>\n    </div>\n    <div id=\"r-sm\" class=\"box box-idea\">\n      <div class=\"box-label\">ScrumMaster</div>\n      <p><strong>Coach</strong> del team: lo guida a usare Scrum in modo efficace e fa da interfaccia esterna.</p>\n    </div>\n  </div>\n</div>\n",
       "cues": [
         {
           "at": 1.25,
@@ -296,15 +296,29 @@
           "at": 14.64,
           "action": "highlight",
           "target": "#sc-pb",
-          "duration": 7.34,
+          "duration": 4.9,
           "anchor": "Tutto parte dal product backlog"
         },
         {
-          "at": 22.1,
+          "at": 19.65,
+          "action": "highlight",
+          "target": "#sc-sel",
+          "duration": 2.4,
+          "anchor": "Si selezionano le voci"
+        },
+        {
+          "at": 22.15,
           "action": "highlight",
           "target": "#sc-plan",
-          "duration": 3.92,
+          "duration": 1.75,
           "anchor": "con la fase di plan"
+        },
+        {
+          "at": 23.98,
+          "action": "highlight",
+          "target": "#sc-sb",
+          "duration": 2.04,
+          "anchor": "si crea lo sprint backlog"
         },
         {
           "at": 26.14,
@@ -324,7 +338,7 @@
           "at": 40,
           "action": "highlight",
           "target": "#sc-rev",
-          "duration": 13.62,
+          "duration": 10.8,
           "anchor": "Alla fine, la review sprint"
         },
         {
@@ -376,28 +390,35 @@
           "at": 13.12,
           "action": "highlight",
           "target": "#b-ex",
-          "duration": 21.52,
+          "duration": 19,
           "anchor": "Vediamo un esempio reale"
+        },
+        {
+          "at": 32.35,
+          "action": "highlight",
+          "target": "#b-stati",
+          "duration": 3.5,
+          "anchor": "Ogni P B I attraversa"
         },
         {
           "at": 36.03,
           "action": "highlight",
           "target": "#st-1",
-          "duration": 3.6,
+          "duration": 3.9,
           "anchor": "Ready for consideration: idee ad"
         },
         {
           "at": 40.37,
           "action": "highlight",
           "target": "#st-2",
-          "duration": 5.27,
+          "duration": 5.7,
           "anchor": "Ready for refinement: voce importante"
         },
         {
           "at": 46.65,
           "action": "highlight",
           "target": "#st-3",
-          "duration": 9.43,
+          "duration": 6.5,
           "anchor": "Ready for implementation: dettagliata a"
         },
         {
@@ -477,8 +498,15 @@
           "at": 23.46,
           "action": "highlight",
           "target": "#tb-3",
-          "duration": 5.27,
+          "duration": 3.5,
           "anchor": "e work planning affidabile"
+        },
+        {
+          "at": 27.05,
+          "action": "highlight",
+          "target": "#b-act",
+          "duration": 2.4,
+          "anchor": "Uno sprint segue quattro"
         },
         {
           "at": 29.6,
@@ -563,7 +591,7 @@
           "at": 19.66,
           "action": "highlight",
           "target": "#b-ci",
-          "duration": 20.99,
+          "duration": 17.1,
           "anchor": "Anche se Scrum non prescrive"
         },
         {
@@ -596,7 +624,7 @@
       "section": "2.8 · Dettagli chiave: 12 principi, Sprint e ruolo dello ScrumMaster",
       "title": "Principi agili, meccanica dello Sprint e ScrumMaster",
       "tts_text": "Fissiamo i dettagli chiave su principi agili, sprint e ScrumMaster. [pause:0.5] Nei dodici principi, il principio due sfrutta i cambiamenti a vantaggio competitivo del cliente; il tre consegna software funzionante preferendo la scala di tempo più breve; il cinque dà a persone motivate ambiente e supporto di cui hanno bisogno e fiducia che portino a termine il lavoro. [pause:0.5] Il principio otto vuole che sponsor, sviluppatori e utenti mantengano un ritmo sostenibile; il nove che eccellenza tecnica e buon design aumentano l'agilità; l'undici che architetture, requisiti e design migliori emergono da team auto-organizzati. [pause:0.6] Nello sprint, il potentially shippable product increment è il risultato di qualità sufficiente per essere messo in uso dai clienti. [pause:0.5] Lo sprint goal può riguardare funzionalità, supporto, prestazioni o affidabilità; lo sprint backlog è una versione più dettagliata del product backlog che registra il lavoro dello sprint. Nel Daily Scrum si aggiorna lo sprint backlog togliendo le voci completate e aggiungendone di nuove se emergono informazioni. [pause:0.6] Infine, la responsabilità di team facilita l'ingresso e l'uscita dei membri e fa imparare le aree altrui; inoltre, gli ideatori di Scrum non avevano previsto compiti di project management per lo ScrumMaster, ma oggi spesso li assume perché conosce il lavoro in corso ed è nella posizione migliore per piani e avanzamento accurati.",
-      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">2.8 · Dettagli chiave: 12 principi, Sprint &amp; ScrumMaster</div>\n  <h2 class=\"slide-title\">Principi agili, meccanica dello Sprint e ruolo dello ScrumMaster</h2>\n  <div id=\"s1\" class=\"grid-2 cue-hidden\">\n    <div id=\"b-p1\" class=\"box box-primary\">\n      <div class=\"box-label\">12 Principi · Formulazioni esatte (1/2)</div>\n      <ul class=\"clean-list\">\n        <li id=\"pr-2\"><strong>Principio 2</strong>: cambiamenti benvenuti anche tardi, sfruttati <em>a vantaggio competitivo del cliente</em>.</li>\n        <li id=\"pr-3\"><strong>Principio 3</strong>: consegne frequenti (2 sett.–2 mesi), <em>preferendo la scala di tempo più breve</em>.</li>\n        <li id=\"pr-5\"><strong>Principio 5</strong>: persone motivate; dare <em>ambiente e supporto di cui hanno bisogno</em> e <em>fiducia che portino a termine il lavoro</em>.</li>\n      </ul>\n    </div>\n    <div id=\"b-p2\" class=\"box box-def\">\n      <div class=\"box-label\">12 Principi · Formulazioni esatte (2/2)</div>\n      <ul class=\"clean-list\">\n        <li id=\"pr-8\"><strong>Principio 8</strong>: sviluppo sostenibile; <em>sponsor, sviluppatori e utenti</em> mantengono un ritmo costante indefinitamente.</li>\n        <li id=\"pr-9\"><strong>Principio 9</strong>: attenzione continua a <em>eccellenza tecnica e buon design</em> aumenta l'agilità.</li>\n        <li id=\"pr-11\"><strong>Principio 11</strong>: le <em>migliori architetture, requisiti e design</em> emergono da <em>team auto-organizzati</em>.</li>\n      </ul>\n    </div>\n  </div>\n  <div id=\"s2\" class=\"grid-2 cue-hidden\">\n    <div id=\"b-sp\" class=\"box box-idea\">\n      <div class=\"box-label\">Incremento, Sprint Planning &amp; Daily Scrum</div>\n      <ul class=\"clean-list\">\n        <li id=\"sp-inc\"><strong>Potentially shippable product increment</strong>: risultato dello sprint <em>di qualità sufficiente per essere messo in uso dai clienti</em>.</li>\n        <li id=\"sp-plan\"><strong>Sprint planning</strong>: <em>sprint goal</em> su <em>funzionalità, supporto, prestazioni o affidabilità</em>; <em>sprint backlog</em> = versione più dettagliata del product backlog per il lavoro dello sprint.</li>\n        <li id=\"sp-daily\"><strong>Daily Scrum</strong>: aggiorna lo sprint backlog <em>togliendo le voci completate</em> e <em>aggiungendone di nuove</em> se emergono informazioni.</li>\n      </ul>\n    </div>\n    <div id=\"b-sm\" class=\"box box-warn\">\n      <div class=\"box-label\">Team auto-organizzati &amp; ScrumMaster</div>\n      <ul class=\"clean-list\">\n        <li id=\"sm-team\"><strong>Responsabilità di team</strong>: risponde il team (non il singolo) &rarr; facilita <em>ingresso e uscita</em> dei membri e fa imparare le <em>aree altrui</em>.</li>\n        <li id=\"sm-pm\"><strong>ScrumMaster e PM</strong>: gli ideatori di Scrum <em>non</em> avevano previsto compiti di project management, ma spesso li assume perché conosce il lavoro in corso ed è nella posizione migliore per <em>piani e avanzamento accurati</em>.</li>\n      </ul>\n    </div>\n  </div>\n</div>\n",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">2.8 · Dettagli chiave: 12 principi, Sprint &amp; ScrumMaster</div>\n  <h2 class=\"slide-title\">Principi agili, meccanica dello Sprint e ruolo dello ScrumMaster</h2>\n  <div id=\"s1\" class=\"grid-2 cue-hidden\">\n    <div id=\"b-p1\" class=\"box box-primary\">\n      <div class=\"box-label\">12 Principi · Formulazioni esatte (1/2)</div>\n      <ul class=\"clean-list\">\n        <li id=\"pr-2\"><strong>Principio 2</strong>: cambiamenti benvenuti anche tardi, <em>a vantaggio competitivo del cliente</em>.</li>\n        <li id=\"pr-3\"><strong>Principio 3</strong>: consegne frequenti (2 sett.–2 mesi), <em>preferendo la scala più breve</em>.</li>\n        <li id=\"pr-5\"><strong>Principio 5</strong>: persone motivate; <em>ambiente e supporto</em> necessari e <em>fiducia che portino a termine il lavoro</em>.</li>\n      </ul>\n    </div>\n    <div id=\"b-p2\" class=\"box box-def\">\n      <div class=\"box-label\">12 Principi · Formulazioni esatte (2/2)</div>\n      <ul class=\"clean-list\">\n        <li id=\"pr-8\"><strong>Principio 8</strong>: sviluppo sostenibile; <em>sponsor, dev e utenti</em> mantengono un ritmo costante indefinitamente.</li>\n        <li id=\"pr-9\"><strong>Principio 9</strong>: attenzione continua a <em>eccellenza tecnica e buon design</em> aumenta l'agilità.</li>\n        <li id=\"pr-11\"><strong>Principio 11</strong>: <em>migliori architetture, requisiti e design</em> emergono da <em>team auto-organizzati</em>.</li>\n      </ul>\n    </div>\n  </div>\n  <div id=\"s2\" class=\"grid-2 cue-hidden\">\n    <div id=\"b-sp\" class=\"box box-idea\">\n      <div class=\"box-label\">Incremento, Sprint Planning &amp; Daily Scrum</div>\n      <ul class=\"clean-list\">\n        <li id=\"sp-inc\"><strong>Potentially shippable product increment</strong>: qualità sufficiente <em>per essere messo in uso dai clienti</em>.</li>\n        <li id=\"sp-plan\"><strong>Sprint planning</strong>: <em>sprint goal</em> (funzionalità, supporto, prestazioni, affidabilità); <em>sprint backlog</em> = dettaglio per lo sprint.</li>\n        <li id=\"sp-daily\"><strong>Daily Scrum</strong>: aggiorna lo sprint backlog <em>togliendo voci completate</em> e <em>aggiungendone di nuove</em>.</li>\n      </ul>\n    </div>\n    <div id=\"b-sm\" class=\"box box-warn\">\n      <div class=\"box-label\">Team auto-organizzati &amp; ScrumMaster</div>\n      <ul class=\"clean-list\">\n        <li id=\"sm-team\"><strong>Responsabilità di team</strong>: risponde il team &rarr; facilita <em>ingresso/uscita</em> dei membri e fa imparare le <em>aree altrui</em>.</li>\n        <li id=\"sm-pm\"><strong>ScrumMaster e PM</strong>: gli ideatori <em>non</em> avevano previsto compiti di PM, ma li assume conoscendo il lavoro in corso per <em>piani e avanzamento accurati</em>.</li>\n      </ul>\n    </div>\n  </div>\n</div>\n",
       "cues": [
         {
           "at": 1.58,

@@ -1647,10 +1647,11 @@ export class LiveSyncEngine {
         endAt = cue.at + 4.2;
       }
       this.stage.querySelectorAll(cue.target).forEach((el) => {
-        const owner = el.closest(blockSelectors);
-        if (owner) explicitHlIntervals.push({ block: owner, start: cue.at, end: endAt });
+        const outer = this.blocks.find((b) => b.el === el || b.el.contains(el))?.el || el.closest(blockSelectors);
+        if (outer) explicitHlIntervals.push({ block: outer, start: cue.at, end: endAt });
       });
     }
+    this.explicitHlIntervals = explicitHlIntervals.sort((a, b) => a.start - b.start);
 
     // Track nested show targets (e.g. #s1b inside #s1, #s3b inside #s3) so revealing them re-activates their card & atoms!
     const allShowEvents = [];
@@ -2154,8 +2155,31 @@ export class LiveSyncEngine {
       this.activeAtom = winnerAtom;
     }
 
-    // 4. Determine active Spotlight block(s) (explicit cue -> active clause -> active formula -> latest revealed block/group)
+    // 4. Determine active Spotlight block(s) (explicit cue -> continuity bridge -> active clause -> active formula -> latest revealed block/group)
     let activeBlock = hlBlock;
+
+    // Bridge short inter-cue gaps so a box NEVER un-highlights and re-highlights a moment later
+    if (!activeBlock && Array.isArray(this.explicitHlIntervals) && this.explicitHlIntervals.length > 0) {
+      let prevIv = null;
+      let nextIv = null;
+      for (const iv of this.explicitHlIntervals) {
+        if (iv.block.classList.contains("cue-hidden")) continue;
+        if (iv.end <= t && (!prevIv || iv.end > prevIv.end)) prevIv = iv;
+        if (iv.start >= t && !nextIv) nextIv = iv;
+      }
+      const clauseOwner = bestClause ? findOwnerBlock(bestClause.block) : null;
+      const newRevealSincePrev = prevIv && this.blocks.some(
+        (b) => b.el !== prevIv.block && !b.el.classList.contains("cue-hidden") && b.showAt > prevIv.end + 0.05 && b.showAt <= t
+      );
+      if (prevIv && !newRevealSincePrev && (!clauseOwner || clauseOwner === prevIv.block)) {
+        if (nextIv && nextIv.block === prevIv.block && nextIv.start - prevIv.end <= 2.4) {
+          activeBlock = prevIv.block;
+        } else if (t - prevIv.end <= 1.2) {
+          activeBlock = prevIv.block;
+        }
+      }
+    }
+
     if (!activeBlock && bestClause) {
       activeBlock = findOwnerBlock(bestClause.block);
     }
@@ -2164,7 +2188,7 @@ export class LiveSyncEngine {
     }
     if (!activeBlock && Array.isArray(this.nestedShowEvents)) {
       let latestTextShow = -1;
-      let latestTextBlock = null;
+      const latestTextOwners = new Set();
       let latestSvgShow = -1;
       let latestSvgBlock = null;
       for (const ev of this.nestedShowEvents) {
@@ -2178,15 +2202,20 @@ export class LiveSyncEngine {
           }
           continue;
         }
-        if (t >= ev.showAt && ev.showAt >= latestTextShow) {
-          latestTextShow = ev.showAt;
-          latestTextBlock = owner;
+        if (t >= ev.showAt) {
+          if (ev.showAt > latestTextShow + 0.12) {
+            latestTextShow = ev.showAt;
+            latestTextOwners.clear();
+            latestTextOwners.add(owner);
+          } else if (Math.abs(ev.showAt - latestTextShow) <= 0.12) {
+            latestTextOwners.add(owner);
+          }
         }
       }
       if (latestSvgBlock && latestSvgShow > latestTextShow + 0.4) {
         activeBlock = latestSvgBlock;
-      } else if (latestTextBlock) {
-        activeBlock = latestTextBlock;
+      } else if (latestTextOwners.size === 1) {
+        activeBlock = Array.from(latestTextOwners)[0];
       }
     }
 
