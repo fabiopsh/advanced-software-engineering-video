@@ -1,0 +1,695 @@
+{
+  "lesson_id": "09-monolite",
+  "chapter": 9,
+  "title": "Scomporre il monolite",
+  "version": 1,
+  "topics": [
+    {
+      "id": "crescita-monolite",
+      "title": "Il monolite cresce e quando scomporlo",
+      "scene": 1
+    },
+    {
+      "id": "seam-bounded-context",
+      "title": "Seam e bounded context",
+      "scene": 2
+    },
+    {
+      "id": "organizzazione-package",
+      "title": "Organizzare il codice in package",
+      "scene": 2
+    },
+    {
+      "id": "driver-priorita",
+      "title": "I cinque driver di priorità",
+      "scene": 3
+    },
+    {
+      "id": "analisi-database",
+      "title": "Analizzare le dipendenze nel database",
+      "scene": 4
+    },
+    {
+      "id": "spezzare-foreign-key",
+      "title": "Spezzare le relazioni di foreign key",
+      "scene": 4
+    },
+    {
+      "id": "dati-statici-condivisi",
+      "title": "Dati statici condivisi",
+      "scene": 5
+    },
+    {
+      "id": "dati-modificabili-condivisi",
+      "title": "Dati modificabili condivisi",
+      "scene": 5
+    },
+    {
+      "id": "tabelle-condivise",
+      "title": "Tabelle condivise tra più contesti",
+      "scene": 5
+    },
+    {
+      "id": "ordine-schemi-servizi",
+      "title": "Prima gli schemi o prima i servizi",
+      "scene": 5
+    },
+    {
+      "id": "transazioni-compensative",
+      "title": "Transazioni distribuite e compensative",
+      "scene": 6
+    },
+    {
+      "id": "two-phase-commit",
+      "title": "Two-phase commit e vulnerabilità",
+      "scene": 6
+    },
+    {
+      "id": "riprovare-piu-tardi",
+      "title": "Riprovare più tardi ed eventual consistency",
+      "scene": 6
+    },
+    {
+      "id": "reporting-read-replica-api",
+      "title": "Reporting su read replica e chiamate API",
+      "scene": 7
+    },
+    {
+      "id": "data-pump",
+      "title": "Data pump e backup data pump",
+      "scene": 7
+    },
+    {
+      "id": "event-data-pump",
+      "title": "Event data pump",
+      "scene": 7
+    },
+    {
+      "id": "considerazioni-finali",
+      "title": "Considerazioni finali sulla scomposizione",
+      "scene": 7
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "crescita-monolite",
+      "difficulty": 1,
+      "stem": "Quali due proprietà architetturali tende a perdere un monolite man mano che cresce nel tempo?",
+      "options": [
+        "La cohesion del codice e il loose coupling tra moduli",
+        "La riduzione del lead time e la scalabilità orizzontale",
+        "La gestione decentralizzata dei dati e la resilienza ai guasti",
+        "L'esecuzione stateless in container e l'approccio DevOps"
+      ],
+      "answer": 0,
+      "explanation": "Crescendo con l'aggiunta continua di funzionalità, il monolite perde cohesion (codice eterogeneo finisce nello stesso blocco) e loose coupling (una modifica si propaga e impone il redeploy dell'intero blocco). Le altre coppie indicano invece obiettivi e caratteristiche dei microservizi.",
+      "scene": 1
+    },
+    {
+      "id": "q02",
+      "topic": "crescita-monolite",
+      "difficulty": 2,
+      "stem": "Un team sviluppa un piccolo monolite ancora facile da modificare e distribuire, senza problemi di scalabilità. Qual è la scelta più coerente con le indicazioni del capitolo?",
+      "options": [
+        "Scomporre subito il sistema in servizi prima che arrivino nuove righe di codice",
+        "Attendere che emerga un problema reale, intervenendo prima che dividere costi troppo",
+        "Congelare lo sviluppo di nuove feature fino alla separazione completa del database",
+        "Estrarre un servizio dedicato quando il sistema richiede più regioni geografiche"
+      ],
+      "answer": 1,
+      "explanation": "Far crescere un sistema finché non necessita di essere diviso è normale: il monolite va scomposto quando diventa un problema, ma prima che la divisione diventi troppo costosa. Scomporlo subito senza necessità introduce complessità prematura.",
+      "scene": 1
+    },
+    {
+      "id": "q03",
+      "topic": "seam-bounded-context",
+      "difficulty": 1,
+      "stem": "Nell'approccio alla scomposizione del monolite, che cos'è un <i>seam</i>?",
+      "options": [
+        "Una tabella condivisa che integra più contesti tramite chiavi esterne",
+        "Una replica in sola lettura sincronizzata periodicamente col primario",
+        "Una porzione di codice trattabile in isolamento senza effetti sul resto",
+        "Una coda di messaggi che trasporta eventi di cambio stato ai subscriber"
+      ],
+      "answer": 2,
+      "explanation": "Un seam è una porzione di codice su cui si può lavorare in isolamento senza impattare il resto della codebase, candidata a diventare un confine di servizio. Le altre definizioni descrivono meccanismi di database o di integrazione asincrona.",
+      "scene": 2
+    },
+    {
+      "id": "q04",
+      "topic": "seam-bounded-context",
+      "difficulty": 2,
+      "stem": "Nell'analogia tra un <i>bounded context</i> e una cellula biologica, quale funzione svolge la membrana?",
+      "options": [
+        "Duplica i dati statici all'interno dei moduli per evitare chiamate di rete",
+        "Garantisce l'integrità referenziale nel database tra tabelle di contesti diversi",
+        "Raggruppa codice eterogeneo senza relazione in un unico blocco distribuibile",
+        "Separa ciò che resta interno da ciò che passa attraverso un'interfaccia esplicita"
+      ],
+      "answer": 3,
+      "explanation": "Come una membrana cellulare, il bounded context separa le informazioni strettamente interne da quelle condivisibili con altri contesti tramite un'interfaccia esplicita, che diventerà l'API del servizio. Non implica duplicazione di dati né vincoli di database.",
+      "scene": 2
+    },
+    {
+      "id": "q05",
+      "topic": "seam-bounded-context",
+      "difficulty": 3,
+      "stem": "In MusicCorp, il contesto <i>Warehouse</i> sa in quale scaffale si trova un articolo e quali ordini sono in preparazione, mentre <i>Finance</i> deve sapere quanti articoli sono stati spediti. Come va modellato questo confine?",
+      "options": [
+        "Spostando le tabelle degli scaffali dentro Finance per evitare chiamate tra contesti",
+        "Condividendo l'intero schema di Warehouse con Finance tramite una foreign key dedicata",
+        "Mantenendo privati i dati sugli scaffali ed esponendo le quantità spedite tramite API",
+        "Pubblicando come eventi pubblici anche i movimenti interni dei prodotti tra gli scaffali"
+      ],
+      "answer": 2,
+      "explanation": "Nel bounded context Warehouse i dettagli su scaffali e preparazione restano interni, mentre le informazioni necessarie a Finance passano la membrana tramite un'interfaccia esplicita che diventerà l'API del servizio.",
+      "scene": 2
+    },
+    {
+      "id": "q06",
+      "topic": "organizzazione-package",
+      "difficulty": 2,
+      "stem": "Dopo aver creato package per i bounded context noti e avervi spostato il codice in modo incrementale, rimane del codice fuori da questi moduli. Che cosa può segnalare questa situazione?",
+      "options": [
+        "Un errore di configurazione dell'ORM che impedisce il mapping tra classi e tabelle",
+        "Un nuovo dominio applicativo rimasto finora privo di una propria separazione esplicita",
+        "Un problema di latenza di rete risolvibile attraverso transazioni distribuite sincrone",
+        "Una dipendenza ciclica che impone di riunire i moduli appena separati nel monolite"
+      ],
+      "answer": 1,
+      "explanation": "Il codice che rimane escluso da tutti i package già creati può rivelare l'esistenza di un nuovo bounded context prima non riconosciuto. Non indica un errore dell'ORM né richiede di abbandonare la suddivisione in package.",
+      "scene": 2
+    },
+    {
+      "id": "q07",
+      "topic": "organizzazione-package",
+      "difficulty": 3,
+      "stem": "Analizzando con Structure 101 i package Java di MusicCorp, emergono numerosi archi di dipendenza da <i>Warehouse</i> verso <i>Finance</i>, sebbene nell'organizzazione reale il magazzino non dipenda dalla contabilità. Come interpretare il grafo?",
+      "options": [
+        "Structure 101 inverte il verso delle frecce, quindi è Finance a dipendere da Warehouse",
+        "I due package vanno fusi in un unico servizio perché presentano troppi riferimenti",
+        "La dipendenza è accettabile purché il numero di riferimenti resti sotto una soglia fissa",
+        "Le dipendenze nel codice non rispecchiano l'organizzazione e vanno rifattorizzate"
+      ],
+      "answer": 3,
+      "explanation": "I package dovrebbero interagire come i gruppi reali dell'organizzazione; se Warehouse dipende da Finance senza motivo organizzativo, il grafo di Structure 101 evidenzia una dipendenza spuria da correggere con refactoring e test incrementali.",
+      "scene": 2
+    },
+    {
+      "id": "q08",
+      "topic": "driver-priorita",
+      "difficulty": 1,
+      "stem": "Quale tra i seguenti NON è uno dei cinque driver tipici per scegliere il primo seam da estrarre dal monolite?",
+      "options": [
+        "Ritmo dei cambiamenti previsti nel codice",
+        "Struttura geografica dei team di sviluppo",
+        "Adozione asincrona dell'eventual consistency",
+        "Presenza di dipendenze molto aggrovigliate"
+      ],
+      "answer": 2,
+      "explanation": "I cinque driver tipici sono pace of change, team structure, security, technology e tangled dependencies. L'eventual consistency riguarda invece la gestione delle transazioni su schemi separati, non la priorità di estrazione.",
+      "scene": 3
+    },
+    {
+      "id": "q09",
+      "topic": "driver-priorita",
+      "difficulty": 2,
+      "stem": "Un'azienda ha il team diviso tra due regioni geografiche e un gruppo che sperimenta algoritmi in Clojure per le raccomandazioni. Quali due driver guidano l'estrazione nei due casi?",
+      "options": [
+        "Team structure per i team geograficamente divisi e technology per Clojure",
+        "Pace of change per i team geograficamente divisi e security per Clojure",
+        "Tangled dependencies per i team geograficamente divisi e team structure per Clojure",
+        "Security per i team geograficamente divisi e pace of change per Clojure"
+      ],
+      "answer": 0,
+      "explanation": "Separare le aree seguite dalle due metà geografiche del team risponde al driver team structure, mentre isolare un servizio per adottare un linguaggio diverso come Clojure risponde al driver technology.",
+      "scene": 3
+    },
+    {
+      "id": "q10",
+      "topic": "driver-priorita",
+      "difficulty": 3,
+      "stem": "In MusicCorp stanno per arrivare molte modifiche alla gestione del magazzino, mentre il modulo contabile tratta dati finanziari sensibili da proteggere con regole più rigide. Come orientano i driver la scelta?",
+      "options": [
+        "Security suggerisce di estrarre il magazzino per isolare i flussi fisici",
+        "Pace of change favorisce il magazzino, mentre security favorisce la contabilità",
+        "Technology favorisce la contabilità, mentre tangled dependencies guida il magazzino",
+        "Team structure impone di estrarre prima i moduli con dati finanziari stabili"
+      ],
+      "answer": 1,
+      "explanation": "Un'ondata imminente di modifiche su Warehouse è il caso tipico di pace of change (modifiche rapide su un servizio piccolo), mentre proteggere dati sensibili in Finance corrisponde al driver security.",
+      "scene": 3
+    },
+    {
+      "id": "q11",
+      "topic": "driver-priorita",
+      "difficulty": 3,
+      "stem": "Nel grafo ipotetico di MusicCorp, <i>Catalog</i> è usato da 3 package, <i>Warehouse</i> da 1, <i>Finance</i> da nessuno (ma usa 2 package) e <i>Recommendation</i> da nessuno (ma usa solo Catalog). Quale conviene estrarre per primo secondo il criterio delle dipendenze?",
+      "options": [
+        "Catalog, perché è il nodo centrale e riduce subito tutte le chiamate interne",
+        "Finance, perché ha il maggior numero di archi uscenti verso altri package",
+        "Warehouse, perché bilancia bene il numero di archi entranti e uscenti nel grafo",
+        "Recommendation, perché non ha dipendenti e si appoggia a un solo package"
+      ],
+      "answer": 3,
+      "explanation": "Secondo il driver tangled dependencies si estrae il seam da cui gli altri dipendono meno: né Recommendation né Finance hanno dipendenze entranti, ma Recommendation usa un solo package (Catalog) invece di due, richiedendo meno modifiche.",
+      "scene": 3
+    },
+    {
+      "id": "q12",
+      "topic": "analisi-database",
+      "difficulty": 1,
+      "stem": "Che cosa garantisce a livello di database una relazione di <i>foreign key</i> tra due tabelle?",
+      "options": [
+        "Sincronizza periodicamente i dati tra il database primario e una read replica",
+        "Impedisce riferimenti a righe inesistenti e la cancellazione di righe riferite",
+        "Associa in modo trasparente le classi Java del codice alle rispettive tabelle SQL",
+        "Trasforma le tabelle condivise in un file di configurazione versionato nel codice"
+      ],
+      "answer": 1,
+      "explanation": "Una foreign key garantisce l'integrità referenziale: non si può inserire un valore assente nell'altra tabella né cancellare una riga ancora riferita. La sincronizzazione di repliche o il mapping ORM svolgono ruoli diversi.",
+      "scene": 4
+    },
+    {
+      "id": "q13",
+      "topic": "analisi-database",
+      "difficulty": 2,
+      "stem": "Qual è la differenza di ruolo tra Hibernate e SchemaSpy durante l'analisi del database di un monolite?",
+      "options": [
+        "Hibernate mostra quale codice usa le tabelle, mentre SchemaSpy disegna i vincoli",
+        "Hibernate gestisce il two-phase commit, mentre SchemaSpy orchestra le transazioni Saga",
+        "Hibernate genera i package Java dai contesti, mentre SchemaSpy espone le API REST",
+        "Hibernate sostituisce le foreign key con eventi, mentre SchemaSpy replica i backup"
+      ],
+      "answer": 0,
+      "explanation": "Hibernate (libreria ORM) associa classi e tabelle rivelando quali parti del codice leggono e scrivono le tabelle; SchemaSpy invece disegna lo schema evidenziando tabelle e vincoli a livello di database come le foreign key.",
+      "scene": 4
+    },
+    {
+      "id": "q14",
+      "topic": "analisi-database",
+      "difficulty": 3,
+      "stem": "Perché il database viene definito negli appunti «la madre di tutte le dipendenze aggrovigliate» quando si scompone un monolite?",
+      "options": [
+        "Perché i database relazionali impediscono di creare più schemi sullo stesso server",
+        "Perché le librerie ORM bloccano la compilazione dei moduli che usano SQL diretto",
+        "Perché parti diverse del sistema leggono e scrivono direttamente le stesse tabelle",
+        "Perché le read replica richiedono transazioni distribuite durante le query di report"
+      ],
+      "answer": 2,
+      "explanation": "Spesso il database funge da meccanismo implicito di integrazione: invece di comunicare tramite interfacce esplicite, più parti del sistema leggono e scrivono direttamente le medesime tabelle, creando un forte accoppiamento.",
+      "scene": 4
+    },
+    {
+      "id": "q15",
+      "topic": "spezzare-foreign-key",
+      "difficulty": 2,
+      "stem": "In MusicCorp, <i>Finance</i> legge la tabella <i>Line items</i> di <i>Catalog</i> e <i>Ledger</i> ha una foreign key verso di essa. Se Catalog espone un'API al posto dell'accesso diretto alla tabella, quali due conseguenze si producono?",
+      "options": [
+        "Calano le chiamate di rete e la foreign key diventa più veloce da verificare",
+        "Si introduce overhead di chiamata API e i vincoli passano dal DB ai servizi",
+        "Finance acquisisce la proprietà esclusiva di entrambe le tabelle sullo stesso schema",
+        "Le query mensili diventano strettamente ACID grazie all'uso dell'interfaccia pubblica"
+      ],
+      "answer": 1,
+      "explanation": "Sostituire l'accesso diretto al database con una chiamata API aggiunge latenza/overhead e fa perdere il vincolo di foreign key gestito dal DB, spostando sui servizi l'onere di controllare la coerenza.",
+      "scene": 4
+    },
+    {
+      "id": "q16",
+      "topic": "spezzare-foreign-key",
+      "difficulty": 3,
+      "stem": "Dopo aver spezzato la foreign key verso il catalogo, un articolo viene eliminato da <i>Catalog</i> mentre un vecchio ordine ne conserva ancora l'ID. Chi stabilisce come gestire questo caso?",
+      "options": [
+        "Il motore relazionale tramite il vincolo residuo nella tabella degli ordini",
+        "La libreria Hibernate tramite la configurazione automatica delle associazioni",
+        "Una scelta di business, anziché una decisione tecnica o del database",
+        "Lo strumento SchemaSpy generando un trigger di rollback sull'API pubblica"
+      ],
+      "answer": 2,
+      "explanation": "Come gestire un ordine che punta a un articolo rimosso dal catalogo dopo la perdita della foreign key non è una scelta tecnica né del database: spetta al business decidere la politica di coerenza.",
+      "scene": 4
+    },
+    {
+      "id": "q17",
+      "topic": "spezzare-foreign-key",
+      "difficulty": 3,
+      "stem": "Una volta eliminata la foreign key tra <i>Ledger</i> e <i>Line items</i> con l'introduzione dell'API di Catalog, come può il sistema preservare la coerenza dei dati collegati?",
+      "options": [
+        "Ripristinando una vista SQL condivisa tra i due schemi per i vincoli referenziali",
+        "Duplicando l'intera tabella Line items come file statico dentro il codice di Finance",
+        "Bloccando gli aggiornamenti sul catalogo durante l'esecuzione dei report mensili",
+        "Implementando controlli di coerenza tra servizi o azioni di ripulitura dei dati"
+      ],
+      "answer": 3,
+      "explanation": "Perso il vincolo a livello di database, la coerenza si gestisce nei servizi tramite controlli applicativi tra servizi oppure tramite azioni dedicate che ripuliscono o aggiornano i dati collegati.",
+      "scene": 4
+    },
+    {
+      "id": "q18",
+      "topic": "dati-statici-condivisi",
+      "difficulty": 2,
+      "stem": "Catalog, Warehouse e Finance leggono tutti la tabella statica <i>Country codes</i>. Quale soluzione è indicata come preferita negli appunti e per quale motivo?",
+      "options": [
+        "Creare un servizio dedicato ai codici paese, eliminando i rischi di incoerenza",
+        "Duplicare la tabella negli schemi, poiché i database riallineano da soli le copie",
+        "Trattare i dati come configurazione nel codice, più semplice da aggiornare del DB",
+        "Unire i tre package in un singolo contesto finché i codici paese non cambiano più"
+      ],
+      "answer": 2,
+      "explanation": "Trattare i dati statici condivisi come codice (es. file di configurazione) è la soluzione preferita: i possibili problemi di coerenza tra copie restano, ma aggiornare un file di configurazione è più semplice che aggiornare tabelle in più DB.",
+      "scene": 5
+    },
+    {
+      "id": "q19",
+      "topic": "dati-statici-condivisi",
+      "difficulty": 3,
+      "stem": "Un team propone di estrarre un microservizio autonomo esclusivamente per esporre la tabella statica dei codici dei paesi ai tre servizi consumatori. Quale obiezione solleva il capitolo?",
+      "options": [
+        "Per dati così semplici un servizio separato rischia di risultare eccessivo",
+        "I servizi stateless non possono restituire dati statici tramite chiamate di rete",
+        "Un servizio dedicato richiede necessariamente l'uso del two-phase commit in lettura",
+        "Esporre codici statici via API impedisce di distribuire i servizi in container separati"
+      ],
+      "answer": 0,
+      "explanation": "Sebbene spostare i dati statici in un servizio separato sia una delle tre opzioni possibili, per dati semplici che cambiano raramente introduce un'infrastruttura sproporzionata (overkill).",
+      "scene": 5
+    },
+    {
+      "id": "q20",
+      "topic": "dati-modificabili-condivisi",
+      "difficulty": 2,
+      "stem": "Sia <i>Finance</i> (pagamenti e rimborsi) sia <i>Warehouse</i> (spedizioni e resi) leggono e scrivono la tabella <i>Customer record</i>. Qual è il refactoring corretto?",
+      "options": [
+        "Duplicare la tabella nei due schemi e allinearla con un file di configurazione statico",
+        "Dividere la tabella in due parti separate perché rappresentano due concetti distinti",
+        "Lasciare condivisa la tabella nel monolite rinviando la divisione al reporting finale",
+        "Creare un servizio dedicato ai clienti facendo invocare la sua API ai due moduli"
+      ],
+      "answer": 3,
+      "explanation": "Quando più contesti modificano lo stesso concetto di dominio implicito nel DB (il cliente), la soluzione è renderlo un servizio esplicito (Customer) responsabile dei propri dati e accessibile tramite API.",
+      "scene": 5
+    },
+    {
+      "id": "q21",
+      "topic": "dati-modificabili-condivisi",
+      "difficulty": 3,
+      "stem": "Due moduli leggono e scrivono la stessa tabella <i>Account</i> che modella un unico elemento implicito di dominio. Perché limitarsi a dividere la tabella in due schemi separati non risolve il problema?",
+      "options": [
+        "Perché dividere una tabella in due schemi si applica ai dati statici di configurazione",
+        "Perché due schemi separati creano in automatico una foreign key distribuita tra tabelle",
+        "Perché entrambi i contesti operano sullo stesso concetto, che richiede un servizio dedicato",
+        "Perché un servizio può emettere eventi pubblici quando possiede almeno due tabelle"
+      ],
+      "answer": 2,
+      "explanation": "Dividere la tabella funziona quando nella stessa tabella convivono concetti diversi; qui invece entrambi i package usano lo stesso concetto modificabile, quindi serve un nuovo servizio unico responsabile di quell'entità.",
+      "scene": 5
+    },
+    {
+      "id": "q22",
+      "topic": "tabelle-condivise",
+      "difficulty": 2,
+      "stem": "In MusicCorp la tabella <i>Item</i> contiene sia nome e prezzo dei dischi (usati da <i>Catalog</i>) sia l'inventario elettronico (usato da <i>Warehouse</i>). Come si applica il refactoring?",
+      "options": [
+        "Si divide la tabella in due tabelle distinte: Catalog item e Stock levels",
+        "Si crea un nuovo servizio Item condiviso che espone una singola tabella via API",
+        "Si trasforma la tabella Item in un file di configurazione distribuito nei due package",
+        "Si mantiene Item in Catalog consentendo a Warehouse di scriverci via data pump"
+      ],
+      "answer": 0,
+      "explanation": "Qui due concetti distinti (catalogo commerciale e livelli di scorta) sono finiti nella stessa tabella: si separano dividendo la tabella originale in due tabelle specifiche per ciascun contesto.",
+      "scene": 5
+    },
+    {
+      "id": "q23",
+      "topic": "tabelle-condivise",
+      "difficulty": 3,
+      "stem": "Quale confronto distingue correttamente il caso dei <i>dati modificabili condivisi</i> da quello delle <i>tabelle condivise</i>?",
+      "options": [
+        "Nel primo si divide la tabella in due copie; nel secondo si introduce un servizio dedicato",
+        "Nel primo i dati restano invariati nel tempo; nel secondo i dati sono aggiornati di continuo",
+        "Nel primo due contesti usano lo stesso concetto; nel secondo concetti diversi convivono",
+        "Nel primo si usa una read replica di sola lettura; nel secondo si adotta il two-phase commit"
+      ],
+      "answer": 2,
+      "explanation": "I dati modificabili condivisi riguardano un unico concetto condiviso da più package (risolto creando un nuovo servizio); le tabelle condivise riguardano concetti diversi confluiti nella stessa tabella (risolti dividendola).",
+      "scene": 5
+    },
+    {
+      "id": "q24",
+      "topic": "ordine-schemi-servizi",
+      "difficulty": 2,
+      "stem": "Qual è la sequenza delle tre tappe suggerita per passare dal monolite ai servizi separando prima gli schemi?",
+      "options": [
+        "Schema unico nel monolite, servizi separati sullo stesso schema, schemi separati per servizio",
+        "Servizi separati su schema unico, data pump su read replica, eliminazione del codice monolitico",
+        "Schemi separati con API esterne, riunione del codice applicativo, rimozione delle foreign key",
+        "Schema unico nel monolite, schemi separati nel monolite, servizi con proprio schema"
+      ],
+      "answer": 3,
+      "explanation": "Le tre tappe sono: (1) servizio monolitico con schema unico, (2) schemi separati con codice applicativo ancora unito nel monolite, (3) codice diviso in servizi, ciascuno con il proprio schema.",
+      "scene": 5
+    },
+    {
+      "id": "q25",
+      "topic": "ordine-schemi-servizi",
+      "difficulty": 3,
+      "stem": "Separare gli schemi del database lasciando il codice applicativo ancora unito nel monolite può aumentare le chiamate al DB e rompere le transazioni. Perché conviene comunque farlo prima di dividere i servizi?",
+      "options": [
+        "Perché il compilatore verifica le foreign key tra gli schemi finché il codice è unico",
+        "Perché, se lo split degli schemi fallisce, è facile annullare senza aver estratto i servizi",
+        "Perché impedisce al sistema di reporting di leggere dal database primario durante il cambio",
+        "Perché riduce automaticamente a zero il numero di transazioni distribuite richieste"
+      ],
+      "answer": 1,
+      "explanation": "Tenere il codice applicativo insieme durante lo split degli schemi facilita il rollback della decisione architetturale: se emergono problemi imprevisti sugli schemi, non si è ancora ristrutturato il codice in servizi indipendenti.",
+      "scene": 5
+    },
+    {
+      "id": "q26",
+      "topic": "transazioni-compensative",
+      "difficulty": 2,
+      "stem": "Quando le tabelle <i>Order</i> (schema Customer) e <i>Picking</i> (schema Warehouse) stanno in schemi separati, che cosa accade se l'inserimento dell'ordine riesce e quello del prelievo fallisce?",
+      "options": [
+        "Si perde la sicurezza transazionale: l'ordine esiste ma nessun articolo verrà spedito",
+        "Il database annulla da solo l'ordine perché le due tabelle appartengono allo stesso monolite",
+        "Lo schema Warehouse blocca in automatico il commit di Customer tramite foreign key",
+        "Il transaction manager trasforma le due operazioni in un'unica transazione ACID locale"
+      ],
+      "answer": 0,
+      "explanation": "Con due schemi separati ogni insert ha il proprio confine transazionale: non essendoci più una singola transazione tutto-o-niente, l'ordine resta registrato in Customer mentre manca il prelievo in Warehouse.",
+      "scene": 6
+    },
+    {
+      "id": "q27",
+      "topic": "transazioni-compensative",
+      "difficulty": 2,
+      "stem": "Nel caso dell'ordine registrato in <i>Order</i> con fallimento dell'inserimento in <i>Picking</i>, come interviene la soluzione basata su transazioni compensative?",
+      "options": [
+        "Mette l'inserimento in Picking in una coda asincrona finché Warehouse non torna disponibile",
+        "Attende il voto positivo di entrambi gli schemi prima di scrivere in modo definitivo in Order",
+        "Avvia una transazione compensativa che annulla la riga in Order e segnala l'errore alla UI",
+        "Esegue un ripristino completo del database primario copiandolo dalla replica di reporting"
+      ],
+      "answer": 2,
+      "explanation": "Con le transazioni compensative (stile pattern Saga), avendo già confermato la prima operazione, si esegue un'azione compensativa che annulla la riga in Order e si notifica il fallimento all'interfaccia utente.",
+      "scene": 6
+    },
+    {
+      "id": "q28",
+      "topic": "transazioni-compensative",
+      "difficulty": 3,
+      "stem": "Quale tra i seguenti NON è uno dei problemi aperti delle transazioni compensative discussi negli appunti?",
+      "options": [
+        "Stabilire in quale servizio o componente collocare la logica di compensazione",
+        "Gestire con nuovi tentativi il caso in cui la stessa transazione compensativa fallisca",
+        "Coordinare le giuste sequenze di compensazione quando le operazioni diventano cinque",
+        "Tenere bloccate le risorse tra una fase di voto e la successiva conferma di commit"
+      ],
+      "answer": 3,
+      "explanation": "Il blocco delle risorse tra la fase di voto e quella di commit è una caratteristica vulnerabile del two-phase commit, non delle transazioni compensative (dove invece le transazioni locali sono già state confermate e vanno annullate).",
+      "scene": 6
+    },
+    {
+      "id": "q29",
+      "topic": "two-phase-commit",
+      "difficulty": 1,
+      "stem": "Come si articolano le due fasi dell'algoritmo <i>two-phase commit</i> orchestrato da un transaction manager?",
+      "options": [
+        "Voto dei partecipanti sulla possibilità di procedere; poi commit con tutti sì, altrimenti rollback",
+        "Commit locale immediato nei partecipanti; poi compensazione asincrona in caso di errore di rete",
+        "Accodamento dei messaggi su un broker; poi eventual consistency eseguita dai subscriber",
+        "Duplicazione dello schema su una replica; poi lettura analitica senza blocchi sul primario"
+      ],
+      "answer": 0,
+      "explanation": "Nel two-phase commit il transaction manager raccoglie prima i voti di tutti i partecipanti (voting phase); solo se tutti votano sì ordina il commit a tutti, mentre basta un no per inviare a tutti il rollback.",
+      "scene": 6
+    },
+    {
+      "id": "q30",
+      "topic": "two-phase-commit",
+      "difficulty": 2,
+      "stem": "Nell'esempio di nuovo ordine orchestrato con two-phase commit tra gli schemi <i>Customer</i> e <i>Warehouse</i>, in che stato si trovano i dati tra la risposta «sì» al voto e il comando di commit?",
+      "options": [
+        "Gli inserimenti sono già definitivi e visibili all'esterno senza alcun blocco attivo",
+        "Ciascun partecipante prepara l'inserimento senza renderlo definitivo e blocca le risorse",
+        "Il transaction manager mantiene un log in memoria mentre le due tabelle restano libere",
+        "Warehouse esegue il commit definitivo mentre Customer annulla preventivamente l'ordine"
+      ],
+      "answer": 1,
+      "explanation": "Durante l'intervallo tra voto e commit ciascun partecipante ha preparato la scrittura senza confermarla e tiene bloccate le risorse coinvolte; è proprio questo blocco prolungato a rendere il protocollo fragile ai guasti.",
+      "scene": 6
+    },
+    {
+      "id": "q31",
+      "topic": "two-phase-commit",
+      "difficulty": 3,
+      "stem": "Durante la creazione di un ordine con two-phase commit, lo schema <i>Warehouse</i> va offline esattamente mentre dovrebbe rispondere alla fase di voto. Qual è l'effetto previsto dagli appunti?",
+      "options": [
+        "Il transaction manager procede comunque con il commit su Customer e accoda Warehouse",
+        "Customer esegue in autonomia una transazione compensativa immediata e libera Warehouse",
+        "Tutto si blocca per la mancata risposta al voto mentre le risorse restano impegnate",
+        "La transazione degrada automaticamente a eventual consistency senza intervento manuale"
+      ],
+      "answer": 2,
+      "explanation": "Una delle tre vulnerabilità del two-phase commit è proprio che, se un partecipante non risponde durante il voto, l'intero coordinamento si blocca (insieme al guasto del manager e al fallimento di un commit dopo il voto).",
+      "scene": 6
+    },
+    {
+      "id": "q32",
+      "topic": "riprovare-piu-tardi",
+      "difficulty": 1,
+      "stem": "Tra le tre soluzioni per le transazioni su schemi separati, quale viene indicata come preferita e su quale modello si basa?",
+      "options": [
+        "Two-phase commit, basato su coordinamento sincrono e blocco delle risorse",
+        "Transazioni compensative, basate su annullamento immediato senza attese",
+        "Riprovare più tardi, accettando una temporanea eventual consistency",
+        "Schema monolitico unico, basato sul mantenimento delle foreign key nel DB"
+      ],
+      "answer": 2,
+      "explanation": "La soluzione preferita negli appunti è riprovare più tardi (try again later), accettando che il sistema attraversi una breve incoerenza prima di convergere verso la eventual consistency.",
+      "scene": 6
+    },
+    {
+      "id": "q33",
+      "topic": "riprovare-piu-tardi",
+      "difficulty": 3,
+      "stem": "Un ordine viene salvato in <i>Order</i>, mentre l'inserimento in <i>Picking</i> fallisce perché il servizio Warehouse sta riavviando. Quando e come funziona la strategia «riprovare più tardi»?",
+      "options": [
+        "L'ordine viene cancellato subito e l'utente deve reinserire il carrello dopo il riavvio",
+        "Il sistema attende in blocco sincrono dentro una transazione distribuita fino al riavvio",
+        "Il servizio accoda l'errore e risolve da solo persino un codice articolo inesistente",
+        "Il prelievo entra in coda ed è ritentato finché riesce, superando l'incoerenza temporanea"
+      ],
+      "answer": 3,
+      "explanation": "Il prelievo viene messo in coda e ritentato più tardi finché riesce: per un intervallo il sistema è incoerente, poi converge. Funziona quando riprovare può davvero risolvere l'errore, come in un'indisponibilità temporanea.",
+      "scene": 6
+    },
+    {
+      "id": "q34",
+      "topic": "reporting-read-replica-api",
+      "difficulty": 1,
+      "stem": "Perché nei sistemi monolitici i report vengono eseguiti spesso su una <i>read replica</i> invece che sul database primario?",
+      "options": [
+        "Per evitare che le interrogazioni pesanti degradino il nodo transazionale principale",
+        "Per trasformare le tabelle transazionali in code di eventi pubblici asincroni",
+        "Per applicare transazioni two-phase commit alle letture statistiche mensili",
+        "Per sostituire le chiamate di rete interne con file di configurazione statici"
+      ],
+      "answer": 0,
+      "explanation": "La read replica è una copia di sola lettura sincronizzata periodicamente col primario, usata per motivi di prestazioni affinché le query pesanti del reporting non degradino il servizio principale.",
+      "scene": 7
+    },
+    {
+      "id": "q35",
+      "topic": "reporting-read-replica-api",
+      "difficulty": 2,
+      "stem": "Quali sono i limiti principali del recupero dati per il reporting tramite chiamate dirette alle API dei servizi (approccio <i>pull</i>)?",
+      "options": [
+        "Introduce coupling con lo schema interno del database e vincola al backup notturno",
+        "Non scala con grandi volumi di dati e le API spesso mancano di endpoint bulk adatti",
+        "Richiede necessariamente un subscriber asincrono che ascolti gli eventi di stato",
+        "Obbliga il team del microservizio sorgente a mantenere il database centrale di reporting"
+      ],
+      "answer": 1,
+      "explanation": "Il pull via API non scala bene su grandi volumi e le API dei servizi spesso non sono pensate per il reporting (ad esempio può mancare una chiamata per ottenere tutti i clienti, costringendo a recuperarli uno per uno con carico sul servizio).",
+      "scene": 7
+    },
+    {
+      "id": "q36",
+      "topic": "data-pump",
+      "difficulty": 2,
+      "stem": "Un <i>data pump</i> conosce lo schema interno del database del servizio da cui estrae i dati. Quali due pratiche organizzative mitigano questo coupling?",
+      "options": [
+        "Affidarlo a un team esterno indipendente e collegarlo alle API REST pubbliche",
+        "Eseguirlo su un broker di eventi pubblici e rimuovere le trasformazioni di schema",
+        "Disattivare il controllo di versione e aggiornarlo durante i backup annuali",
+        "Farlo gestire dal team del servizio e versionarlo insieme al servizio stesso"
+      ],
+      "answer": 3,
+      "explanation": "Poiché il data pump conosce lo schema interno del DB del servizio, il coupling resta gestibile se è costruito e gestito dallo stesso team del servizio ed è versionato insieme a esso (come indicato anche nella figura con versione v123).",
+      "scene": 7
+    },
+    {
+      "id": "q37",
+      "topic": "data-pump",
+      "difficulty": 3,
+      "stem": "Un servizio produce già backup periodici del proprio database e il team vuole alimentare il database di reporting in modalità <i>push</i> senza duplicare l'estrazione live. Quale variante descritta negli appunti si adatta al caso?",
+      "options": [
+        "I backup data pumps di Netflix, che usano il backup come sorgente dati",
+        "L'event data pump collegato a una coda di eventi sincroni emessi dalla UI",
+        "Il recupero pull via API interrogando i clienti uno per uno a fine mese",
+        "La read replica unica condivisa tra i microservizi attraverso foreign key"
+      ],
+      "answer": 0,
+      "explanation": "Il data pump può appoggiarsi alle operazioni di backup già eseguite dal servizio: è il caso dei «backup data pumps» citati per Netflix, in cui il backup diventa la sorgente spinta verso il database di reporting.",
+      "scene": 7
+    },
+    {
+      "id": "q38",
+      "topic": "event-data-pump",
+      "difficulty": 2,
+      "stem": "Quale caratteristica NON appartiene all'<i>event data pump</i> rispetto al data pump classico?",
+      "options": [
+        "Assenza di coupling diretto con lo schema interno del database del servizio sorgente",
+        "Gestione necessariamente affidata al team che sviluppa il servizio sorgente",
+        "Flusso dei dati verso il reporting più rapido rispetto a un pump periodico",
+        "Legame basato sugli eventi pubblici emessi al cambio di stato delle entità"
+      ],
+      "answer": 1,
+      "explanation": "A differenza del data pump classico, l'event data pump si lega solo agli eventi esposti e non al database interno, quindi non deve per forza essere gestito dal team del servizio sorgente.",
+      "scene": 7
+    },
+    {
+      "id": "q39",
+      "topic": "event-data-pump",
+      "difficulty": 3,
+      "stem": "Un'azienda sceglie l'<i>event data pump</i> per aggiornare in tempo quasi reale il database di reporting a partire dagli eventi di Customer (creato, aggiornato, cancellato). Quale svantaggio deve mettere in conto?",
+      "options": [
+        "Le modifiche allo schema interno di Customer rompono subito il mapper del reporting",
+        "I dati richiesti vanno emessi come eventi e grandi volumi possono non scalare",
+        "Gli eventi possono essere emessi alla creazione di un record, non alla cancellazione",
+        "Il servizio Customer deve bloccare le scritture mentre la coda svuota i messaggi"
+      ],
+      "answer": 1,
+      "explanation": "Il limite dell'event data pump è che ogni dato richiesto dal reporting deve essere effettivamente emesso come evento dal servizio e, in presenza di grandi volumi di dati, la soluzione può non scalare bene.",
+      "scene": 7
+    },
+    {
+      "id": "q40",
+      "topic": "considerazioni-finali",
+      "difficulty": 1,
+      "stem": "Quale raccomandazione conclude il capitolo sulla gestione pratica del percorso di scomposizione del monolite?",
+      "options": [
+        "Pianificare cambiamenti piccoli e incrementali e dividere prima che costi troppo",
+        "Scomporre il sistema in microservizi dal primo giorno per evitarne la crescita",
+        "Trasformare le dipendenze in chiamate sincrone prima di tracciare i package",
+        "Sostituire il codice esistente con una riscrittura completa fuori dal monolite"
+      ],
+      "answer": 0,
+      "explanation": "Pianificare passi piccoli e incrementali aiuta a capire l'impatto di ogni modifica e a contenere il costo degli errori inevitabili; inoltre è normale far crescere un servizio finché serve dividerlo, purché non si aspetti che diventi troppo oneroso.",
+      "scene": 7
+    }
+  ]
+}

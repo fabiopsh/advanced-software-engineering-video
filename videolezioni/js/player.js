@@ -96,11 +96,13 @@ const dom = {
   toggleClean: document.getElementById("toggle-clean"),
   toggleTheater: document.getElementById("toggle-theater"),
   btnSearch: document.getElementById("btn-search"),
+  btnLessonQuiz: document.getElementById("btn-lesson-quiz"),
   btnShare: document.getElementById("btn-share"),
   btnReportError: document.getElementById("btn-report-error"),
   chapterNextBanner: document.getElementById("chapter-next-banner"),
   chapterNextKicker: document.getElementById("chapter-next-kicker"),
   chapterNextTitle: document.getElementById("chapter-next-title"),
+  chapterQuizLink: document.getElementById("chapter-quiz-link"),
   chapterNextLink: document.getElementById("chapter-next-link"),
   chapterNextCta: document.getElementById("chapter-next-cta"),
   chapterNextDismiss: document.getElementById("chapter-next-dismiss"),
@@ -145,6 +147,7 @@ const state = {
   cleanHideTimer: null,
   cleanPointerHoveringUi: false,
   nextLesson: null,
+  quizQuestions: 0,
   isLastChapter: false,
   readyCount: 0,
   nextBannerDismissed: false,
@@ -293,6 +296,17 @@ function renderSidebar() {
     });
     dom.sceneList.appendChild(btn);
   });
+  if (state.quizQuestions > 0) {
+    const qHref = `${ASSET_ROOT}/quiz.html?id=${encodeURIComponent(LESSON_ID)}`;
+    const quizCard = document.createElement("a");
+    quizCard.className = "sidebar-next-chap sidebar-quiz-link";
+    quizCard.href = qHref;
+    quizCard.innerHTML = `
+      <span class="sidebar-next-kicker">Autoverifica</span>
+      <span class="sidebar-next-title">Quiz del capitolo (${state.quizQuestions} domande) →</span>
+    `;
+    dom.sceneList.appendChild(quizCard);
+  }
   if (state.nextLesson) {
     const nextHref = buildLessonSceneUrl(state.nextLesson.id, 0, ASSET_ROOT, IS_CLEAN_PAGE);
     const chapNum = String(state.nextLesson.chapter).padStart(2, "0");
@@ -1324,6 +1338,20 @@ async function initPlayer() {
       const ready = (mData.lessons || []).filter((l) => l.status === "ready");
       state.readyCount = ready.length;
       const curIdx = ready.findIndex((l) => l.id === LESSON_ID);
+      state.quizQuestions = Number(ready[curIdx]?.quiz_questions) || 0;
+      if (state.quizQuestions > 0) {
+        const qHref = `${ASSET_ROOT}/quiz.html?id=${encodeURIComponent(LESSON_ID)}`;
+        if (dom.btnLessonQuiz) {
+          dom.btnLessonQuiz.href = qHref;
+          dom.btnLessonQuiz.dataset.tip = `Quiz (${state.quizQuestions})`;
+          dom.btnLessonQuiz.hidden = false;
+        }
+        if (dom.chapterQuizLink) {
+          dom.chapterQuizLink.href = qHref;
+          dom.chapterQuizLink.innerHTML = `<span>Fai il quiz (${state.quizQuestions})</span>`;
+          dom.chapterQuizLink.hidden = false;
+        }
+      }
       if (curIdx >= 0 && curIdx + 1 < ready.length) {
         state.nextLesson = ready[curIdx + 1];
       } else if (curIdx === ready.length - 1 && ready.length > 0) {

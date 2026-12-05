@@ -35,10 +35,11 @@ jobs:
           node-version: "22"
           cache: "npm"
 
-      - name: Run quality gates (sync + headless Chrome layout)
+      - name: Run quality gates (sync + quiz + headless Chrome layout)
         run: |
           npm ci
           npm run verify
+          npm run verify:quiz
           if command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1; then
             npm run verify:browser
           fi

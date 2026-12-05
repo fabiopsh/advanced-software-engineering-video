@@ -282,6 +282,9 @@ try {
     const bentoBtn = document.querySelector('.view-btn[data-view="bento"]');
     if (bentoBtn) bentoBtn.click();
     const bentoSel = bentoBtn ? bentoBtn.getAttribute('aria-selected') : null;
+    const quizBtn = document.querySelector('.view-btn[data-view="quiz"]');
+    if (quizBtn) quizBtn.click();
+    const quizCards = document.querySelectorAll('.quiz-chap-card').length;
     const mapBtn = document.querySelector('.view-btn[data-view="map"]');
     if (mapBtn) mapBtn.click();
     const searchBtn = document.getElementById('btn-global-search-home');
@@ -289,12 +292,15 @@ try {
     const searchOpen = Boolean(document.querySelector('.gsearch-backdrop.open'));
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     const searchClosed = !document.querySelector('.gsearch-backdrop.open');
-    return { tabs, cards, bentoSel, searchOpen, searchClosed };
+    return { tabs, cards, bentoSel, quizCards, searchOpen, searchClosed };
   })()`);
 
   if (!catCheck || catCheck.cards === 0) report.catalogIssues.push("No lesson cards rendered in catalog");
   if (!catCheck?.tabs?.every((t) => t.role === "tab")) report.catalogIssues.push("Catalog view buttons missing role=tab");
   if (catCheck?.bentoSel !== "true") report.catalogIssues.push("Catalog Bento tab aria-selected did not toggle");
+  if (lessons.some((l) => Number(l.quiz_questions) > 0) && catCheck?.quizCards === 0) {
+    report.catalogIssues.push("Catalog Quiz tab rendered 0 quiz cards");
+  }
   if (!catCheck?.searchOpen || !catCheck?.searchClosed) report.catalogIssues.push("Global search modal open/close failed");
 
   // -------------------------------------------------------------------------
@@ -566,6 +572,47 @@ try {
       if (ipad.bodyOv) report.mobileIssues.push(`${label} horizontal body overflow`);
       if (ipad.barClipped) report.mobileIssues.push(`${label} control-bar clipped outside viewport`);
     }
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. Quiz Page Smoke Test (Desktop + Mobile)
+  // -------------------------------------------------------------------------
+  const quizSample = lessons.find((l) => l.id === "15-quantum" && l.quiz_questions > 0)
+    || lessons.find((l) => Number(l.quiz_questions) > 0);
+  if (quizSample) {
+    activeContext = `quiz:${quizSample.id}`;
+    await setViewport(1280, 800, false);
+    await navigate(`/quiz.html?id=${encodeURIComponent(quizSample.id)}`);
+    await evalJs(`new Promise((resolve) => {
+      const start = Date.now();
+      const poll = () => {
+        if (window.__QUIZ__ && document.getElementById('quiz-start')) return resolve(true);
+        if (Date.now() - start > 6000) return resolve(false);
+        setTimeout(poll, 80);
+      };
+      poll();
+    })`);
+    const qDesktop = await evalJs(`(() => {
+      document.querySelector('.quiz-mode[data-mode="quick"]')?.click();
+      document.getElementById('quiz-start')?.click();
+      const opts = document.querySelectorAll('.quiz-option');
+      if (opts.length !== 4) return { optsCount: opts.length };
+      opts[0].click();
+      document.getElementById('quiz-primary')?.click();
+      const fb = document.getElementById('quiz-feedback');
+      const kErr = document.querySelectorAll('.katex-error').length;
+      const bodyOv = document.documentElement.scrollWidth > window.innerWidth + 1;
+      return { optsCount: opts.length, fbVisible: Boolean(fb && !fb.hidden), kErr, bodyOv };
+    })()`);
+    if (qDesktop?.optsCount !== 4) report.catalogIssues.push(`Quiz ${quizSample.id}: expected 4 options, got ${qDesktop?.optsCount}`);
+    if (!qDesktop?.fbVisible) report.catalogIssues.push(`Quiz ${quizSample.id}: feedback did not open after confirm`);
+    if (qDesktop?.kErr > 0) report.katexErrors.push(`Quiz ${quizSample.id}: ${qDesktop.kErr} KaTeX errors`);
+    if (qDesktop?.bodyOv) report.overflows.push(`Quiz ${quizSample.id}: horizontal overflow on desktop`);
+
+    await setViewport(390, 844, true);
+    await sleep(160);
+    const qMobOv = await evalJs(`document.documentElement.scrollWidth > window.innerWidth + 1`);
+    if (qMobOv) report.mobileIssues.push(`Quiz ${quizSample.id}: Mobile 390x844 horizontal body overflow`);
   }
 
   cdp.close();

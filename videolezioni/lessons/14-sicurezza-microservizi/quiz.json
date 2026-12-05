@@ -1,0 +1,705 @@
+{
+  "lesson_id": "14-sicurezza-microservizi",
+  "chapter": 14,
+  "title": "Sicurezza dei microservizi",
+  "version": 1,
+  "topics": [
+    {
+      "id": "superficie-attacco",
+      "title": "Superficie d'attacco nei microservizi",
+      "scene": 1
+    },
+    {
+      "id": "controlli-distribuiti",
+      "title": "Controlli distribuiti, trust-the-network e zero-trust",
+      "scene": 1
+    },
+    {
+      "id": "fiducia-automazione",
+      "title": "Fiducia tra microservizi e automazione dei certificati",
+      "scene": 1
+    },
+    {
+      "id": "tracing-log-metriche",
+      "title": "Log, metriche e distributed tracing",
+      "scene": 2
+    },
+    {
+      "id": "container-credenziali-politiche",
+      "title": "Container immutabili, credenziali e politiche dinamiche",
+      "scene": 2
+    },
+    {
+      "id": "contesto-utente-jwt",
+      "title": "Condivisione del contesto utente e JWT",
+      "scene": 2
+    },
+    {
+      "id": "responsabilita-team",
+      "title": "Responsabilità di sicurezza tra team poliglotti",
+      "scene": 2
+    },
+    {
+      "id": "tassonomia-proprieta-iso",
+      "title": "Tassonomia degli smell e proprietà ISO/IEC 25010",
+      "scene": 3
+    },
+    {
+      "id": "insufficient-access-control",
+      "title": "Insufficient access control e OAuth 2.0",
+      "scene": 4
+    },
+    {
+      "id": "publicly-accessible-microservices",
+      "title": "Publicly accessible microservices e API gateway",
+      "scene": 4
+    },
+    {
+      "id": "unnecessary-privileges",
+      "title": "Unnecessary privileges e least privilege principle",
+      "scene": 4
+    },
+    {
+      "id": "own-crypto-code",
+      "title": "Own crypto code e librerie consolidate",
+      "scene": 5
+    },
+    {
+      "id": "non-encrypted-data-exposure",
+      "title": "Non-encrypted data exposure e cifratura a riposo",
+      "scene": 5
+    },
+    {
+      "id": "hardcoded-secrets",
+      "title": "Hardcoded secrets e gestione delle variabili d'ambiente",
+      "scene": 5
+    },
+    {
+      "id": "non-secured-communications",
+      "title": "Non-secured service-to-service communications e mutual TLS",
+      "scene": 6
+    },
+    {
+      "id": "unauthenticated-traffic",
+      "title": "Unauthenticated traffic, mTLS e OpenID Connect",
+      "scene": 6
+    },
+    {
+      "id": "multiple-user-authentication",
+      "title": "Multiple user authentication e Single Sign-On",
+      "scene": 7
+    },
+    {
+      "id": "centralized-authorization",
+      "title": "Centralized authorization e autorizzazione decentralizzata",
+      "scene": 7
+    },
+    {
+      "id": "eliminare-smell",
+      "title": "Procedimento Detect, Triage e Refactor",
+      "scene": 8
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "superficie-attacco",
+      "difficulty": 2,
+      "stem": "Nel passaggio da un'architettura monolitica a una a microservizi, perché cresce il rischio legato alla sicurezza?",
+      "options": [
+        "Le chiamate tra componenti avvengono nello stesso processo e condividono la memoria senza isolamenti.",
+        "I servizi espongono molti punti d'ingresso e comunicano via chiamate remote, allargando i vettori esposti.",
+        "I container applicativi eseguono processi privilegiati che disabilitano i controlli sui firewall di rete.",
+        "La suddivisione in più unità riduce il numero di dipendenze ma elimina la validazione degli ingressi."
+      ],
+      "answer": 1,
+      "explanation": "Nei microservizi i servizi comunicano tramite chiamate remote e possono offrire numerosi punti d'ingresso, allargando la superficie d'attacco (la sicurezza equivale al punto più debole). La prima opzione descrive invece il modello intra-processo del monolite.",
+      "scene": 1
+    },
+    {
+      "id": "q02",
+      "topic": "controlli-distribuiti",
+      "difficulty": 1,
+      "stem": "Quale caratteristica distingue l'approccio zero-trust networking dalla strategia trust-the-network?",
+      "options": [
+        "Rifiuta di considerare sicura una richiesta per il solo fatto che provenga dalla rete interna.",
+        "Delega l'intera verifica dei permessi al bilanciatore perimetrale esonerando i singoli servizi.",
+        "Sostituisce la cifratura dei canali con liste statiche di indirizzi IP autorizzati tra nodi.",
+        "Esegue un'unica ispezione all'ingresso del cluster e inoltra il traffico senza ulteriori controlli."
+      ],
+      "answer": 0,
+      "explanation": "Nello zero-trust networking nessuna richiesta è considerata fidata solo perché proviene dalla rete interna. L'ultima opzione descrive il modello del monolite o il ripiego trust-the-network, in cui si saltano i controlli nei singoli microservizi.",
+      "scene": 1
+    },
+    {
+      "id": "q03",
+      "topic": "controlli-distribuiti",
+      "difficulty": 2,
+      "stem": "Quale impatto sulle prestazioni introduce il controllo di sicurezza distribuito rispetto a un monolite?",
+      "options": [
+        "Riduce il consumo di CPU nei singoli servizi perché l'ispezione delle richieste avviene una volta sola all'avvio.",
+        "Sposta l'intero carico di validazione sulla rete interna tramite connessioni persistenti prive di cifratura.",
+        "Richiede verifiche indipendenti per ogni servizio, con eventuali chiamate a un security token service remoto.",
+        "Impedisce la scalabilità orizzontale dei nodi poiché tutti i componenti condividono lo stesso spazio di indirizzi."
+      ],
+      "answer": 2,
+      "explanation": "A differenza del monolite (dove il security screening si fa una volta sola), ogni microservizio deve eseguire controlli indipendenti e talvolta contattare un security token service remoto, pesando sulle prestazioni. La prima opzione confonde la frequenza per richiesta con l'avvio.",
+      "scene": 1
+    },
+    {
+      "id": "q04",
+      "topic": "controlli-distribuiti",
+      "difficulty": 3,
+      "stem": "Un'azienda migra un portale bancario a microservizi e il team propone di adottare il modello trust-the-network per azzerare la latenza delle chiamate interne. Qual è il principale rischio di tale scelta?",
+      "options": [
+        "I microservizi dovranno comunque contattare un security token service remoto per ogni singola richiesta interna.",
+        "L'introduzione di certificati reciproci tra nodi renderà impossibile distribuire l'applicazione su container.",
+        "I log locali dei servizi verranno aggregati in metriche impedendo il tracciamento distribuito delle sessioni.",
+        "Un attaccante che violi il perimetro potrà invocare i servizi interni senza incontrare ulteriori barriere."
+      ],
+      "answer": 3,
+      "explanation": "Trust-the-network è un ripiego in cui ci si fida della rete interna saltando i controlli nei singoli microservizi: se il perimetro viene compromesso, le chiamate interne non subiscono verifiche. Le chiamate a un security token service remoto caratterizzano invece i controlli distribuiti zero-trust.",
+      "scene": 1
+    },
+    {
+      "id": "q05",
+      "topic": "fiducia-automazione",
+      "difficulty": 2,
+      "stem": "In un cluster con centinaia di microservizi che comunicano tramite certificati, quali operazioni rendono indispensabile l'automazione?",
+      "options": [
+        "La compilazione statica delle chiavi nel codice sorgente e l'eliminazione delle verifiche lato destinatario.",
+        "L'assegnazione iniziale dei certificati, il bootstrap della fiducia, la revoca e la rotazione periodica.",
+        "La conversione automatica dei token utente in chiavi simmetriche condivise sull'intera rete interna.",
+        "Il blocco preventivo di tutte le chiamate in ingresso per evitare che i servizi validino il chiamante."
+      ],
+      "answer": 1,
+      "explanation": "Su larga scala servono automazione e orchestratori (come Docker e Kubernetes) per distribuire certificati e chiavi private, stabilire la fiducia iniziale (bootstrap), revocare e ruotare periodicamente i certificati. Inserire chiavi nel codice sorgente è invece uno smell di sicurezza.",
+      "scene": 1
+    },
+    {
+      "id": "q06",
+      "topic": "fiducia-automazione",
+      "difficulty": 3,
+      "stem": "Quando il microservizio A invoca il microservizio B su un canale protetto da certificati, quale responsabilità spetta a B secondo gli appunti?",
+      "options": [
+        "Saper validare il certificato presentato dal chiamante A oltre a disporre di un proprio certificato.",
+        "Inoltrare la propria chiave privata ad A affinché quest'ultimo possa decifrare il payload della risposta.",
+        "Generare un nuovo certificato radice a ogni riavvio del container senza coinvolgere meccanismi di bootstrap.",
+        "Disabilitare la verifica del chiamante se la richiesta arriva dalla stessa sottorete di Kubernetes."
+      ],
+      "answer": 0,
+      "explanation": "Ogni microservizio deve avere il proprio certificato (e chiave privata) e chi riceve una chiamata deve saper validare il certificato del chiamante. La chiave privata non va mai inoltrata al chiamante e la verifica non va disabilitata sulla sottorete interna.",
+      "scene": 1
+    },
+    {
+      "id": "q07",
+      "topic": "tracing-log-metriche",
+      "difficulty": 1,
+      "stem": "Che differenza intercorre tra log, metriche e trace nel monitoraggio della sicurezza di un'architettura a microservizi?",
+      "options": [
+        "I log seguono il percorso completo della richiesta, mentre le trace registrano un singolo evento locale.",
+        "Le metriche cifrano le comunicazioni tra servizi, mentre i log sostituiscono la rotazione dei certificati.",
+        "I log registrano eventi di un servizio, le metriche li aggregano e le trace seguono l'intera richiesta.",
+        "Le trace servono per i test statici del codice, mentre le metriche eseguono l'autenticazione dei client."
+      ],
+      "answer": 2,
+      "explanation": "Un log registra un evento di un singolo servizio; i log si aggregano in metriche (che possono attivare allarmi) mentre le trace seguono una richiesta dall'ingresso all'uscita dal sistema. La prima opzione inverte esattamente i ruoli di log e trace.",
+      "scene": 2
+    },
+    {
+      "id": "q08",
+      "topic": "tracing-log-metriche",
+      "difficulty": 3,
+      "stem": "Un team vuole rilevare sia picchi anomali di accessi negati all'ora sia il percorso esatto di una richiesta sospetta attraverso sei microservizi. Quale combinazione di strumenti rispecchia gli esempi del corso?",
+      "options": [
+        "Docker Compose per aggregare gli accessi negati e OAuth 2.0 per correlare le chiamate distribuite.",
+        "Jaeger per calcolare le soglie di allarme orarie e un API gateway per generare i file di log locali.",
+        "OpenID Connect per il monitoraggio delle metriche e mutual TLS per tracciare il flusso applicativo.",
+        "Prometheus con Grafana per monitorare e allertare sulle richieste e Jaeger o Zipkin per il tracing."
+      ],
+      "answer": 3,
+      "explanation": "Negli appunti Prometheus e Grafana sono citati per monitorare le richieste in arrivo e produrre metriche/allarmi, mentre Jaeger e Zipkin servono per il distributed tracing tra più microservizi. La seconda opzione assegna a Jaeger il calcolo delle metriche orarie.",
+      "scene": 2
+    },
+    {
+      "id": "q09",
+      "topic": "container-credenziali-politiche",
+      "difficulty": 2,
+      "stem": "Perché l'immutabilità dei container rende più complessa la gestione delle politiche di controllo degli accessi?",
+      "options": [
+        "I container non possono accedere al filesystem locale né ricevere alcun parametro di configurazione all'avvio.",
+        "I container non cambiano stato dopo l'avvio, ma liste di client e regole d'accesso devono restare dinamiche.",
+        "I container eseguono un unico processo monolitico che impedisce di separare l'autenticazione dai dati.",
+        "I container eliminano la possibilità di scalare orizzontalmente quando si aggiornano le chiavi pubbliche."
+      ],
+      "answer": 1,
+      "explanation": "Essendo server immutabili, i container non modificano il proprio stato dopo il boot, mentre lista dei client ammessi e politiche d'accesso cambiano nel tempo. Al contrario della quarta opzione, l'immutabilità facilita invece la scalabilità orizzontale.",
+      "scene": 2
+    },
+    {
+      "id": "q10",
+      "topic": "container-credenziali-politiche",
+      "difficulty": 3,
+      "stem": "Per evitare di ricostruire l'immagine di un container a ogni cambio di permessi o di credenziali, quali due pratiche sono indicate negli appunti?",
+      "options": [
+        "Ottenere le politiche da un endpoint admin (push o pull) e iniettare le credenziali nel filesystem al boot.",
+        "Salvare le politiche dentro le variabili d'ambiente dell'immagine e scrivere le chiavi nel codice sorgente.",
+        "Disabilitare la rotazione periodica delle credenziali e delegare l'autorizzazione solo ai firewall perimetrali.",
+        "Modificare manualmente il binario nel container in esecuzione e replicare l'istanza tramite snapshot su disco."
+      ],
+      "answer": 0,
+      "explanation": "Le politiche aggiornate si scaricano da un endpoint di amministrazione con modello push o pull, mentre le credenziali si tengono nel filesystem del container iniettandole all'avvio. Passare segreti via variabili d'ambiente o nel codice sorgente costituisce lo smell Hardcoded secrets.",
+      "scene": 2
+    },
+    {
+      "id": "q11",
+      "topic": "contesto-utente-jwt",
+      "difficulty": 1,
+      "stem": "Qual è lo scopo principale di un JSON Web Token (JWT) nella comunicazione tra microservizi?",
+      "options": [
+        "Sostituire i certificati TLS cifrando automaticamente tutto il traffico di rete a livello di trasporto.",
+        "Aggregare i log dei diversi container per generare metriche orarie sugli accessi non validi.",
+        "Trasportare in modo esplicito gli attributi dell'utente tramite messaggi firmati crittograficamente.",
+        "Memorizzare in chiaro le password applicative nelle variabili d'ambiente durante il deployment."
+      ],
+      "answer": 2,
+      "explanation": "Il JWT consente di condividere il contesto utente (identità e attributi) tra microservizi in modo crittograficamente sicuro mediante messaggi firmati. Non sostituisce il trasporto cifrato TLS né serve ad aggregare i log.",
+      "scene": 2
+    },
+    {
+      "id": "q12",
+      "topic": "contesto-utente-jwt",
+      "difficulty": 3,
+      "stem": "Il microservizio A riceve una richiesta da un utente e invoca il microservizio B allegando il contesto utente in un JWT. Perché B può fidarsi degli attributi contenuti nel token?",
+      "options": [
+        "Perché il token viene trasmesso sempre su reti interne isolate senza alcuna verifica crittografica.",
+        "Perché il formato JSON impedisce la modifica dei campi dopo la serializzazione iniziale da parte di A.",
+        "Perché B interroga direttamente il database locale dell'utente ignorando i dati inviati dal chiamante.",
+        "Perché il messaggio è firmato e consente al destinatario di verificare che non sia stato alterato."
+      ],
+      "answer": 3,
+      "explanation": "I JWT sono firmati crittograficamente, così il microservizio destinatario può verificare che gli attributi utente non siano stati alterati in transito. Il solo formato JSON non offre alcuna garanzia contro le manomissioni.",
+      "scene": 2
+    },
+    {
+      "id": "q13",
+      "topic": "tassonomia-proprieta-iso",
+      "difficulty": 2,
+      "stem": "Quale affermazione sul legame tra proprietà ISO/IEC 25010 e smell di sicurezza NON corrisponde alla tassonomia degli appunti?",
+      "options": [
+        "Confidentiality può essere violata da Insufficient access control e da Publicly accessible microservices.",
+        "Integrity può essere violata da Unnecessary privileges to microservices e da Hardcoded secrets.",
+        "Authenticity può essere violata da Unauthenticated traffic e da Centralized authorization.",
+        "Confidentiality può essere violata da Multiple user authentication e da Unauthenticated traffic."
+      ],
+      "answer": 3,
+      "explanation": "Secondo la tabella della tassonomia, Multiple user authentication e Unauthenticated traffic colpiscono soltanto la proprietà Authenticity, non Confidentiality. Tutte le altre associazioni elencate corrispondono esattamente alle proprietà indicate dagli appunti.",
+      "scene": 3
+    },
+    {
+      "id": "q14",
+      "topic": "tassonomia-proprieta-iso",
+      "difficulty": 1,
+      "stem": "Secondo lo standard ISO/IEC 25010 richiamato negli appunti, che cosa definisce la proprietà di Confidentiality?",
+      "options": [
+        "Il grado in cui un sistema garantisce che i dati siano accessibili solo a chi è autorizzato ad accedervi.",
+        "Il grado in cui un sistema o componente impedisce modifiche non autorizzate ai programmi o ai dati salvati.",
+        "Il grado in cui si può dimostrare che l'identità di un soggetto corrisponda a quella dichiarata.",
+        "Il grado in cui un servizio continua a rispondere alle richieste durante un picco di traffico anomalo."
+      ],
+      "answer": 0,
+      "explanation": "ISO/IEC 25010 definisce Confidentiality come il grado in cui i dati risultano accessibili soltanto ai soggetti autorizzati. La seconda opzione definisce invece Integrity, mentre la terza definisce Authenticity.",
+      "scene": 3
+    },
+    {
+      "id": "q15",
+      "topic": "tassonomia-proprieta-iso",
+      "difficulty": 1,
+      "stem": "Quale definizione corrisponde alla proprietà di Authenticity nello standard ISO/IEC 25010?",
+      "options": [
+        "La garanzia che le comunicazioni interne siano cifrate tramite librerie approvate dalla comunità.",
+        "La capacità del sistema di prevenire l'alterazione indebita di codice sorgente e record applicativi.",
+        "Il grado in cui si dimostra che l'identità di un soggetto o una risorsa sia quella dichiarata.",
+        "La misura in cui le informazioni riservate restano inaccessibili ai client privi di autorizzazione."
+      ],
+      "answer": 2,
+      "explanation": "Authenticity indica quanto sia dimostrabile che l'identità di un soggetto o di una risorsa corrisponda a quella dichiarata. La seconda opzione descrive Integrity e la quarta descrive Confidentiality.",
+      "scene": 3
+    },
+    {
+      "id": "q16",
+      "topic": "tassonomia-proprieta-iso",
+      "difficulty": 2,
+      "stem": "Dalla multivocal literature review di Ponce, Soldani, Astudillo e Brogi (58 riferimenti), quale quadro complessivo emerge?",
+      "options": [
+        "Sette sfide architetturali associate a dodici smell di design e a cinque proprietà di affidabilità.",
+        "Quindici vulnerabilità di rete ricondotte a cinque strategie di mitigazione basate su orchestratori.",
+        "Otto pattern di crittografia applicativa collegati a quattro livelli di certificazione ISO/IEC.",
+        "Dieci smell di sicurezza associati a dieci refactoring che possono colpire tre proprietà ISO/IEC."
+      ],
+      "answer": 3,
+      "explanation": "La rassegna di letteratura bianca e grigia con 58 riferimenti produce una tassonomia di 10 smell di sicurezza associati a 10 refactoring e 3 proprietà (Confidentiality, Integrity, Authenticity). Le sette sfide provengono invece dal testo di Siriwardena e Dias.",
+      "scene": 3
+    },
+    {
+      "id": "q17",
+      "topic": "tassonomia-proprieta-iso",
+      "difficulty": 2,
+      "stem": "Nella tassonomia degli smell di sicurezza, quale gruppo di smell può violare tutte e tre le proprietà (Confidentiality, Integrity e Authenticity)?",
+      "options": [
+        "Insufficient access control, Publicly accessible microservices, Unauthenticated traffic e Centralized authorization.",
+        "Own crypto code, Non-encrypted data exposure, Hardcoded secrets e Non-secured service-to-service communications.",
+        "Publicly accessible microservices, Unnecessary privileges to microservices, Unauthenticated traffic e Own crypto code.",
+        "Unnecessary privileges to microservices, Multiple user authentication, Centralized authorization e Unauthenticated traffic."
+      ],
+      "answer": 1,
+      "explanation": "Nella tabella riassuntiva della tassonomia, esattamente i quattro smell centrali (Own crypto code, Non-encrypted data exposure, Hardcoded secrets, Non-secured service-to-service communications) colpiscono C, I e A. Insufficient access control colpisce solo Confidentiality, mentre gli ultimi tre colpiscono solo Authenticity.",
+      "scene": 3
+    },
+    {
+      "id": "q18",
+      "topic": "insufficient-access-control",
+      "difficulty": 1,
+      "stem": "In che cosa consiste il confused deputy problem associato allo smell Insufficient access control?",
+      "options": [
+        "Un gateway centralizzato rifiuta i token firmati generando una contesa sulle chiavi di sessione.",
+        "Due microservizi usano algoritmi crittografici sperimentali incompatibili durante l'handshake.",
+        "Un componente con permessi legittimi viene indotto a usarli per conto di chi non ne ha diritto.",
+        "Un client esterno legge le variabili d'ambiente tramite un'eccezione non gestita del container."
+      ],
+      "answer": 2,
+      "explanation": "Il confused deputy problem si verifica quando un componente dotato di privilegi legittimi viene ingannato affinché li eserciti per conto di un attaccante privo di autorizzazione, violando la confidentiality. L'ultima opzione descrive invece il rischio legato alle variabili d'ambiente.",
+      "scene": 4
+    },
+    {
+      "id": "q19",
+      "topic": "insufficient-access-control",
+      "difficulty": 3,
+      "stem": "Un microservizio di catalogo deve verificare i permessi dei client garantendo regole aggiornate senza introdurre latenza eccessiva o contesa tra chiamate. Quale regola degli appunti risponde a questa esigenza?",
+      "options": [
+        "Validare i permessi al momento della richiesta evitando chiamate frequenti a un servizio centralizzato.",
+        "Validare l'identità soltanto al primo avvio del servizio salvando i permessi in una lista statica.",
+        "Inoltrare ogni singola chiamata a un servizio centralizzato sincrono prima di leggere i dati.",
+        "Spostare l'intero controllo degli accessi nelle variabili d'ambiente iniettate al boot del nodo."
+      ],
+      "answer": 0,
+      "explanation": "Per mitigare Insufficient access control i permessi vanno verificati al momento della richiesta, ma l'identità del client va validata senza introdurre latenza extra e contesa verso un servizio centralizzato. Verifica statica al boot o fiducia cieca nella rete interna aggirano il controllo dinamico.",
+      "scene": 4
+    },
+    {
+      "id": "q20",
+      "topic": "insufficient-access-control",
+      "difficulty": 3,
+      "stem": "Un servizio di terze parti deve accedere temporaneamente alle sole foto di un utente su un'app a microservizi, senza riceverne la password né avere accesso permanente. Quale caratteristica del refactoring più suggerito per Insufficient access control risponde a questo scenario?",
+      "options": [
+        "Mutual TLS, che autentica le controparti con certificati permanenti a livello di trasporto.",
+        "Single Sign-On, che centralizza il login e disattiva i controlli sui servizi a valle.",
+        "Cifratura a riposo su DBMS, che protegge i dischi delegando l'accesso al sistema operativo.",
+        "OAuth 2.0, basato su token delegati dal proprietario con scope e tempo limitati."
+      ],
+      "answer": 3,
+      "explanation": "OAuth 2.0 è il refactoring più suggerito per Insufficient access control: è un framework a token per il controllo delegato in cui il proprietario concede accesso a un client per un tempo e uno scope limitati. Mutual TLS riguarda invece l'autenticazione e cifratura dei canali tra servizi.",
+      "scene": 4
+    },
+    {
+      "id": "q21",
+      "topic": "publicly-accessible-microservices",
+      "difficulty": 2,
+      "stem": "Quale conseguenza negativa comporta mantenere microservizi esposti direttamente ai client esterni (Publicly accessible microservices)?",
+      "options": [
+        "Impedisce ai container di leggere configurazioni dal filesystem durante la fase di boot.",
+        "Costringe ogni servizio a verificare accessi e identità, aumentando costi ed esposizione.",
+        "Forza l'applicazione a convertire tutte le chiamate remote in invocazioni locali su memoria condivisa.",
+        "Riduce la latenza globale ma impedisce di adottare librerie crittografiche riviste dalla comunità."
+      ],
+      "answer": 1,
+      "explanation": "Con microservizi esposti al pubblico ciascun servizio deve gestire autenticazione e autorizzazione per ogni richiesta: le credenziali risultano più esposte (rischio di confidentiality) e cresce il costo di manutenzione. Le altre opzioni descrivono vincoli inesistenti sui container o sulla cifratura.",
+      "scene": 4
+    },
+    {
+      "id": "q22",
+      "topic": "publicly-accessible-microservices",
+      "difficulty": 3,
+      "stem": "Un team aggiunge un API gateway davanti ai propri microservizi dietro firewall. Oltre a nascondere i servizi dall'esterno, quali funzioni di sicurezza può svolgere direttamente il gateway secondo gli appunti?",
+      "options": [
+        "Eseguire la cifratura automatica delle tabelle del DBMS e la rotazione delle chiavi su disco.",
+        "Generare le trace distribuite con Jaeger e iniettare le credenziali nel filesystem dei container.",
+        "Imporre autenticazione, autorizzazione, throttling e validazione del contenuto dei messaggi.",
+        "Eseguire i test statici SAST sul codice sorgente delle squad prima del rilascio in produzione."
+      ],
+      "answer": 2,
+      "explanation": "Add an API gateway isola i microservizi dietro firewall e consente al gateway di imporre autenticazione, autorizzazione, throttling e validazione dei messaggi (risolvendo anche lo smell di design no API gateway). La cifratura delle tabelle spetta al DBMS, non al gateway.",
+      "scene": 4
+    },
+    {
+      "id": "q23",
+      "topic": "unnecessary-privileges",
+      "difficulty": 1,
+      "stem": "Quale definizione esprime correttamente il principio del privilegio minimo (least privilege principle)?",
+      "options": [
+        "Concedere al codice in esecuzione solo i permessi indispensabili per completare i compiti richiesti.",
+        "Assegnare a tutti i microservizi permessi di lettura completi e limitare solo le operazioni di scrittura.",
+        "Consentire ai servizi dietro firewall l'accesso libero alle code di messaggi senza token di controllo.",
+        "Concentrare tutti i privilegi amministrativi nell'API gateway negando qualsiasi controllo ai microservizi."
+      ],
+      "answer": 0,
+      "explanation": "Il least privilege principle concede al codice in esecuzione esclusivamente i permessi necessari per svolgere i propri compiti e nient'altro. Assegnare letture complete non necessarie o accessi liberi alle code ricrea proprio lo smell Unnecessary privileges.",
+      "scene": 4
+    },
+    {
+      "id": "q24",
+      "topic": "unnecessary-privileges",
+      "difficulty": 3,
+      "stem": "Il microservizio Fatturazione deve soltanto inviare notifiche su una coda, ma la sua configurazione gli consente anche di leggere e scrivere l'intero database dei clienti. Quale smell e quali proprietà ISO/IEC 25010 sono coinvolti?",
+      "options": [
+        "Insufficient access control, con esposizione diretta di Confidentiality e Authenticity.",
+        "Centralized authorization, con violazione di Confidentiality, Integrity e Authenticity.",
+        "Non-encrypted data exposure, con impatto diretto su Integrity e Authenticity dei dati.",
+        "Unnecessary privileges to microservices, con impatto su Confidentiality e Integrity."
+      ],
+      "answer": 3,
+      "explanation": "Concedere accesso in lettura/scrittura a un database o a una coda non necessari alla funzione di business configura lo smell Unnecessary privileges to microservices, che espone le risorse contro Confidentiality e Integrity. Insufficient access control colpisce invece la sola Confidentiality.",
+      "scene": 4
+    },
+    {
+      "id": "q25",
+      "topic": "own-crypto-code",
+      "difficulty": 2,
+      "stem": "Perché implementare codice crittografico fatto in casa (Own crypto code) può risultare persino peggiore dell'assenza totale di cifratura?",
+      "options": [
+        "Perché viola lo standard OAuth 2.0 impedendo ai microservizi di emettere token JSON firmati.",
+        "Perché genera un falso senso di sicurezza mentre espone a vulnerabilità non note agli autori.",
+        "Perché impedisce ai sistemi operativi di cifrare i dischi locali tramite strumenti di sistema.",
+        "Perché forza i container a riavviarsi continuamente per ruotare le chiavi nel codice sorgente."
+      ],
+      "answer": 1,
+      "explanation": "Gli algoritmi sperimentali o fatti in casa possono contenere vulnerabilità non ancora note e offrono un falso senso di sicurezza, peggiore della mancanza di cifratura; vanno usate librerie consolidate, riviste e corrette dalla comunità. La crittografia fatta in casa non blocca la cifratura su disco del SO.",
+      "scene": 5
+    },
+    {
+      "id": "q26",
+      "topic": "non-encrypted-data-exposure",
+      "difficulty": 2,
+      "stem": "Nello smell Non-encrypted data exposure, come bisogna bilanciare l'esigenza di protezione con il costo computazionale della cifratura a riposo?",
+      "options": [
+        "Cifrare tutte le tabelle nel DBMS lasciando in chiaro le copie temporanee nella cache.",
+        "Cifrare tutto il traffico in transito con mTLS evitando la cifratura sui dischi locali.",
+        "Individuare i dati critici e cifrare quanto serve a riposo, inclusa la cache, decifrando all'uso.",
+        "Decifrare i dati sensibili al boot del container mantenendoli in chiaro fino allo spegnimento."
+      ],
+      "answer": 2,
+      "explanation": "Poiché la cifratura consuma risorse, si identificano i dati critici e si cifra solo quanto serve, mantenendo cifrati a riposo i dati sensibili (anche in cache) e decifrandoli soltanto quando servono. Lasciare la cache in chiaro espone comunque dati e credenziali.",
+      "scene": 5
+    },
+    {
+      "id": "q27",
+      "topic": "non-encrypted-data-exposure",
+      "difficulty": 3,
+      "stem": "Quale combinazione di livelli può essere utilizzata per cifrare i dati sensibili a riposo contro lo smell Non-encrypted data exposure?",
+      "options": [
+        "Cifratura automatica del DBMS, cifratura su disco del sistema operativo o cifratura applicativa.",
+        "Validazione del payload sull'API gateway, mutual TLS sul trasporto e aggregazione dei log applicativi.",
+        "Single Sign-On con OpenID Connect, scope limitati su OAuth 2.0 e rotazione dei certificati di servizio.",
+        "Iniezione delle password nelle variabili d'ambiente Docker Compose e compilazione statica dei segreti."
+      ],
+      "answer": 0,
+      "explanation": "Il refactoring Encrypt all sensitive data at rest può essere realizzato tramite cifratura automatica del DBMS, cifratura a livello di disco offerta dal sistema operativo oppure cifratura a livello applicativo. Mutual TLS protegge i dati in transito, non quelli a riposo.",
+      "scene": 5
+    },
+    {
+      "id": "q28",
+      "topic": "hardcoded-secrets",
+      "difficulty": 2,
+      "stem": "Quali due cattive pratiche rientrano nello smell Hardcoded secrets descritto negli appunti?",
+      "options": [
+        "Usare librerie crittografiche di terze parti e distribuire certificati mediante Kubernetes.",
+        "Memorizzare i token nella cache cifrata e rinnovarli periodicamente al riavvio dei container.",
+        "Delegare l'autorizzazione ai singoli microservizi e verificare localmente la firma dei token JWT.",
+        "Inserire credenziali nel codice sorgente o passarle tramite variabili d'ambiente nel deploy."
+      ],
+      "answer": 3,
+      "explanation": "Lo smell Hardcoded secrets comprende sia la scrittura di chiavi API e credenziali nel codice sorgente o nei repository, sia il loro passaggio negli script di distribuzione tramite variabili d'ambiente (come in Docker Compose). La verifica locale dei JWT appartiene invece all'autorizzazione decentralizzata.",
+      "scene": 5
+    },
+    {
+      "id": "q29",
+      "topic": "hardcoded-secrets",
+      "difficulty": 3,
+      "stem": "Un team passa la chiave segreta di un'API tramite variabili d'ambiente in Docker Compose per non scriverla nel codice Java. Perché gli appunti sconsigliano comunque questa scelta?",
+      "options": [
+        "Perché Docker Compose cifra le variabili d'ambiente con algoritmi proprietari non verificati.",
+        "Perché un gestore delle eccezioni può esporle inviando informazioni ai sistemi di logging.",
+        "Perché le variabili d'ambiente impediscono ai microservizi di negoziare certificati mutual TLS.",
+        "Perché i container immutabili cancellano tutte le variabili d'ambiente subito dopo il bootstrap."
+      ],
+      "answer": 1,
+      "explanation": "I segreti non vanno mai salvati nelle variabili d'ambiente perché possono trapelare accidentalmente, ad esempio quando un gestore delle eccezioni invia l'ambiente a una piattaforma di logging. Le variabili d'ambiente non vengono cifrate da Docker Compose né cancellate al bootstrap.",
+      "scene": 5
+    },
+    {
+      "id": "q30",
+      "topic": "non-secured-communications",
+      "difficulty": 1,
+      "stem": "Che cosa distingue il mutual TLS (mTLS) dal TLS standard nelle comunicazioni tra microservizi?",
+      "options": [
+        "Cifra soltanto l'intestazione HTTP lasciando il corpo del messaggio in chiaro sulla rete interna.",
+        "Sostituisce completamente i certificati X.509 con token OAuth 2.0 emessi dal gateway perimetrale.",
+        "Richiede che entrambe le parti, e non il solo server, presentino un certificato per identificarsi.",
+        "Elimina la necessità di cifrare i dati a riposo all'interno del database e della cache locale."
+      ],
+      "answer": 2,
+      "explanation": "Nel mutual TLS (mTLS) sia il server sia il chiamante presentano un certificato, realizzando un'autenticazione reciproca oltre alla cifratura e integrità dei dati in transito. Il TLS standard autentica invece tipicamente il solo server.",
+      "scene": 6
+    },
+    {
+      "id": "q31",
+      "topic": "non-secured-communications",
+      "difficulty": 2,
+      "stem": "A quali minacce dirette sono esposti i dati in transito in presenza dello smell Non-secured service-to-service communications?",
+      "options": [
+        "Attacchi man-in-the-middle, intercettazione passiva (eavesdropping) e manomissione (tampering).",
+        "Esaurimento dello spazio su disco dei log, blocco del bootstrap e perdita delle variabili d'ambiente.",
+        "Duplicazione dei punti di login utente, contesa sull'API gateway e uso di algoritmi sperimentali.",
+        "Confused deputy problem lato database, permessi eccessivi sulle code e mancata cifratura della cache."
+      ],
+      "answer": 0,
+      "explanation": "Senza un canale sicuro tra microservizi gli intrusi possono intercettare (eavesdropping), alterare (tampering) o inserirsi nel flusso (man-in-the-middle), violando Confidentiality, Integrity e Authenticity. Le altre opzioni mescolano conseguenze di smell diversi.",
+      "scene": 6
+    },
+    {
+      "id": "q32",
+      "topic": "unauthenticated-traffic",
+      "difficulty": 2,
+      "stem": "Quale proprietà ISO/IEC 25010 è direttamente a rischio nello smell Unauthenticated traffic e quali refactoring lo mitigano?",
+      "options": [
+        "La proprietà Confidentiality, mitigata con OAuth 2.0 e cifratura a riposo.",
+        "La proprietà Integrity, mitigata con least privilege e API gateway.",
+        "Le proprietà Confidentiality e Integrity, mitigate con SSO e cifratura.",
+        "La proprietà Authenticity, mitigata con mutual TLS e OpenID Connect."
+      ],
+      "answer": 3,
+      "explanation": "Unauthenticated traffic colpisce l'Authenticity e si mitiga con Use mutual TLS (per l'autenticazione tra microservizi) e Use OpenID Connect (dove i microservizi verificano i JWT dell'utente presso un authorization server). OAuth 2.0 riguarda invece l'autorizzazione delegata in Insufficient access control.",
+      "scene": 6
+    },
+    {
+      "id": "q33",
+      "topic": "unauthenticated-traffic",
+      "difficulty": 3,
+      "stem": "Quando il traffico tra microservizi non è autenticato (Unauthenticated traffic) e si trasmette il contesto utente, a quali attacchi specifici risultano esposti i servizi?",
+      "options": [
+        "A errori di serializzazione dei messaggi e corruzione dell'immagine immutabile dei container.",
+        "A manomissione dei dati, denial of service ed elevation of privileges verso permessi indebiti.",
+        "A perdita di sincronia delle metriche su Grafana e duplicazione dei log locali di servizio.",
+        "A blocco automatico della rotazione dei certificati e revoca forzata delle chiavi su disco."
+      ],
+      "answer": 1,
+      "explanation": "Senza traffico autenticato (soprattutto quando si passa il contesto utente) i microservizi sono esposti a data tampering, denial of service ed elevation of privileges (acquisizione di privilegi non dovuti). L'immagine di un container non viene corrotta dal traffico non autenticato.",
+      "scene": 6
+    },
+    {
+      "id": "q34",
+      "topic": "multiple-user-authentication",
+      "difficulty": 2,
+      "stem": "Oltre ad aumentare i costi di manutenzione e i possibili vettori d'attacco sull'Authenticity, quale beneficio operativo si perde senza un approccio Single Sign-On?",
+      "options": [
+        "La possibilità di cifrare automaticamente le tabelle del database e le voci presenti in cache.",
+        "La capacità dei singoli microservizi di validare i certificati mTLS sulle chiamate interne.",
+        "La semplificazione nella conservazione dei log e nei controlli di auditing sugli accessi.",
+        "La facoltà di eseguire il triage degli smell senza coinvolgere altri team di sviluppo."
+      ],
+      "answer": 2,
+      "explanation": "Un unico punto d'ingresso con Single Sign-On impone la sicurezza a tutte le richieste degli utenti e facilita la conservazione dei log e i controlli (auditing). La cifratura delle tabelle e la validazione mTLS non dipendono dall'adozione del Single Sign-On.",
+      "scene": 7
+    },
+    {
+      "id": "q35",
+      "topic": "multiple-user-authentication",
+      "difficulty": 3,
+      "stem": "Un'applicazione a microservizi presenta tre distinti endpoint di login per diversi moduli web. Quale combinazione architetturale realizza il refactoring Single Sign-On secondo gli appunti?",
+      "options": [
+        "Aggiungere un API gateway come unico ingresso e usare OpenID Connect per il contesto utente.",
+        "Spostare i moduli web in container separati e passare le credenziali tramite variabili d'ambiente.",
+        "Configurare mutual TLS tra i tre endpoint web lasciando separati i flussi di login utente.",
+        "Applicare il principio del privilegio minimo sul database utenti mantenendo i tre accessi."
+      ],
+      "answer": 0,
+      "explanation": "Per eliminare Multiple user authentication tramite Single Sign-On si aggiunge un API gateway (se assente) come punto d'ingresso unico e si impiega OpenID Connect per condividere il contesto utente. Mantenere tre endpoint separati conserva i vettori d'attacco multipli.",
+      "scene": 7
+    },
+    {
+      "id": "q36",
+      "topic": "centralized-authorization",
+      "difficulty": 2,
+      "stem": "Quale forma di confused deputy problem può manifestarsi quando l'autorizzazione è gestita solo ai margini dell'applicazione (Centralized authorization)?",
+      "options": [
+        "Il gateway cifra due volte lo stesso payload impedendo ai servizi interni di validare il certificato.",
+        "Un container immutabile sovrascrive le politiche dinamiche lette dall'endpoint di amministrazione.",
+        "L'authorization server revoca il token prima che il client esterno completi l'handshake iniziale.",
+        "I microservizi si fidano del gateway in base alla sola identità, violando l'Authenticity."
+      ],
+      "answer": 3,
+      "explanation": "Oltre a creare un collo di bottiglia sulle prestazioni, l'autorizzazione solo ai margini espone a un'altra forma di confused deputy problem: i microservizi si fidano del gateway per la sua mera identità, rischiando violazioni di Authenticity. Il problema compare quindi sia in Insufficient access control sia in Centralized authorization.",
+      "scene": 7
+    },
+    {
+      "id": "q37",
+      "topic": "centralized-authorization",
+      "difficulty": 3,
+      "stem": "Come si attua il refactoring Use decentralized authorization per superare i limiti di prestazioni e fiducia della verifica solo ai margini?",
+      "options": [
+        "Ogni microservizio interroga in modo sincrono il database delle credenziali a ogni chiamata ricevuta.",
+        "Si invia un token (es. JWT) con ogni richiesta e il servizio accetta solo token noti e validi.",
+        "Si disattivano i controlli su ogni servizio interno adottando il modello trust-the-network dietro firewall.",
+        "Si concentra la logica di business dentro l'API gateway eliminando le chiamate tra microservizi."
+      ],
+      "answer": 1,
+      "explanation": "Con l'autorizzazione decentralizzata si trasmette un token di accesso (come un JWT) insieme a ogni richiesta verso un microservizio, che concede accesso soltanto se il token è noto e corretto. Interrogare in modo sincrono un database centrale reintrodurrebbe invece il collo di bottiglia.",
+      "scene": 7
+    },
+    {
+      "id": "q38",
+      "topic": "eliminare-smell",
+      "difficulty": 2,
+      "stem": "Qual è la sequenza corretta delle fasi del procedimento per eliminare gli smell di sicurezza?",
+      "options": [
+        "Triage, Detect e Refactor, supportati da un team centrale senza strumenti automatici.",
+        "Refactor preventivo, Detect sui log di produzione e Triage delle metriche di rete.",
+        "Detect per individuarli, Triage per ordinarli e Refactor per applicare una mitigazione.",
+        "Detect sui container, Isolamento del gateway e Rotazione immediata dei certificati."
+      ],
+      "answer": 2,
+      "explanation": "Il procedimento prevede tre passi ordinati: Detect (individuare gli smell), Triage (decidere quali affrontare e in quale ordine) e Refactor (scegliere e applicare il refactoring), con il supporto di appositi strumenti. Eseguire il Triage prima del Detect invertirebbe l'ordine logico.",
+      "scene": 8
+    },
+    {
+      "id": "q39",
+      "topic": "eliminare-smell",
+      "difficulty": 3,
+      "stem": "Durante la fase di Triage per decidere quali smell di sicurezza affrontare per primi, quali quattro fattori bisogna bilanciare secondo gli appunti?",
+      "options": [
+        "Rilevanza del servizio, impatto sulla qualità, sforzo di refactoring e interazione con altri team.",
+        "Numero di container attivi, dimensione dei log, costo dei certificati e frequenza di riavvio.",
+        "Percentuale di citazione in letteratura, latenza del gateway, tipo di DBMS e numero di variabili.",
+        "Copertura dei test unitari, velocità della cache di rete, numero di scope e firewall usati."
+      ],
+      "answer": 0,
+      "explanation": "Il triage bilancia quattro dimensioni: rilevanza del servizio, impatto dello smell sugli attributi di qualità, sforzo richiesto dal refactoring ed eventuale necessità di interagire con altri team; per questo servono strumenti di supporto. Le altre opzioni elencano grandezze operative non previste dall'algoritmo.",
+      "scene": 8
+    },
+    {
+      "id": "q40",
+      "topic": "responsabilita-team",
+      "difficulty": 3,
+      "stem": "Un'organizzazione adotta microservizi poliglotti (Go, Java, Python) con squad autonome che usano tool SAST e DAST differenti. Per evitare pratiche di sicurezza incoerenti senza rallentare i team, quale assetto suggeriscono gli appunti?",
+      "options": [
+        "Imporre un unico stack tecnologico condiviso e un solo strumento di testing statico obbligatorio.",
+        "Lasciare l'intera responsabilità di analisi e sicurezza alle singole squad senza coordinamento.",
+        "Affiancare un team centrale per la sicurezza a esperti di sicurezza integrati dentro i team.",
+        "Demandare ogni verifica di sicurezza all'API gateway eliminando i test dinamici nei singoli servizi."
+      ],
+      "answer": 2,
+      "explanation": "In architetture poliglotte con responsabilità distribuite tra squad che usano tool di sicurezza diversi, l'approccio ibrido combina un team centrale per la sicurezza ed esperti dedicati dentro i singoli team. Eliminare i test dinamici o imporre un unico stack ridurrebbe l'autonomia e la copertura.",
+      "scene": 2
+    }
+  ]
+}

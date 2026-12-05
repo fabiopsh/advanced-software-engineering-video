@@ -126,7 +126,8 @@
       "summary": "Strategie di migrazione dal monolite ai microservizi, Strangler Fig pattern, identificazione dei confini di dominio e decomposizione del database.",
       "status": "ready",
       "scenes_count": 9,
-      "estimated_minutes": 11
+      "estimated_minutes": 11,
+      "quiz_questions": 40
     },
     {
       "id": "10-kubernetes",
@@ -137,7 +138,8 @@
       "summary": "Architettura control plane e worker node, Pod, ReplicaSet, Deployment, Service, Ingress, ConfigMap/Secret, volumi e autoscaling.",
       "status": "ready",
       "scenes_count": 10,
-      "estimated_minutes": 11
+      "estimated_minutes": 11,
+      "quiz_questions": 40
     },
     {
       "id": "11-testing",
@@ -148,7 +150,8 @@
       "summary": "Piramide dei test, unit e integration testing, TDD, test funzionali, automazione, mock/stub, regression testing e security/load testing.",
       "status": "ready",
       "scenes_count": 9,
-      "estimated_minutes": 11
+      "estimated_minutes": 11,
+      "quiz_questions": 38
     },
     {
       "id": "12-devops",
@@ -159,7 +162,8 @@
       "summary": "Cultura DevOps, Continuous Integration e Continuous Delivery/Deployment (CI/CD), Infrastructure as Code, Git workflow, monitoraggio e APM.",
       "status": "ready",
       "scenes_count": 11,
-      "estimated_minutes": 13
+      "estimated_minutes": 13,
+      "quiz_questions": 38
     },
     {
       "id": "13-sicurezza",
@@ -170,7 +174,8 @@
       "summary": "Minacce web (injection, XSS, CSRF, DoS/DDoS), autenticazione, autorizzazione (ACL/RBAC), crittografia, TLS/certificati, KMS e privacy by design.",
       "status": "ready",
       "scenes_count": 10,
-      "estimated_minutes": 13
+      "estimated_minutes": 13,
+      "quiz_questions": 42
     },
     {
       "id": "14-sicurezza-microservizi",
@@ -181,7 +186,8 @@
       "summary": "Superficie d'attacco distribuita, Zero Trust, mTLS, autenticazione edge vs inter-servizio, OAuth 2.0, JWT, API Gateway security e gestione segreti.",
       "status": "ready",
       "scenes_count": 9,
-      "estimated_minutes": 11
+      "estimated_minutes": 11,
+      "quiz_questions": 40
     },
     {
       "id": "15-quantum",
@@ -192,7 +198,8 @@
       "summary": "Qubit, sovrapposizione, entanglement, porte e circuiti quantistici, era NISQ, ciclo di vita QSE e tecniche di ottimizzazione come StableShots.",
       "status": "ready",
       "scenes_count": 12,
-      "estimated_minutes": 16
+      "estimated_minutes": 16,
+      "quiz_questions": 42
     },
     {
       "id": "16-agenti",
@@ -203,7 +210,8 @@
       "summary": "Agenti AI e ciclo plan-act-observe-iterate, harness (tools, context, permissions), guardrail, AGENTS.md, Ruff, pre-commit, CI e revisione umana.",
       "status": "ready",
       "scenes_count": 9,
-      "estimated_minutes": 13
+      "estimated_minutes": 13,
+      "quiz_questions": 34
     }
   ]
 }

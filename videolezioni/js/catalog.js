@@ -4,6 +4,7 @@
 import { mountThemeSwitcher, loadProgress, chapterMiniSvg, setCourseNamespace } from "./theme.js";
 import { initGlobalSearch } from "./search.js";
 import { loadCourseConfig } from "./config.js";
+import { setQuizNamespace, getLessonQuizStats } from "./quiz-store.js";
 
 const VIEW_KEY = "lectio_catalog_view_v1";
 const STARS_CACHE_KEY = "lectio_gh_stars_v1";
@@ -21,6 +22,10 @@ function lessonUrl(id, sceneIdx = 0) {
   return sceneIdx > 0 ? `lesson.html?id=${safeId}&scena=${sceneIdx + 1}` : `lesson.html?id=${safeId}`;
 }
 
+function quizUrl(id) {
+  return `quiz.html?id=${encodeURIComponent(id)}`;
+}
+
 const ICON_CHEVRON = `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>`;
 const ICON_CHECK = `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`;
 const ICON_LINK = `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>`;
@@ -28,7 +33,7 @@ const ICON_LINK = `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="
 function getSavedView() {
   try {
     const v = localStorage.getItem(VIEW_KEY);
-    if (v === "map" || v === "bento") return v;
+    if (v === "map" || v === "bento" || v === "quiz") return v;
   } catch {}
   return "map";
 }
@@ -116,6 +121,7 @@ function mountHeroLia(cardEl, spriteEl) {
 async function initCatalog() {
   const cfg = await loadCourseConfig(".");
   setCourseNamespace(cfg.slug);
+  setQuizNamespace(cfg.slug);
   mountThemeSwitcher(document.getElementById("catalog-theme-switcher"), cfg.default_theme);
 
   // Hydrate hero metadata dynamically from course.config.json
@@ -215,6 +221,12 @@ async function initCatalog() {
 
   const progress = loadProgress();
   const readyLessons = manifest.lessons.filter((l) => l.status === "ready");
+  const quizLessons = readyLessons.filter((l) => Number(l.quiz_questions) > 0);
+  const quizTabCount = document.getElementById("quiz-tab-count");
+  if (quizTabCount && quizLessons.length > 0) {
+    quizTabCount.textContent = String(quizLessons.length);
+    quizTabCount.hidden = false;
+  }
 
   // Compute total hours & completed hours (weighted by watched scenes ratio per chapter)
   const totalMins = readyLessons.reduce(
@@ -340,7 +352,7 @@ async function initCatalog() {
           <div>
             ${pct > 0 ? `<div class="node-progress-bar"><div class="node-progress-fill" style="width:${pct}%"></div></div>` : ""}
             <div class="map-node-foot">
-              <span>~${dur} min</span>
+              <span>~${dur} min${lesson.quiz_questions > 0 ? ` · <span class="node-quiz-pill">${lesson.quiz_questions} quiz</span>` : ""}</span>
               <span class="lesson-cta"><span>${pct > 0 && pct < 100 ? `${pct}%` : "Apri"}</span>${ICON_CHEVRON}</span>
             </div>
           </div>
@@ -412,7 +424,7 @@ async function initCatalog() {
           <div>
             ${pct > 0 ? `<div class="node-progress-bar" style="margin:0 18px 4px;"><div class="node-progress-fill" style="width:${pct}%"></div></div>` : ""}
             <div class="bento-foot">
-              <span>~${dur} min</span>
+              <span>~${dur} min${lesson.quiz_questions > 0 ? ` · <span class="node-quiz-pill">${lesson.quiz_questions} quiz</span>` : ""}</span>
               <span class="lesson-cta"><span>${pct > 0 && pct < 100 ? `${pct}%` : "Avvia"}</span>${ICON_CHEVRON}</span>
             </div>
           </div>
@@ -427,9 +439,97 @@ async function initCatalog() {
     }
   }
 
+  function renderQuizHub() {
+    root.innerHTML = "";
+    if (quizLessons.length === 0) {
+      root.innerHTML = `<div class="empty-state">Nessun quiz disponibile per questo corso.</div>`;
+      return;
+    }
+
+    const totalQuestions = quizLessons.reduce((acc, l) => acc + (l.quiz_questions || 0), 0);
+    const tried = quizLessons.filter((l) => getLessonQuizStats(l.id).attempts > 0);
+    const passed = quizLessons.filter((l) => (getLessonQuizStats(l.id).best ?? -1) >= 60);
+    const wrongTotal = quizLessons.reduce((acc, l) => acc + getLessonQuizStats(l.id).wrong.length, 0);
+
+    const summary = document.createElement("section");
+    summary.className = "quiz-hub-summary";
+    summary.innerHTML = `
+      <div class="quiz-hub-copy">
+        <h2>Quiz di autoverifica</h2>
+        <p>Domande a risposta multipla per capitolo su tutti gli argomenti del programma. Ordine di domande e opzioni mescolato a ogni tentativo.</p>
+      </div>
+      <div class="quiz-hub-chips">
+        <span class="stat-chip"><strong>${quizLessons.length}</strong> capitoli</span>
+        <span class="stat-chip"><strong>${totalQuestions}</strong> domande</span>
+        <span class="stat-chip"><strong>${passed.length}/${quizLessons.length}</strong> superati</span>
+        ${wrongTotal > 0 ? `<span class="stat-chip"><strong>${wrongTotal}</strong> da ripassare</span>` : tried.length > 0 ? `<span class="stat-chip"><strong>0</strong> errori aperti</span>` : ""}
+      </div>
+    `;
+    root.appendChild(summary);
+
+    let renderedAny = false;
+    for (const part of manifest.parts) {
+      const partLessons = manifest.lessons.filter(
+        (l) => l.part === part.id && Number(l.quiz_questions) > 0 && matchesSearch(l, part)
+      );
+      if (partLessons.length === 0) continue;
+      renderedAny = true;
+
+      const partQuestions = partLessons.reduce((acc, l) => acc + (l.quiz_questions || 0), 0);
+      const sec = document.createElement("section");
+      sec.className = "part-section";
+      sec.innerHTML = `
+        <div class="part-header">
+          <span class="part-label">${part.label}</span>
+          <h2 class="part-title">${part.title}</h2>
+          <span class="roadmap-part-count" style="margin-left:auto;">${partQuestions} domande</span>
+        </div>
+        <div class="quiz-grid"></div>
+      `;
+      const grid = sec.querySelector(".quiz-grid");
+
+      for (const lesson of partLessons) {
+        const chapLabel = `Cap. ${String(lesson.chapter).padStart(2, "0")}`;
+        const stats = getLessonQuizStats(lesson.id);
+        const hasBest = typeof stats.best === "number";
+        const scoreBadge = hasBest
+          ? `<span class="quiz-chap-score${stats.best >= 60 ? " pass" : ""}">Migliore: ${stats.best}%</span>`
+          : `<span class="quiz-chap-score">Da svolgere</span>`;
+
+        const card = document.createElement("a");
+        card.className = "quiz-chap-card";
+        card.href = quizUrl(lesson.id);
+        card.innerHTML = `
+          <div>
+            <div class="quiz-chap-top">
+              <span class="chap-num">${chapLabel}</span>
+              ${scoreBadge}
+            </div>
+            <h3>${lesson.title}</h3>
+            <p>${lesson.summary}</p>
+          </div>
+          <div class="quiz-chap-foot">
+            <span>${lesson.quiz_questions} domande${stats.wrong.length ? ` · <span class="quiz-chap-wrong">${stats.wrong.length} da ripassare</span>` : ""}</span>
+            <span class="lesson-cta"><span>${stats.attempts > 0 ? "Ripeti quiz" : "Inizia quiz"}</span>${ICON_CHEVRON}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+      root.appendChild(sec);
+    }
+
+    if (!renderedAny) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = `Nessun quiz trovato per «${query}». Prova con un altro termine.`;
+      root.appendChild(empty);
+    }
+  }
+
   function render() {
     if (activeView === "map") renderMap();
-    else renderBento();
+    else if (activeView === "bento") renderBento();
+    else renderQuizHub();
   }
 
   for (const btn of viewButtons) {

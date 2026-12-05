@@ -1,0 +1,705 @@
+{
+  "lesson_id": "13-sicurezza",
+  "chapter": 13,
+  "title": "Sicurezza e privacy",
+  "version": 1,
+  "topics": [
+    {
+      "id": "minacce-e-stack",
+      "title": "Tipi di minacce e sicurezza lungo lo stack",
+      "scene": 1
+    },
+    {
+      "id": "injection-sql",
+      "title": "Injection attack: buffer overflow e SQL poisoning",
+      "scene": 2
+    },
+    {
+      "id": "session-hijacking",
+      "title": "Session hijacking",
+      "scene": 2
+    },
+    {
+      "id": "xss",
+      "title": "Cross-site scripting (XSS)",
+      "scene": 3
+    },
+    {
+      "id": "dos-ddos",
+      "title": "Denial of Service e DDoS",
+      "scene": 3
+    },
+    {
+      "id": "brute-force",
+      "title": "Attacchi brute force",
+      "scene": 3
+    },
+    {
+      "id": "autenticazione-approcci",
+      "title": "Approcci all'autenticazione, password e dispositivi mobili",
+      "scene": 4
+    },
+    {
+      "id": "identita-federata",
+      "title": "Identità federata e protocollo OAuth",
+      "scene": 4
+    },
+    {
+      "id": "autorizzazione-acl",
+      "title": "Autorizzazione e Access Control List",
+      "scene": 5
+    },
+    {
+      "id": "cifratura-simm-asimm",
+      "title": "Cifratura simmetrica e asimmetrica",
+      "scene": 6
+    },
+    {
+      "id": "tls-handshake",
+      "title": "TLS, certificati digitali e handshake",
+      "scene": 7
+    },
+    {
+      "id": "cifratura-dati-kms",
+      "title": "Livelli di cifratura dei dati e Key Management System",
+      "scene": 7
+    },
+    {
+      "id": "privacy-e-principi",
+      "title": "Privacy, ruoli e principi di protezione dei dati",
+      "scene": 8
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "minacce-e-stack",
+      "difficulty": 1,
+      "stem": "Un malware cifra i file di un'azienda rendendo impossibile sia leggerli sia usare l'applicazione finché non viene pagato un riscatto. Quali categorie di minacce vengono colpite insieme da questo attacco?",
+      "options": [
+        "Riservatezza e autenticazione",
+        "Integrità e disponibilità",
+        "Disponibilità e riservatezza",
+        "Integrità e autorizzazione"
+      ],
+      "answer": 1,
+      "explanation": "Come nel caso del ransomware, cifrare i dati del sistema danneggia l'integrità delle informazioni e, bloccando l'uso normale del prodotto, ne compromette anche la disponibilità. Non si tratta invece di un furto di dati riservati verso l'esterno.",
+      "scene": 1
+    },
+    {
+      "id": "q02",
+      "topic": "minacce-e-stack",
+      "difficulty": 2,
+      "stem": "Quale descrizione associa in modo corretto le tre principali categorie di minacce informatiche ai rispettivi effetti sul prodotto software?",
+      "options": [
+        "La disponibilità nega l'accesso legittimo, l'integrità danneggia programmi o dati, la riservatezza espone dati privati",
+        "La disponibilità altera il codice sorgente, l'integrità blocca il traffico di rete, la riservatezza cifra i backup locali",
+        "La disponibilità sottrae le credenziali utente, l'integrità satura la banda TCP, la riservatezza corrompe gli eseguibili",
+        "La disponibilità impedisce l'installazione di patch, l'integrità intercetta il Wi-Fi, la riservatezza elimina i log di sistema"
+      ],
+      "answer": 0,
+      "explanation": "La disponibilità impedisce l'accesso agli utenti legittimi (es. DDoS), l'integrità danneggia programma o dati (es. virus o ransomware) e la riservatezza riguarda l'accesso non autorizzato a informazioni private (furto di dati). Le altre opzioni scambiano obiettivi ed esempi tra categorie.",
+      "scene": 1
+    },
+    {
+      "id": "q03",
+      "topic": "minacce-e-stack",
+      "difficulty": 2,
+      "stem": "Nello stack di sicurezza di un prodotto software, quali elementi formano lo strato intermedio della software infrastructure tra la rete e i framework applicativi?",
+      "options": [
+        "Ambiente operativo, moduli applicativi personalizzati, bilanciatore HTTP e servizio di identità federata",
+        "Applicazione client, librerie applicative del progetto, certificati della CA e motore di gestione chiavi",
+        "Sistema operativo, database, librerie di base, browser e servizi di messaggistica",
+        "Router perimetrale di rete, firewall hardware, server DNS aziendale e archivio dei container remoti"
+      ],
+      "answer": 2,
+      "explanation": "Nello stack illustrato negli appunti, la software infrastructure comprende sistema operativo, database, librerie di sistema e browser/messaging. Framework applicativi e applicazione si collocano sopra di essa, mentre la rete sta al livello inferiore.",
+      "scene": 9
+    },
+    {
+      "id": "q04",
+      "topic": "minacce-e-stack",
+      "difficulty": 3,
+      "stem": "Un gruppo gestisce un prodotto cloud in esercizio e applica già standard di autenticazione/autorizzazione, aggiornamento rapido delle vulnerabilità e monitoraggio continuo degli attacchi. Quale attività di gestione completa il mantenimento della sicurezza?",
+      "options": [
+        "Sostituzione periodica di tutte le query relazionali con file di testo cifrati sul filesystem locale",
+        "Eliminazione immediata di tutti i cookie di sessione al termine delle richieste HTTP ricevute dal server",
+        "Disattivazione dell'accesso da reti esterne mediante blocco permanente di tutti gli indirizzi IP dei clienti",
+        "Definizione di politiche di backup per conservare copie integre di programmi e dati da poter ripristinare"
+      ],
+      "answer": 3,
+      "explanation": "Le quattro attività di gestione della sicurezza del sistema sono: standard di autenticazione e autorizzazione, gestione dell'infrastruttura con patch tempestive, monitoraggio degli attacchi e politiche di backup per il ripristino di programmi e dati integri.",
+      "scene": 1
+    },
+    {
+      "id": "q05",
+      "topic": "injection-sql",
+      "difficulty": 1,
+      "stem": "In che modo un attacco di buffer overflow riesce ad assumere il controllo dell'esecuzione in programmi scritti in C o C++?",
+      "options": [
+        "Sfrutta l'assenza di controlli sugli array per sovrascrivere l'indirizzo di ritorno della funzione",
+        "Concatena caratteri speciali in un campo testuale per alterare la clausola filtro di un'istruzione SQL",
+        "Inserisce codice JavaScript in una pagina generata dal server per leggerlo nel browser dell'utente",
+        "Invia molte richieste incomplete di apertura TCP fino a saturare le risorse di connessione del server"
+      ],
+      "answer": 0,
+      "explanation": "C e C++ non verificano che gli assegnamenti restino entro i limiti dell'array: una stringa preparata con istruzioni eseguibili può superare il buffer e sovrascrivere l'indirizzo di ritorno della funzione. Le altre opzioni descrivono SQL poisoning, XSS e DoS TCP.",
+      "scene": 2
+    },
+    {
+      "id": "q06",
+      "topic": "injection-sql",
+      "difficulty": 3,
+      "stem": "Un servizio costruisce la query <code>\"SELECT * FROM AccountHolders WHERE accountnumber = '\" + accNum + \"';\"</code>. Inserendo come <code>accNum</code> il valore <code>10010010' OR '1'='1</code>, che risultato produce l'esecuzione?",
+      "options": [
+        "Il database respinge l'istruzione segnalando un errore di tipo numerico senza restituire alcun record",
+        "La query aggiorna il campo <code>accountnumber</code> della riga <code>10010010</code> garantendo accesso amministrativo",
+        "La condizione <code>WHERE</code> diventa vera per ogni riga e la query restituisce tutti i correntisti",
+        "Il motore del database esegue il codice contenuto nella stringa sovrascrivendo la memoria di ritorno"
+      ],
+      "answer": 2,
+      "explanation": "Poiché la condizione aggiuntiva '1'='1' è sempre vera, l'intera clausola WHERE risulta vera per ogni record e la query equivale a SELECT * FROM AccountHolders, esponendo i dati di tutti i correntisti.",
+      "scene": 9
+    },
+    {
+      "id": "q07",
+      "topic": "injection-sql",
+      "difficulty": 2,
+      "stem": "Quale difesa mirata impedisce di sfruttare il campo del numero di conto corrente per eseguire un attacco di SQL poisoning?",
+      "options": [
+        "Impostare un timeout molto breve sulle sessioni autenticate degli utenti connessi",
+        "Verificare la validità dell'input accettando soltanto cifre numeriche",
+        "Cifrare l'intero supporto fisico di archiviazione quando il server viene smontato",
+        "Chiedere un codice telefonico aggiuntivo prima di chiudere la sessione dal browser"
+      ],
+      "answer": 1,
+      "explanation": "La difesa contro l'SQL poisoning consiste nel validare l'input prima di usarlo nella query: un numero di conto deve contenere solo cifre, bloccando apici e operatori SQL. Timeout brevi e MFA proteggono invece dal session hijacking.",
+      "scene": 2
+    },
+    {
+      "id": "q08",
+      "topic": "session-hijacking",
+      "difficulty": 2,
+      "stem": "Attraverso quali modalità un attaccante riesce ad acquisire un session cookie valido per impersonare un utente legittimo?",
+      "options": [
+        "Sfruttando il three-way handshake TCP incompleto oppure bloccando l'account con tentativi di login errati",
+        "Sovrascrivendo la memoria oltre i limiti di un array C++ oppure modificando i permessi Unix di gruppo",
+        "Interrogando il servizio di recupero password oppure collegandosi al Key Management System tramite API",
+        "Eseguendo uno script cross-site scripting oppure monitorando traffico non cifrato su reti Wi-Fi aperte"
+      ],
+      "answer": 3,
+      "explanation": "Il cookie di sessione si ottiene tramite cross-site scripting (che legge e invia il cookie dal browser della vittima) oppure intercettando traffico non cifrato su reti Wi-Fi non protette. Le altre coppie mescolano DoS, buffer overflow o gestione chiavi.",
+      "scene": 2
+    },
+    {
+      "id": "q09",
+      "topic": "session-hijacking",
+      "difficulty": 2,
+      "stem": "In cosa differisce il session hijacking attivo rispetto al session hijacking passivo?",
+      "options": [
+        "Nell'attivo l'attaccante compie azioni sul server al posto dell'utente, nel passivo osserva il traffico cercando dati di valore",
+        "Nell'attivo l'attaccante cifra il disco della vittima chiedendo un riscatto, nel passivo satura il server con richieste distribuite",
+        "Nell'attivo l'attaccante falsifica il certificato digitale del server, nel passivo forza le password con un generatore di stringhe",
+        "Nell'attivo l'attaccante invia link di phishing via posta elettronica, nel passivo modifica le Access Control List del database"
+      ],
+      "answer": 0,
+      "explanation": "Nel session hijacking attivo l'attaccante utilizza la sessione rubata per eseguire operazioni dell'utente sul server; nel passivo si limita a monitorare il traffico tra client e server in cerca di password o numeri di carta di credito.",
+      "scene": 2
+    },
+    {
+      "id": "q10",
+      "topic": "session-hijacking",
+      "difficulty": 3,
+      "stem": "Un portale di home banking vuole proteggere i cookie di sessione dall'intercettazione in rete e limitare i danni nel caso in cui una sessione venga comunque dirottata. Quali difese rispondono a questi due obiettivi?",
+      "options": [
+        "Validazione dei campi di input nei moduli web, codifica HTML dei risultati estratti e tracciamento degli indirizzi IP",
+        "Uso di password lunghe fuori dizionario, blocco definitivo dell'account dopo errori e rotazione delle chiavi su disco",
+        "Cifratura del traffico client-server con HTTPS, timeout di sessione brevi e più fattori per nuove azioni critiche",
+        "Classificazione degli utenti in gruppi gerarchici, cifratura a livello File System e domande segrete di recupero"
+      ],
+      "answer": 2,
+      "explanation": "Le tre difese specifiche contro il session hijacking sono: cifrare il traffico con HTTPS (impedisce lo sniffing), usare timeout brevi (riduce la finestra utile del cookie) e richiedere autenticazione a più fattori per nuove azioni potenzialmente dannose.",
+      "scene": 2
+    },
+    {
+      "id": "q11",
+      "topic": "xss",
+      "difficulty": 2,
+      "stem": "Qual è la sequenza corretta delle fasi in un attacco di cross-site scripting (XSS) che sfocia nel furto del cookie di sessione?",
+      "options": [
+        "La vittima clicca su un link di phishing via email, digita le credenziali sul sito falso e l'attaccante apre una sessione sul portale vero",
+        "L'attaccante inserisce JavaScript nel sito, la vittima scarica i dati con lo script e il browser invia il cookie all'attaccante",
+        "L'attaccante invia richieste SYN incomplete al server web, la sessione legittima va in timeout e il token viene rigenerato senza cifratura",
+        "La vittima inserisce apici in un campo modulo, la query SQL restituisce tutte le tabelle dei conti e il server espone i cookie in chiaro"
+      ],
+      "answer": 1,
+      "explanation": "Nell'XSS l'attaccante inietta codice JavaScript dannoso nel sito insieme a dati validi; quando la vittima richiede la pagina, il browser riceve ed esegue lo script, che trasmette il cookie di sessione all'attaccante.",
+      "scene": 3
+    },
+    {
+      "id": "q12",
+      "topic": "xss",
+      "difficulty": 3,
+      "stem": "Confrontando un attacco di SQL poisoning e un attacco di cross-site scripting (XSS) su uno stesso sito web, quale elemento differenzia il luogo di esecuzione del codice iniettato?",
+      "options": [
+        "Entrambi gli attacchi eseguono istruzioni compilate all'interno del kernel del sistema operativo che ospita il server",
+        "L'SQL poisoning esegue script JavaScript nel browser dell'utente, mentre l'XSS esegue query relazionali nel server",
+        "Entrambi gli attacchi sovrascrivono lo stack di memoria delle librerie di sistema scritte in linguaggio C o C++",
+        "L'SQL poisoning fa eseguire comandi al database sul server, mentre l'XSS fa eseguire codice nel browser della vittima"
+      ],
+      "answer": 3,
+      "explanation": "Entrambi sono forme di injection attack, ma l'SQL poisoning colpisce il database lato server trasformando l'input in comando SQL, mentre l'XSS consegna codice JavaScript nella pagina restituita ed è eseguito dal browser della vittima.",
+      "scene": 3
+    },
+    {
+      "id": "q13",
+      "topic": "xss",
+      "difficulty": 2,
+      "stem": "Oltre a validare l'input dei moduli e controllare i dati provenienti dal database prima di inserirli nella pagina generata, quale misura neutralizza direttamente gli attacchi XSS?",
+      "options": [
+        "Applicare il comando HTML <code>encode</code> affinché le informazioni aggiunte alla pagina non risultino eseguibili",
+        "Assegnare permessi Unix <code>-rwxr--r--</code> alle cartelle dei moduli di registrazione sul filesystem locale",
+        "Richiedere alla Certificate Authority di rigenerare il certificato digitale del sito per ciascuna sessione client",
+        "Bloccare temporaneamente l'accesso all'utente quando inserisce caratteri speciali durante l'autenticazione"
+      ],
+      "answer": 0,
+      "explanation": "La terza difesa contro l'XSS è usare il comando HTML encode: in questo modo eventuali tag o script aggiunti alla pagina vengono trattati come testo e non eseguiti dal browser.",
+      "scene": 3
+    },
+    {
+      "id": "q14",
+      "topic": "dos-ddos",
+      "difficulty": 1,
+      "stem": "Come opera lo storico attacco Denial of Service basato sul three-way handshake del protocollo TCP?",
+      "options": [
+        "Invia certificati digitali contraffatti per impedire al client di verificare la firma del server",
+        "Dirotta gli utenti verso pagine esterne tramite script inseriti nei commenti del sito",
+        "Apre numerose connessioni senza completare lo scambio a tre messaggi, esaurendo le risorse del server",
+        "Cifra i file applicativi con una chiave asimmetrica impedendone l'esecuzione finché non si paga un riscatto"
+      ],
+      "answer": 2,
+      "explanation": "Nell'attacco sul three-way handshake TCP, l'attaccante invia molte richieste di apertura senza mai completare il terzo passaggio: il server mantiene aperte le connessioni a metà fino a esaurire le risorse per accettarne di nuove.",
+      "scene": 3
+    },
+    {
+      "id": "q15",
+      "topic": "dos-ddos",
+      "difficulty": 2,
+      "stem": "Quale meccanismo caratterizza un attacco Distributed Denial of Service (DDoS) rispetto a un DoS semplice, e quale difesa interviene a livello di sistema?",
+      "options": [
+        "Un solo host prova tutte le combinazioni di password; il sistema applica la codifica HTML ai pacchetti in ingresso",
+        "Molti computer dirottati inviano enormi quantità di richieste; un software dedicato rileva e scarta i pacchetti",
+        "Il client modifica la query SQL di ricerca; il sistema applica blocchi permanenti dell'utente sul database",
+        "L'attaccante intercetta una rete Wi-Fi non cifrata; il sistema accorcia il timeout dei certificati rilasciati dalla CA"
+      ],
+      "answer": 1,
+      "explanation": "Nel DDoS molti computer distribuiti (di solito compromessi e dirottati) inondano l'applicazione con centinaia di migliaia di richieste. A livello di sistema ci si difende con software specializzato che rileva e scarta i pacchetti malevoli.",
+      "scene": 3
+    },
+    {
+      "id": "q16",
+      "topic": "dos-ddos",
+      "difficulty": 3,
+      "stem": "Un attaccante vuole impedire a un singolo utente di accedere a un servizio web inserendo ripetutamente password errate con la sua email fino a provocarne il lockout. Quale coppia di misure contrasta questo attacco?",
+      "options": [
+        "Impostare blocchi temporanei e tracciare gli indirizzi IP per bloccare solo se provengono da IP insoliti",
+        "Imporre blocchi permanenti dopo tre errori e disattivare qualsiasi registrazione degli indirizzi IP di provenienza",
+        "Sostituire l'indirizzo email con un numero di conto corrente e rimuovere la verifica della password al login",
+        "Attivare la cifratura a livello di disco smontato e chiedere all'utente di cambiare chiave simmetrica ogni ora"
+      ],
+      "answer": 0,
+      "explanation": "Per difendere i singoli utenti dal DoS tramite lockout forzato si usano due misure: rendere i blocchi temporanei anziché definitivi e tracciare gli indirizzi IP per applicare il blocco solo quando i login falliti arrivano da IP insoliti.",
+      "scene": 9
+    },
+    {
+      "id": "q17",
+      "topic": "brute-force",
+      "difficulty": 3,
+      "stem": "In un sistema che ammette solo le \\(10\\) cifre decimali per ogni posizione della password, come varia lo spazio delle combinazioni possibili passando da \\(4\\) a \\(5\\) caratteri in un attacco brute force?",
+      "options": [
+        "Cresce in modo lineare di \\(10\\) tentativi, passando da \\(10\\,000\\) a \\(10\\,010\\) combinazioni",
+        "Raddoppia esattamente i tentativi necessari, passando da \\(10\\,000\\) a \\(20\\,000\\) combinazioni",
+        "Aumenta di un fattore pari alla nuova lunghezza, passando da \\(10\\,000\\) a \\(50\\,000\\) combinazioni",
+        "Si moltiplica per la base dei caratteri ammessi, passando da \\(10\\,000\\) a \\(100\\,000\\) combinazioni"
+      ],
+      "answer": 3,
+      "explanation": "Con n caratteri scelti tra k valori possibili le combinazioni sono k^n. Aggiungere un carattere moltiplica i tentativi per k: con 10 cifre si passa da 10^4 = 10.000 a 10^5 = 100.000 combinazioni.",
+      "scene": 3
+    },
+    {
+      "id": "q18",
+      "topic": "brute-force",
+      "difficulty": 2,
+      "stem": "Quando un attaccante conosce già il nome di login valido e tenta un attacco brute force con un generatore di stringhe, quali due difese risultano indicate negli appunti?",
+      "options": [
+        "Accettare parole comuni facili da ricordare e abilitare il recupero immediato via domanda personale unica",
+        "Imporre password lunghe non presenti nei dizionari e adottare l'autenticazione a due fattori",
+        "Usare la stessa password robusta su tutti i servizi aziendali ed eliminare il timeout di sessione",
+        "Salvare i token di accesso in chiaro sul telefono e applicare blocchi definitivi al primo errore"
+      ],
+      "answer": 1,
+      "explanation": "Contro il brute force servono due difese: convincere o obbligare gli utenti a scegliere password lunghe, non presenti in un dizionario né parole comuni (aumentando esponenzialmente il tempo di ricerca), e usare l'autenticazione a due fattori.",
+      "scene": 3
+    },
+    {
+      "id": "q19",
+      "topic": "autenticazione-approcci",
+      "difficulty": 1,
+      "stem": "Un sistema aziendale richiede all'accesso prima una password personale registrata all'iscrizione e poi un codice monouso generato da un dispositivo fisico dedicato. Quali approcci di autenticazione combina?",
+      "options": [
+        "Approccio attribute-based e approccio possession-based",
+        "Approccio knowledge-based e approccio attribute-based",
+        "Approccio knowledge-based e approccio possession-based",
+        "Approccio federato OAuth e approccio attribute-based"
+      ],
+      "answer": 2,
+      "explanation": "La password rientra nell'approccio knowledge-based (informazione segreta nota all'utente), mentre il dispositivo fisico che genera codici usa e getta rientra nell'approccio possession-based. L'attribute-based usa invece dati biometrici.",
+      "scene": 4
+    },
+    {
+      "id": "q20",
+      "topic": "autenticazione-approcci",
+      "difficulty": 2,
+      "stem": "Tra le quattro debolezze tipiche dell'autenticazione basata su password, per quale motivo il meccanismo di recupero della password rappresenta un rischio di sicurezza?",
+      "options": [
+        "Perché costituisce una potenziale vulnerabilità se le credenziali usate per il recupero sono state rubate",
+        "Perché impedisce al fornitore di adottare protocolli di identità federata come OAuth su dispositivi mobili",
+        "Perché costringe il sistema operativo a decifrare l'intero database in memoria nelle successive richieste HTTP",
+        "Perché espone automaticamente tutte le password in chiaro negli script JavaScript della pagina di login"
+      ],
+      "answer": 0,
+      "explanation": "Poiché gli utenti dimenticano spesso le password serve un meccanismo di recupero; tuttavia, se le credenziali associate (es. email o domande) sono state rubate, quel meccanismo diventa una vulnerabilità per aggirare il login.",
+      "scene": 4
+    },
+    {
+      "id": "q21",
+      "topic": "autenticazione-approcci",
+      "difficulty": 1,
+      "stem": "Secondo gli appunti, da quale criterio dipende la scelta tra autenticazione knowledge-based semplice e autenticazione a due fasi (two-stage) in un prodotto software?",
+      "options": [
+        "Dal linguaggio di programmazione scelto per l'applicazione, a seconda che usi array controllati o C++",
+        "Dalla presenza o meno di informazioni riservate degli utenti da conservare all'interno del prodotto",
+        "Dal numero di livelli della software infrastructure installati sotto il database aziendale",
+        "Dalla decisione del data subject di archiviare i propri file su portatili oppure su dischi remoti"
+      ],
+      "answer": 1,
+      "explanation": "Se il prodotto non conserva informazioni riservate degli utenti è sufficiente l'autenticazione knowledge-based; se invece conserva informazioni riservate, è necessaria un'autenticazione a due fasi (two-stage).",
+      "scene": 9
+    },
+    {
+      "id": "q22",
+      "topic": "autenticazione-approcci",
+      "difficulty": 3,
+      "stem": "Su dispositivi mobili scrivere password è scomodo, perciò si valuta di installare un token di autenticazione sul telefono anziché usare certificati digitali individuali. Quale debolezza introduce questa scelta?",
+      "options": [
+        "Il token blocca l'handshake TLS impedendo la creazione di una chiave simmetrica di sessione",
+        "Il token obbliga l'utente a ripetere l'autenticazione knowledge-based nelle successive chiamate HTTP",
+        "Il token condivide automaticamente tutte le password locali con i servizi pubblicitari esterni",
+        "Se il dispositivo è rubato o perso, qualcun altro può accedere al prodotto"
+      ],
+      "answer": 3,
+      "explanation": "Installare un token di autenticazione sul dispositivo mobile evita di digitare la password, ma espone al rischio che, in caso di furto o smarrimento del telefono, un'altra persona possa accedere al prodotto; un'alternativa sono i certificati digitali individuali.",
+      "scene": 4
+    },
+    {
+      "id": "q23",
+      "topic": "identita-federata",
+      "difficulty": 2,
+      "stem": "Nell'uso di un sistema di identità federata (come «Login with Google»), quale svantaggio bilancia i vantaggi di non dover gestire un proprio database di password?",
+      "options": [
+        "L'utente deve memorizzare un diverso insieme di credenziali per ciascuna applicazione collegata",
+        "Il fornitore del prodotto deve condividere informazioni sugli utenti con servizi di autenticazione esterni",
+        "Il fornitore deve comunque costruire da zero l'intera gestione segreta delle password nel proprio DBMS",
+        "L'applicazione perde la possibilità di raccogliere informazioni aggiuntive anche con consenso dell'utente"
+      ],
+      "answer": 1,
+      "explanation": "Tra i pro dell'identità federata vi sono credenziali uniche per l'utente, nessun database di segreti da mantenere e possibili dati aggiuntivi con consenso; il contro principale è dover condividere informazioni sugli utenti con servizi esterni.",
+      "scene": 4
+    },
+    {
+      "id": "q24",
+      "topic": "identita-federata",
+      "difficulty": 3,
+      "stem": "Nel diagramma di sequenza dell'identità federata tra <i>User</i>, <i>Service</i> e <i>Trusted authenticator</i>, come transitano credenziali e token di autenticazione?",
+      "options": [
+        "L'utente invia la password al <i>Service</i>, che la inoltra cifrata al <i>Trusted authenticator</i> per validarla",
+        "Il <i>Trusted authenticator</i> invia la password in chiaro al <i>Service</i>, che poi genera localmente il token",
+        "L'utente fornisce le credenziali direttamente al <i>Trusted authenticator</i>, che restituisce un token al <i>Service</i>",
+        "Il <i>Service</i> riceve le credenziali dall'utente e le conserva nel proprio key store prima di avvisare OAuth"
+      ],
+      "answer": 2,
+      "explanation": "Il Service dirotta la richiesta verso il Trusted authenticator; l'utente fornisce le proprie credenziali direttamente all'autenticatore di fiducia, che restituisce al Service un token di autenticazione senza fargli mai vedere la password.",
+      "scene": 4
+    },
+    {
+      "id": "q25",
+      "topic": "identita-federata",
+      "difficulty": 2,
+      "stem": "Per quali tipologie di prodotti software è indicata la verifica tramite identità federata basata tipicamente sul protocollo OAuth?",
+      "options": [
+        "Sia per prodotti destinati a singoli clienti finali sia per prodotti aziendali collegati all'IdM dell'azienda",
+        "Per prodotti rivolti a singoli consumatori, poiché i sistemi aziendali interni rifiutano il protocollo OAuth",
+        "Per prodotti aziendali interni, poiché i singoli utenti privati non dispongono di un autenticatore di fiducia",
+        "Per applicazioni eseguite offline su filesystem locale, dove le ACL sostituiscono la rete di autenticazione"
+      ],
+      "answer": 0,
+      "explanation": "La verifica federata (di solito tramite OAuth) funziona bene sia per prodotti consumer destinati a singoli utenti sia per prodotti aziendali, collegandosi al sistema di gestione delle identità dell'azienda cliente.",
+      "scene": 4
+    },
+    {
+      "id": "q26",
+      "topic": "autorizzazione-acl",
+      "difficulty": 1,
+      "stem": "Un utente supera regolarmente il login con password e codice OTP, ma il sistema gli impedisce di aprire una pagina amministrativa. Quale meccanismo ha bloccato l'operazione?",
+      "options": [
+        "La verifica dell'identità knowledge-based",
+        "La cifratura simmetrica della sessione",
+        "L'autenticazione federata con OAuth",
+        "Il controllo di autorizzazione alle risorse"
+      ],
+      "answer": 3,
+      "explanation": "Autenticazione e autorizzazione sono controlli distinti: l'autenticazione accerta che l'utente sia chi dichiara di essere (superata al login), mentre l'autorizzazione verifica a quali risorse può accedere.",
+      "scene": 5
+    },
+    {
+      "id": "q27",
+      "topic": "autorizzazione-acl",
+      "difficulty": 3,
+      "stem": "In notazione Unix due risorse hanno permessi <code>Events -rwxr--r--</code> e <code>Blog -rwxrwxrwx</code>. Che cosa è consentito agli utenti esterni al proprietario e al gruppo sulle due risorse?",
+      "options": [
+        "Possono leggere ed eseguire <code>Events</code> senza scriverlo, mentre su <code>Blog</code> possono leggere ma non eseguire",
+        "Possono leggere <code>Events</code> senza modificarlo né eseguirlo, mentre su <code>Blog</code> hanno lettura, scrittura ed esecuzione",
+        "Possono modificare il contenuto di <code>Events</code>, mentre su <code>Blog</code> possono leggere ed eseguire senza scrivere",
+        "Non hanno alcun permesso su <code>Events</code>, mentre su <code>Blog</code> possono eseguire i file ma non modificarli"
+      ],
+      "answer": 1,
+      "explanation": "Dopo il primo carattere di tipo, le nove lettere rappresentano proprietario, gruppo e tutti gli altri (r=lettura, w=scrittura, x=esecuzione). In Events l'ultimo gruppo è r-- (solo lettura), mentre in Blog è rwx (lettura, scrittura ed esecuzione per tutti).",
+      "scene": 5
+    },
+    {
+      "id": "q28",
+      "topic": "autorizzazione-acl",
+      "difficulty": 3,
+      "stem": "In un prodotto con molti utenti e dati personali regolamentati, quale vantaggio organizzativo e normativo offre l'uso di Access Control List (ACL) basate su gruppi e gerarchie?",
+      "options": [
+        "Elimina la necessità di cifrare i dati a riposo perché impedisce la sottrazione fisica dei dischi portatili",
+        "Trasferisce la responsabilità legale di una violazione dal data controller al fornitore dell'identità federata",
+        "Riduce la dimensione delle ACL, assegna diritti ai sottogruppi e rispecchia le norme sui dati",
+        "Sostituisce il controllo degli input SQL impedendo l'esecuzione di query con clausole manipolate sul DBMS"
+      ],
+      "answer": 2,
+      "explanation": "Classificare gli utenti in gruppi riduce drasticamente la dimensione delle ACL, mentre le gerarchie consentono diritti granulari a sottogruppi e singoli; inoltre le politiche di accesso devono rispecchiare le norme sui dati personali per evitare azioni legali.",
+      "scene": 5
+    },
+    {
+      "id": "q29",
+      "topic": "cifratura-simm-asimm",
+      "difficulty": 2,
+      "stem": "Qual è il limite operativo fondamentale della cifratura simmetrica rispetto a un sistema basato su coppia di chiavi asimmetriche?",
+      "options": [
+        "La necessità di dover condividere in modo sicuro la stessa chiave segreta tra mittente e destinatario",
+        "L'impossibilità di riportare in chiaro il testo cifrato una volta completata la trasformazione algoritmica",
+        "Il consumo computazionale nettamente maggiore rispetto alla cifratura asimmetrica sui grandi flussi di dati",
+        "L'obbligo di distribuire pubblicamente la chiave privata al destinatario prima di iniziare la comunicazione"
+      ],
+      "answer": 0,
+      "explanation": "Nella cifratura simmetrica la stessa chiave cifra e decifra: il punto debole è proprio come condividerla in modo sicuro, poiché chi la intercetta legge tutto. Al contrario, la cifratura simmetrica è più veloce sui dati rispetto all'asimmetrica.",
+      "scene": 6
+    },
+    {
+      "id": "q30",
+      "topic": "cifratura-simm-asimm",
+      "difficulty": 3,
+      "stem": "Alice vuole inviare un messaggio riservato a Bob usando la cifratura asimmetrica in modo che soltanto Bob possa leggerne il contenuto. Quale coppia di chiavi viene usata nelle due operazioni?",
+      "options": [
+        "Alice cifra con la propria chiave privata e Bob decifra con la chiave pubblica di Alice",
+        "Alice cifra con la propria chiave pubblica e Bob decifra con la propria chiave pubblica",
+        "Alice cifra con la chiave privata di Bob e Bob decifra con la chiave pubblica di Alice",
+        "Alice cifra con la chiave pubblica di Bob e Bob decifra con la propria chiave privata"
+      ],
+      "answer": 3,
+      "explanation": "Per garantire la riservatezza, Alice cifra con la chiave pubblica di Bob (nota a tutti): poiché ciò che è cifrato con una chiave si decifra solo con l'altra della coppia, soltanto Bob può decifrare usando la propria chiave privata.",
+      "scene": 6
+    },
+    {
+      "id": "q31",
+      "topic": "cifratura-simm-asimm",
+      "difficulty": 3,
+      "stem": "Bob vuole inviare ad Alice il messaggio «I am really Bob» usando la cifratura asimmetrica per provarne l'autenticità. Quale combinazione di chiavi dimostra che il messaggio può provenire unicamente da Bob?",
+      "options": [
+        "Bob cifra con la chiave pubblica di Alice e Alice decifra con la chiave privata di Alice",
+        "Bob cifra con la propria chiave privata e Alice decifra con la chiave pubblica di Bob",
+        "Bob cifra con la propria chiave pubblica e Alice decifra con la chiave privata di Alice",
+        "Bob cifra con una chiave simmetrica condivisa e Alice verifica la firma tramite handshake TCP"
+      ],
+      "answer": 1,
+      "explanation": "Per provare l'autenticità, Bob cifra il messaggio con la propria chiave privata (che solo lui possiede). Chiunque, inclusa Alice, può decifrarlo con la chiave pubblica di Bob: se riesce, il messaggio può averlo cifrato solo Bob.",
+      "scene": 6
+    },
+    {
+      "id": "q32",
+      "topic": "tls-handshake",
+      "difficulty": 2,
+      "stem": "In che modo il protocollo TLS (HTTPS) sfrutta insieme cifratura asimmetrica e cifratura simmetrica durante una connessione web?",
+      "options": [
+        "Usa la simmetrica per autenticare il certificato della CA e l'asimmetrica per cifrare tutti i dati della sessione",
+        "Usa l'asimmetrica per salvare le password sul server e la simmetrica per firmare i cookie HTTP sul browser",
+        "Usa l'asimmetrica per verificare il server e concordare una chiave simmetrica, più veloce per scambiare i dati",
+        "Usa la simmetrica per proteggere la chiave privata del server e l'asimmetrica per cifrare il database chiuso"
+      ],
+      "answer": 2,
+      "explanation": "TLS combina i vantaggi di entrambi gli schemi: impiega la cifratura asimmetrica (e il certificato digitale) durante l'handshake per verificare il server e concordare una chiave simmetrica, poi usa quest'ultima, più veloce, per i dati della sessione.",
+      "scene": 7
+    },
+    {
+      "id": "q33",
+      "topic": "tls-handshake",
+      "difficulty": 3,
+      "stem": "Durante l'handshake TLS, dopo la richiesta di prova dell'identità, come vengono protetti i due numeri casuali <code>RS</code> (generato dal server) e <code>RC</code> (generato dal client) prima di calcolare la chiave simmetrica?",
+      "options": [
+        "Il server cifra <code>RS</code> con la propria privata; il client decifra <code>RS</code> e cifra <code>RC</code> con la pubblica del certificato",
+        "Il server cifra <code>RS</code> con la chiave pubblica della CA; il client decifra <code>RS</code> e cifra <code>RC</code> con la propria chiave privata",
+        "Il server invia <code>RS</code> in chiaro dentro il messaggio <i>Hello</i>; il client cifra <code>RC</code> con la propria chiave pubblica",
+        "Il server cifra <code>RS</code> con la chiave pubblica del client; il client decifra <code>RS</code> e invia <code>RC</code> in chiaro al server"
+      ],
+      "answer": 0,
+      "explanation": "Il server cifra RS con la propria chiave privata e lo invia con il certificato; il client verifica il certificato, decifra RS e cifra RC con la chiave pubblica estratta dal certificato; infine il server decifra RC con la propria chiave privata.",
+      "scene": 7
+    },
+    {
+      "id": "q34",
+      "topic": "tls-handshake",
+      "difficulty": 2,
+      "stem": "Nell'handshake TLS, quali tre elementi verifica il client sul certificato digitale ricevuto dal server prima di generare <code>RC</code>?",
+      "options": [
+        "Il timeout della sessione applicativa, le ACL del database sottostante e la lunghezza della password utente",
+        "L'elenco dei metodi HTTP supportati, il numero di porta TCP e il consenso del data subject alla privacy",
+        "La versione delle chiavi nel KMS aziendale, lo stato di montaggio del disco e il codice HTML codificato",
+        "L'autorità emittente, il periodo di validità e la firma apposta dalla Certificate Authority"
+      ],
+      "answer": 3,
+      "explanation": "Al passo 5 dell'handshake TLS il client controlla l'emittente del certificato (CA), la sua validità e la firma digitale, garantendo così l'identità del web server prima di proseguire con lo scambio delle chiavi.",
+      "scene": 7
+    },
+    {
+      "id": "q35",
+      "topic": "cifratura-dati-kms",
+      "difficulty": 1,
+      "stem": "Quale regola generale distingue la gestione dei dati in transito, a riposo (<i>at rest</i>) e in uso rispetto alla cifratura?",
+      "options": [
+        "Solo i dati in uso vanno sempre cifrati mentre sono elaborati, mentre transito e riposo non richiedono cifratura",
+        "I dati in transito e a riposo vanno sempre cifrati, mentre cifrare e decifrare dati in uso rallenta la risposta",
+        "I dati a riposo vanno cifrati solo sui server pubblici, mentre i dati in transito vanno lasciati leggibili in HTTP",
+        "Cifrare i dati a riposo accelera i tempi di risposta del DBMS, mentre cifrare i dati in transito li blocca sempre"
+      ],
+      "answer": 1,
+      "explanation": "I dati degli utenti in transito e a riposo vanno sempre cifrati; al contrario, cifrare e decifrare continuamente i dati in uso (mentre vengono elaborati) rallenta il tempo di risposta del sistema.",
+      "scene": 7
+    },
+    {
+      "id": "q36",
+      "topic": "cifratura-dati-kms",
+      "difficulty": 3,
+      "stem": "Un'organizzazione fornisce computer portatili ai propri consulenti e vuole proteggere i dati memorizzati in caso di furto o smarrimento del dispositivo. Quale livello di cifratura è indicato per questo scenario?",
+      "options": [
+        "Livello <i>Media</i>, in cui il sistema operativo cifra i dischi allo smontaggio",
+        "Livello <i>Application</i>, in cui le pagine web applicano la codifica HTML prima di scrivere su disco",
+        "Livello <i>Database</i>, in cui il DBMS cifra le sole chiavi esterne durante le query di sessione",
+        "Livello <i>Files</i>, in cui il browser cifra i pacchetti di rete prima del three-way handshake TCP"
+      ],
+      "answer": 0,
+      "explanation": "La tabella dei livelli di cifratura indica che a livello Media il sistema operativo cifra i dischi quando sono smontati e li decifra quando sono rimontati, risultando particolarmente utile per portatili rubati o persi.",
+      "scene": 7
+    },
+    {
+      "id": "q37",
+      "topic": "cifratura-dati-kms",
+      "difficulty": 2,
+      "stem": "Confrontando i quattro livelli di cifratura dei dati, quale caratteristica è propria del livello <i>Application</i> rispetto ai livelli <i>Database</i> e <i>Files</i>?",
+      "options": [
+        "Il sistema operativo cifra automaticamente interi volumi fisici quando il dispositivo viene spento o smontato",
+        "Il DBMS cifra e decifra automaticamente l'intero archivio alla chiusura e alla riapertura senza codice applicativo",
+        "L'applicazione sceglie quali dati cifrare, con possibili problemi di prestazioni e necessità di gestire le chiavi",
+        "Il protocollo di rete genera due numeri casuali per stabilire una chiave simmetrica per i file utente"
+      ],
+      "answer": 2,
+      "explanation": "A livello Application è l'applicazione stessa a decidere quali dati cifrare e a decifrarli subito prima dell'uso; ciò comporta problemi di prestazioni e richiede la gestione delle chiavi. Database e Files sono invece gestiti rispettivamente da DBMS e OS.",
+      "scene": 7
+    },
+    {
+      "id": "q38",
+      "topic": "cifratura-dati-kms",
+      "difficulty": 3,
+      "stem": "Un prodotto sanitario deve conservare archivi cifrati per dieci anni e ruotare periodicamente le chiavi di cifratura. Perché diventa indispensabile adottare un Key Management System (KMS)?",
+      "options": [
+        "Perché il KMS rigenera automaticamente i dati in chiaro dai dischi anche quando le vecchie chiavi vengono cancellate",
+        "Perché chiavi perse rendono i dati inaccessibili, quindi servono più versioni datate al sicuro",
+        "Perché il KMS sostituisce il motore di cifratura eseguendo le operazioni direttamente dentro i cookie del browser",
+        "Perché cambiare periodicamente le chiavi elimina la necessità di proteggere le API contro accessi non autorizzati"
+      ],
+      "answer": 1,
+      "explanation": "Se le chiavi si perdono, i dati cifrati restano inaccessibili per sempre. Poiché le chiavi vanno cambiate periodicamente e gli archivi storici vanno conservati per anni, servono più versioni datate gestite in sicurezza dal KMS per i soli utenti autorizzati.",
+      "scene": 9
+    },
+    {
+      "id": "q39",
+      "topic": "privacy-e-principi",
+      "difficulty": 1,
+      "stem": "Nelle leggi sulla protezione dei dati personali, quali responsabilità e diritti distinguono il <i>data controller</i> dal <i>data subject</i>?",
+      "options": [
+        "Il <i>data controller</i> è la persona cui i dati si riferiscono e può cancellarli; il <i>data subject</i> decide come e perché trattarli",
+        "Il <i>data controller</i> approva le patch del sistema operativo; il <i>data subject</i> imposta le ACL dei gruppi sul DBMS",
+        "Il <i>data controller</i> emette i certificati digitali per TLS; il <i>data subject</i> gestisce il key store delle chiavi simmetriche",
+        "Il <i>data controller</i> gestisce uso, sicurezza e accesso; il <i>data subject</i> ha diritti di accesso, correzione, cancellazione e consenso"
+      ],
+      "answer": 3,
+      "explanation": "Il data controller decide come e perché trattare i dati ed è responsabile di data storage, data use, security e subject access. Il data subject è l'interessato e ha diritto di accesso, correzione degli errori, cancellazione e consenso.",
+      "scene": 8
+    },
+    {
+      "id": "q40",
+      "topic": "privacy-e-principi",
+      "difficulty": 2,
+      "stem": "In base ai sette principi di protezione dei dati esposti negli appunti, quale affermazione <b>NON</b> è corretta?",
+      "options": [
+        "Il principio di <i>Location</i> ammette l'archiviazione in paesi con leggi più deboli anche senza accordi vincolanti",
+        "Il principio di <i>Purpose</i> stabilisce che bisogna dichiarare agli utenti perché si raccolgono i dati e non usarli per altri scopi",
+        "Il principio di <i>Data lifetime</i> impone di non trattenere i dati oltre il necessario e di cancellarli se l'utente elimina l'account",
+        "Il principio di <i>Discovery and error correction</i> richiede che gli utenti possano vedere i propri dati personali e correggerne gli errori"
+      ],
+      "answer": 0,
+      "explanation": "Il principio di Location vieta di conservare i dati in paesi con leggi sulla protezione dei dati più deboli, a meno di un accordo esplicito che faccia valere le regole più forti. Le altre tre opzioni descrivono fedelmente Purpose, Data lifetime e Discovery.",
+      "scene": 8
+    },
+    {
+      "id": "q41",
+      "topic": "privacy-e-principi",
+      "difficulty": 3,
+      "stem": "Un'azienda vende una piattaforma SaaS ad altre imprese clienti. Quale ragione di business spinge le imprese acquirenti a pretendere garanzie formali sulla privacy dal fornitore?",
+      "options": [
+        "Le imprese acquirenti vogliono delegare al fornitore l'emissione dei certificati della Certificate Authority per i propri server",
+        "Le imprese acquirenti vogliono evitare di impostare password lunghe o autenticazione a due fattori per i propri amministratori",
+        "Le imprese acquirenti non vogliono esporsi a rischi legali o sanzioni nei confronti dei propri utenti finali",
+        "Le imprese acquirenti intendono trasferire gli archivi storici in paesi senza tutele legali senza dover firmare accordi"
+      ],
+      "answer": 2,
+      "explanation": "Tra le ragioni di business per curare la privacy: evitare azioni legali o blocchi alla vendita, prevenire danni alla reputazione e soddisfare le garanzie richieste dai clienti aziendali che non vogliono rischiare verso i propri utenti.",
+      "scene": 8
+    },
+    {
+      "id": "q42",
+      "topic": "privacy-e-principi",
+      "difficulty": 3,
+      "stem": "Un'applicazione social finanzia parte dei servizi con annunci personalizzati basati sui profili utente. Quale condotta rispetta contemporaneamente i principi di protezione dei dati e i consigli progettuali sulla privacy?",
+      "options": [
+        "Raccogliere preventivamente ogni dato disponibile in attesa di definire nuove funzioni, dichiarando la privacy policy solo su richiesta",
+        "Condividere i dati con inserzionisti terzi prima del consenso e riservare all'utente la sola correzione degli errori anagrafici",
+        "Mantenere opachi i controlli di condivisione social così da aumentare i dati raccolti senza modificare il modello di business",
+        "Raccogliere solo i dati necessari, dichiarare l'uso per pubblicità mirata e rendere chiari i controlli di condivisione"
+      ],
+      "answer": 3,
+      "explanation": "Gli appunti raccomandano di non raccogliere dati non necessari, stabilire una privacy policy chiara, dichiarare esplicitamente l'uso per pubblicità mirata o servizi pagati da terzi e far capire agli utenti come controllare le condivisioni social.",
+      "scene": 8
+    }
+  ]
+}

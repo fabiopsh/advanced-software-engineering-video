@@ -1,0 +1,635 @@
+{
+  "lesson_id": "12-devops",
+  "chapter": 12,
+  "title": "DevOps e code management",
+  "version": 1,
+  "topics": [
+    {
+      "id": "team-separati",
+      "title": "Team separati e limiti organizzativi",
+      "scene": 1
+    },
+    {
+      "id": "approccio-radici",
+      "title": "Approccio DevOps, fattori abilitanti e radici",
+      "scene": 1
+    },
+    {
+      "id": "principi-benefici-cultura",
+      "title": "Principi, benefici e cultura DevOps",
+      "scene": 2
+    },
+    {
+      "id": "code-management",
+      "title": "Code management al centro di DevOps",
+      "scene": 3
+    },
+    {
+      "id": "continuous-integration",
+      "title": "Continuous integration e build incrementale",
+      "scene": 4
+    },
+    {
+      "id": "continuous-delivery-deployment",
+      "title": "Continuous delivery, deployment e A/B testing",
+      "scene": 5
+    },
+    {
+      "id": "infrastructure-as-code",
+      "title": "Infrastructure as code, caso NYSE e container",
+      "scene": 6
+    },
+    {
+      "id": "devops-measurement",
+      "title": "Tipi di misure e fonti di raccolta dati",
+      "scene": 7
+    },
+    {
+      "id": "process-measurement-complexity",
+      "title": "Ambiguità nella misura del processo",
+      "scene": 10
+    },
+    {
+      "id": "spotify-cultura",
+      "title": "Cultura di ingegneria di Spotify",
+      "scene": 8
+    },
+    {
+      "id": "spotify-struttura",
+      "title": "Squad, Tribe, Chapter, Guild e code review",
+      "scene": 8
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "team-separati",
+      "difficulty": 1,
+      "stem": "Nell'organizzazione tradizionale con tre gruppi distinti per sviluppo, rilascio e supporto, chi si occupa di preparare la documentazione di consegna e distribuire il software ai clienti?",
+      "options": [
+        "Il gruppo di sviluppo, subito dopo aver scritto i moduli applicativi",
+        "Il gruppo di rilascio, che riceve la versione finale dallo sviluppo e la collauda prima dell'invio",
+        "Il gruppo di supporto, che raccoglie le segnalazioni di bug per la manutenzione",
+        "Un gruppo di manutenzione separato, incaricato dei collaudi finali dei pacchetti"
+      ],
+      "answer": 1,
+      "explanation": "Nel modello tradizionale il team di rilascio riceve la versione «finale» dallo sviluppo, costruisce la release, la collauda, prepara la documentazione di rilascio e consegna il software ai clienti. Il team di supporto si limita all'assistenza ai clienti e a far risalire le segnalazioni di problemi e bug.",
+      "scene": 1
+    },
+    {
+      "id": "q02",
+      "topic": "team-separati",
+      "difficulty": 3,
+      "stem": "Un'azienda con reparti separati per sviluppo, rilascio e supporto individua una vulnerabilità di sicurezza in produzione. Perché l'intervento correttivo richiede facilmente giorni interi invece di poche ore?",
+      "options": [
+        "Perché il reparto di supporto deve prima riscrivere i test di accettazione e caricarli sul server di build",
+        "Perché gli sviluppatori non possono modificare il codice senza consenso dei clienti",
+        "Perché una correzione di sicurezza impone la sostituzione manuale dell'intero hardware di produzione",
+        "Perché i reparti usano strumenti diversi, faticano a capirsi e accumulano ritardi di comunicazione"
+      ],
+      "answer": 3,
+      "explanation": "Con team separati ci sono ritardi di comunicazione, strumenti diversi e scarsa comprensione dei problemi reciproci: questo fa sì che servano giorni per correggere bug urgenti o vulnerabilità e settimane per distribuire in produzione. La riscrittura dei test di accettazione da parte del supporto non fa parte di questo flusso.",
+      "scene": 1
+    },
+    {
+      "id": "q03",
+      "topic": "approccio-radici",
+      "difficulty": 2,
+      "stem": "Quale combinazione di cambiamenti tecnologici e organizzativi ha reso possibile l'affermazione di DevOps?",
+      "options": [
+        "Sviluppo agile rapido, microservizi alla Amazon e rilascio SaaS su cloud",
+        "Compilazione incrementale nei sistemi Unix, eliminazione dei database relazionali e analisi manuale dei file di log",
+        "Standardizzazione dei server fisici locali, rilascio semestrale pianificato e separazione netta tra dev e ops",
+        "Adozione dei linguaggi a oggetti, riduzione del numero di sviluppatori e affidamento esterno dell'assistenza clienti"
+      ],
+      "answer": 0,
+      "explanation": "I tre fattori abilitanti indicati negli appunti sono: la riduzione dei tempi di sviluppo grazie all'agile (che ha reso il rilascio il collo di bottiglia), il modello Amazon a microservizi con sviluppo e supporto nello stesso team, e il rilascio SaaS su cloud pubblici e privati.",
+      "scene": 1
+    },
+    {
+      "id": "q04",
+      "topic": "approccio-radici",
+      "difficulty": 1,
+      "stem": "Tra le idee del Toyota Production System riprese da DevOps, che cosa indica il termine <i>jidoka</i>?",
+      "options": [
+        "Il miglioramento continuo ottenuto tramite piccole revisioni quotidiane del processo di lavoro",
+        "La distribuzione anticipata delle funzionalità minime per raccogliere prima il feedback degli utenti",
+        "Fermare la produzione davanti a un problema affinché la produzione non debba mai fermarsi",
+        "La separazione fisica tra le postazioni di sviluppo e quelle dedicate al collaudo finale"
+      ],
+      "answer": 2,
+      "explanation": "Nel Toyota Production System, <i>jidoka</i> significa «fermare la produzione perché la produzione non debba mai fermarsi», mentre <i>kaizen</i> indica il miglioramento continuo. Le altre opzioni descrivono concetti diversi o contrari all'approccio DevOps.",
+      "scene": 1
+    },
+    {
+      "id": "q05",
+      "topic": "approccio-radici",
+      "difficulty": 2,
+      "stem": "Nei sette principi del Lean Software Development che costituiscono una delle radici di DevOps, quale indicazione temporale viene data per le scelte e per la consegna?",
+      "options": [
+        "Decidere il più presto possibile e consegnare alla conclusione completa dell'intero progetto",
+        "Decidere il più tardi possibile e consegnare il prodotto al cliente il più presto possibile",
+        "Decidere durante la progettazione iniziale e consegnare a cadenza trimestrale fissa",
+        "Decidere dopo i test di carico e consegnare una volta ottenuto l'assenso di tutti i reparti"
+      ],
+      "answer": 1,
+      "explanation": "Due dei sette principi del Lean Software Development citati negli appunti sono proprio «decidere il più tardi possibile» e «consegnare il più presto possibile». Fissare tutto in anticipo o attendere il completamento totale va contro la logica Lean.",
+      "scene": 9
+    },
+    {
+      "id": "q06",
+      "topic": "principi-benefici-cultura",
+      "difficulty": 1,
+      "stem": "Quale terna sintetizza i tre principi fondamentali su cui si basa DevOps?",
+      "options": [
+        "Sviluppo separato dal supporto, automazione parziale dei collaudi e rilascio fisso",
+        "Autonomia individuale sui moduli, test isolati e controllo gerarchico delle patch",
+        "Consegna continua in locale, aggiornamento manuale dei server e verifica mensile dei log",
+        "Responsabilità condivisa su tutto, automazione di ciò che è automatizzabile e decisioni basate sulle misure"
+      ],
+      "answer": 3,
+      "explanation": "I tre principi di DevOps sono: «Everyone is responsible for everything», «Everything that can be automated should be automated» e «Measure first, change later». Le altre terne mescolano pratiche del modello tradizionale o parziali.",
+      "scene": 2
+    },
+    {
+      "id": "q07",
+      "topic": "principi-benefici-cultura",
+      "difficulty": 2,
+      "stem": "Per quale ragione l'adozione di DevOps riduce il rischio di guasti o interruzioni del sistema rispetto al modello tradizionale?",
+      "options": [
+        "Ogni rilascio introduce un piccolo incremento di funzionalità, riducendo le interazioni impreviste tra feature",
+        "Molte modifiche vengono accumulate per mesi in un unico pacchetto per eseguire un solo collaudo finale",
+        "Gli sviluppatori affidano la gestione delle emergenze a un gruppo esterno che filtra le chiamate dei clienti",
+        "I server di produzione vengono aggiornati manualmente uno dopo l'altro evitando gli strumenti automatici"
+      ],
+      "answer": 0,
+      "explanation": "Il beneficio «Rischio ridotto» deriva dal fatto che ogni rilascio aggiunge un piccolo incremento di funzionalità, diminuendo la probabilità di interazioni tra feature e interruzioni del sistema. Accumulare molte modifiche al contrario aumenta il rischio.",
+      "scene": 2
+    },
+    {
+      "id": "q08",
+      "topic": "principi-benefici-cultura",
+      "difficulty": 3,
+      "stem": "Un'organizzazione sta componendo un nuovo team DevOps multifunzionale per un prodotto digitale. Oltre alle competenze di software engineering, sicurezza, infrastruttura e interazione con i clienti, quale area tecnica va inclusa e quale principio culturale va rispettato?",
+      "options": [
+        "Contabilità di progetto, mantenendo il supporto operativo separato dagli autori",
+        "Amministrazione hardware dedicata, evitando che gli sviluppatori parlino con gli utenti dopo la messa in esercizio",
+        "Design UX, coltivando rispetto reciproco e supporto dei servizi da parte degli sviluppatori",
+        "Gestione legale dei contratti, delegando l'infrastruttura a un reparto centrale su richiesta scritta"
+      ],
+      "answer": 2,
+      "explanation": "Negli appunti le cinque competenze di un team DevOps sono software engineering, UX design, ingegneria della sicurezza, ingegneria dell'infrastruttura e interazione con i clienti; inoltre una cultura sana di rispetto e condivisione prevede che gli sviluppatori supportino i servizi che hanno sviluppato.",
+      "scene": 2
+    },
+    {
+      "id": "q09",
+      "topic": "principi-benefici-cultura",
+      "difficulty": 3,
+      "stem": "Subito dopo l'attivazione di una nuova versione applicativa, i tempi di risposta peggiorano sensibilmente. Applicando i principi e i benefici di DevOps, quale azione adotta il team?",
+      "options": [
+        "Invia una segnalazione formale a un team esterno di manutenzione attendendo che trovi i colpevoli del problema",
+        "Raccoglie dati sulle prestazioni correnti, individua la causa dai numeri e agisce sull'applicazione",
+        "Modifica subito a tentoni i parametri del database di produzione senza attendere alcun dato dal monitoraggio",
+        "Sospende i rilasci futuri per sei mesi tornando a pianificare manualmente gli aggiornamenti"
+      ],
+      "answer": 1,
+      "explanation": "Per il principio «Measure first, change later» si raccolgono prima dati sul sistema e si cambia in base a essi; inoltre il beneficio della riparazione più veloce elimina l'attesa di scoprire quale altro team sia responsabile.",
+      "scene": 2
+    },
+    {
+      "id": "q10",
+      "topic": "code-management",
+      "difficulty": 1,
+      "stem": "Quali sono i due obiettivi fondamentali di un sistema di code management?",
+      "options": [
+        "Compilare il codice sorgente e distribuire i binari sui server dei clienti",
+        "Raccogliere dati di disponibilità dal cloud e creare grafici per il management",
+        "Memorizzare e recuperare le versioni dei componenti e consentire il lavoro parallelo senza interferenze",
+        "Configurare la rete di produzione e caricare i dati di prova nei database"
+      ],
+      "answer": 2,
+      "explanation": "Il box di definizione sul code management stabilisce esattamente due obiettivi: memorizzare e recuperare le versioni di componenti e sistemi interi, e consentire agli sviluppatori di lavorare in parallelo senza interferire integrando poi il proprio lavoro.",
+      "scene": 3
+    },
+    {
+      "id": "q11",
+      "topic": "code-management",
+      "difficulty": 2,
+      "stem": "Nell'architettura logica di DevOps, quale relazione lega il sistema di code management agli strumenti di automazione e a quelli di misura?",
+      "options": [
+        "Gli strumenti di automazione leggono i sorgenti dal repository senza scrivervi, mentre la misura resta sui server",
+        "Il code management coordina i programmatori locali restando scollegato dai test",
+        "Gli strumenti di misura aggiornano direttamente i rami di sviluppo, mentre quelli di automazione lavorano su copie isolate su disco",
+        "Il code management è la base centrale: automazione e misura leggono dal repository e vi scrivono"
+      ],
+      "answer": 3,
+      "explanation": "Come illustrato negli appunti, il sistema di code management è al centro: sopra di esso lavorano gli strumenti di automazione (CI/CD e IaC) e sotto quelli di misura, ed entrambi leggono dal repository e vi scrivono.",
+      "scene": 3
+    },
+    {
+      "id": "q12",
+      "topic": "code-management",
+      "difficulty": 2,
+      "stem": "Quale caratteristica appartiene alle cinque funzionalità principali di un sistema di code management come Git?",
+      "options": [
+        "I file non vengono mai sovrascritti ed è possibile prelevare insieme l'intero progetto",
+        "I nuovi salvataggi sovrascrivono la copia precedente per ridurre lo spazio occupato sul disco locale",
+        "Il prelievo dal repository avviene un file alla volta, impedendo di ricostruire l'intero progetto insieme",
+        "Il branching serve a eseguire test di carico in produzione evitando la fusione successiva tra rami"
+      ],
+      "answer": 0,
+      "explanation": "Tra le cinque funzionalità principali figurano: trasferimento tra filesystem e sistema, salvataggio senza sovrascrittura dei file, branching e merging per il lavoro parallelo, storia delle versioni e check out congiunto di tutti i file di un progetto.",
+      "scene": 3
+    },
+    {
+      "id": "q13",
+      "topic": "continuous-integration",
+      "difficulty": 2,
+      "stem": "Perché integrare un sistema software (<i>system building</i>) nella continuous integration richiede molto più della sola compilazione?",
+      "options": [
+        "Perché impone l'esecuzione di A/B testing sui clienti reali tramite il bilanciatore di carico",
+        "Perché include setup del DB, dati di test, linking, servizi esterni, configurazioni e system test",
+        "Perché richiede di negoziare manualmente le finestre di manutenzione settimanali con il team di supporto",
+        "Perché obbliga a rigenerare da zero l'intera infrastruttura di rete prima dei commit locali"
+      ],
+      "answer": 1,
+      "explanation": "Il system building include installazione e schema del DB, caricamento dei dati di test, compilazione, linking con librerie e componenti, controllo dei servizi esterni, posizionamento dei file di configurazione aggiornati ed esecuzione dei system test.",
+      "scene": 4
+    },
+    {
+      "id": "q14",
+      "topic": "continuous-integration",
+      "difficulty": 2,
+      "stem": "In una pipeline automatizzata di build e test, quale sequenza descrive il flusso innescato dal push di una modifica al repository condiviso?",
+      "options": [
+        "Il repository compila in locale i sorgenti e chiede al programmatore di fare merge sul PC",
+        "Il server pubblica il codice sui nodi dei clienti ed esegue in seguito i test di unità",
+        "Il repository invia i file di configurazione al team di rilascio per la copia manuale",
+        "Il push avvisa l'integration server, che preleva i sorgenti, costruisce con DB e librerie e lancia i test"
+      ],
+      "answer": 3,
+      "explanation": "Al termine del push il repository invia un messaggio (trigger) all'integration server, il quale preleva i sorgenti, compila e costruisce il sistema insieme a file del database, librerie e configurazioni, e infine esegue i test eseguibili.",
+      "scene": 4
+    },
+    {
+      "id": "q15",
+      "topic": "continuous-integration",
+      "difficulty": 3,
+      "stem": "Una sviluppatrice ha completato e committato una modifica sul proprio repository locale. Per rispettare la regola di «non rompere la build» integrando due volte, che cosa deve fare prima di inviare il codice al repository condiviso?",
+      "options": [
+        "Prelevare le modifiche dal ramo principale, fonderle in locale, compilare e superare i test",
+        "Eseguire subito il push sul ramo principale così l'integration server segnala in automatico eventuali errori",
+        "Sostituire i file di configurazione remoti e disattivare i test di sistema finché altri colleghi non fanno merge",
+        "Inviare la cartella sorgente via chat a un collega per provarla in produzione"
+      ],
+      "answer": 0,
+      "explanation": "Nell'approccio «integrate twice» lo sviluppatore fa il commit in locale, fa pull delle modifiche dal ramo principale, le fonde con il proprio repository locale, compila e collauda sul proprio computer; solo se i test riescono fa push al repository del progetto.",
+      "scene": 4
+    },
+    {
+      "id": "q16",
+      "topic": "continuous-integration",
+      "difficulty": 3,
+      "stem": "In una build incrementale, il file sorgente <code>Mycode</code> non è stato toccato, ma una definizione di classe compilata <code>Classdef</code> da cui <code>Mycode</code> dipende è stata aggiornata, sicché risulta \\( \\text{data}(\\text{Mycode compilato}) < \\text{data}(\\text{Classdef}) \\). Come reagisce lo strumento di build?",
+      "options": [
+        "Ignora il file perché la data del sorgente di <code>Mycode</code> non è cambiata",
+        "Elimina tutti i file oggetto dell'intero progetto e forza la ricostruzione manuale dei test",
+        "Ricompila <code>Mycode</code> perché una dipendenza da cui deriva ha un timestamp più recente",
+        "Salta la ricompilazione e segnala un conflitto di merge bloccando il lavoro dell'integration server"
+      ],
+      "answer": 2,
+      "explanation": "Gli strumenti di build incrementale confrontano i timestamp lungo il grafo delle dipendenze: se una definizione di classe o libreria da cui il sorgente dipende è più recente del file compilato, quest'ultimo viene ricompilato anche se il sorgente diretto non è cambiato.",
+      "scene": 4
+    },
+    {
+      "id": "q17",
+      "topic": "continuous-integration",
+      "difficulty": 1,
+      "stem": "Quale abbinamento distingue correttamente un tool di <i>system building</i> da una piattaforma dedicata all'integrazione continua?",
+      "options": [
+        "Jenkins per il system building e Unix <code>make</code> per il coordinamento automatico dei rami su repository remoto",
+        "Puppet per il system building e Amazon CloudWatch per l'esecuzione automatica dei test unitari in cloud",
+        "New Relic per il system building e Ansible per il controllo delle date sui file",
+        "Maven o Unix <code>make</code> per il system building e Jenkins o GitHub Actions per la continuous integration"
+      ],
+      "answer": 3,
+      "explanation": "Gli appunti classificano Unix <code>make</code>, Ant, Maven e Rake come strumenti di build del sistema, mentre Jenkins, Travis, Bamboo e GitHub Actions sono strumenti di continuous integration.",
+      "scene": 4
+    },
+    {
+      "id": "q18",
+      "topic": "continuous-delivery-deployment",
+      "difficulty": 3,
+      "stem": "Un team esegue già la continuous integration su ogni push superando tutti i test sul server di integrazione. Perché deve comunque introdurre la <i>continuous delivery</i> prima del rilascio ai clienti?",
+      "options": [
+        "Perché l'integration server non riesce a collegare le librerie esterne né a inizializzare i file di database di test",
+        "Perché la continuous delivery sostituisce la gestione delle versioni evitando il lavoro parallelo sui rami",
+        "Perché la produzione differisce per filesystem, permessi e carico utenti",
+        "Perché senza continuous delivery non è possibile applicare la ricompilazione incrementale basata sulle date"
+      ],
+      "answer": 2,
+      "explanation": "Anche se la CI collauda il sistema in sviluppo o sull'integration server, l'ambiente di produzione reale ha organizzazione del filesystem, permessi e applicazioni installate diverse e può far emergere nuovi bug; la continuous delivery esegue feature e load test in una replica della produzione.",
+      "scene": 5
+    },
+    {
+      "id": "q19",
+      "topic": "continuous-delivery-deployment",
+      "difficulty": 2,
+      "stem": "Nella fase di <i>deployment</i> sui server di produzione successiva alla continuous delivery, come avviene l'avvicendamento tra i rilasci?",
+      "options": [
+        "Si fermano le nuove richieste, si completano le transazioni attive e si attiva l'aggiornamento",
+        "Si chiudono di colpo tutte le connessioni attive azzerando il tempo di rilascio",
+        "Si eseguono i test di accettazione sui dati reali mentre entrambe le versioni usano lo stesso DB",
+        "Si rinvia il rilascio a fine trimestre lasciando l'aggiornamento fermo in ambiente staged"
+      ],
+      "answer": 0,
+      "explanation": "Nella fase «Per distribuire (deploy)» descritta negli appunti, software e dati passano in produzione, si smette di accettare nuove richieste, la vecchia versione completa le transazioni pendenti e poi si attiva la nuova riprendendo l'elaborazione.",
+      "scene": 5
+    },
+    {
+      "id": "q20",
+      "topic": "continuous-delivery-deployment",
+      "difficulty": 3,
+      "stem": "Un servizio cloud con molti utenti vuole verificare se una nuova funzione di ricerca aumenta gli acquisti prima di estenderla a tutti. Come realizza un <i>A/B testing</i> grazie alla continuous deployment?",
+      "options": [
+        "Attiva la nuova funzione nei giorni feriali e la disattiva nel weekend",
+        "Invia due file eseguibili distinti ai clienti chiedendo loro di scegliere manualmente quale versione installare",
+        "Installa la nuova versione su alcuni server, dirotta parte del traffico via load balancer e misura l'uso",
+        "Esegue i test di carico in ambiente staged evitando il traffico reale"
+      ],
+      "answer": 2,
+      "explanation": "Nell'A/B testing con continuous deployment si distribuisce la nuova versione solo su alcuni server, il load balancer devia una parte dei clienti verso di essa e si misura come la nuova feature viene usata. Questa pratica è praticabile solo per sistemi basati sul cloud.",
+      "scene": 5
+    },
+    {
+      "id": "q21",
+      "topic": "continuous-delivery-deployment",
+      "difficulty": 3,
+      "stem": "Un team ha completato il 60% di una nuova sezione dell'interfaccia web; il codice già scritto supera tutti i test automatici. Quale motivazione di business giustifica il <b>NON</b> distribuire subito ai clienti ogni singola modifica?",
+      "options": [
+        "La pipeline automatica di Jenkins rifiuta i pacchetti che contengono modifiche parziali all'interfaccia utente",
+        "La continuous deployment vieta aggiornamenti su infrastrutture cloud pubbliche",
+        "Il code management impone una pausa di trenta giorni tra due rilasci",
+        "Evitare di svelare feature incomplete ai concorrenti o irritare i clienti con cambi UI continui"
+      ],
+      "answer": 3,
+      "explanation": "Le tre ragioni di business per non distribuire ogni modifica sono: evitare di svelare ai concorrenti feature incomplete, non irritare i clienti con cambiamenti continui (specie nella UI) e sincronizzare i rilasci con cicli di business noti come l'inizio dell'anno accademico.",
+      "scene": 5
+    },
+    {
+      "id": "q22",
+      "topic": "continuous-delivery-deployment",
+      "difficulty": 2,
+      "stem": "Per un prodotto basato sul cloud, quale soluzione operativa risulta spesso più semplice rispetto all'uso combinato di CI e software tradizionale di gestione della configurazione dei server?",
+      "options": [
+        "Abbinare i container agli strumenti di continuous integration per replicare e distribuire l'ambiente",
+        "Gestire i server virtuali tramite interventi manuali diretti in emergenza annotati in un foglio condiviso",
+        "Utilizzare Unix <code>make</code> collegato alle macchine di produzione senza costruire immagini applicative",
+        "Ripristinare un team separato di rilascio che configuri il filesystem dei server prima del deploy"
+      ],
+      "answer": 0,
+      "explanation": "Gli appunti osservano esplicitamente che, per il software basato sul cloud, è spesso più semplice usare i container insieme agli strumenti di CI (come Jenkins o Travis) anziché configurare l'infrastruttura con strumenti CM tradizionali, ed è anche il modo più semplice di replicare la produzione nella delivery.",
+      "scene": 5
+    },
+    {
+      "id": "q23",
+      "topic": "infrastructure-as-code",
+      "difficulty": 2,
+      "stem": "Perché gestire manualmente un'infrastruttura composta da decine o centinaia di server risulta costoso e soggetto a errori nel tempo?",
+      "options": [
+        "Perché gli strumenti di CI disinstallano i compilatori dopo i test di sistema",
+        "Perché i server hanno configurazioni e dipendenze varie, e le modifiche applicate in emergenza non restano tracciate",
+        "Perché il code management non memorizza file testuali sulle regole di rete",
+        "Perché in un cloud pubblico è vietato usare versioni diverse dello stesso database"
+      ],
+      "answer": 1,
+      "explanation": "La gestione manuale soffre di eterogeneità tra server fisici e virtuali, aggiornamenti selettivi dovuti a dipendenze da versioni precedenti e difficoltà nel tracciare le modifiche fatte in emergenza che non vengono documentate.",
+      "scene": 6
+    },
+    {
+      "id": "q24",
+      "topic": "infrastructure-as-code",
+      "difficulty": 1,
+      "stem": "Che cosa definisce esattamente la pratica dell'<i>infrastructure as code</i> (IaC)?",
+      "options": [
+        "La compilazione dei log per generare grafici sulle prestazioni",
+        "La stesura di procedure cartacee eseguite a mano dagli amministratori",
+        "La separazione del codice applicativo dalle librerie esterne tramite l'eliminazione dei file di configurazione",
+        "L'automazione della configurazione dei server con modelli leggibili dalla macchina"
+      ],
+      "answer": 3,
+      "explanation": "L'infrastructure as code automatizza l'installazione e l'aggiornamento di software, servizi, reti e router sui server mediante un modello leggibile dalla macchina applicato da strumenti di configuration management come Puppet, Chef o Ansible.",
+      "scene": 6
+    },
+    {
+      "id": "q25",
+      "topic": "infrastructure-as-code",
+      "difficulty": 3,
+      "stem": "Dopo aver modificato le regole di configurazione di un cluster, alcuni server iniziano a fallire le richieste dei clienti. Quale dei quattro vantaggi dell'IaC consente di rientrare rapidamente dall'incidente e attraverso quale meccanismo?",
+      "options": [
+        "Recovery: il modello versionato nel code management permette di ripristinare una configurazione precedente funzionante",
+        "Visibility: il modello viene nascosto agli sviluppatori finché l'autore della modifica non risolve il guasto",
+        "Reproducibility: gli amministratori ricordano la sequenza inversa dei comandi eseguiti a mano",
+        "Reliability: il tool di CM blocca i rilasci finché non termina il trimestre commerciale"
+      ],
+      "answer": 0,
+      "explanation": "I quattro vantaggi dell'IaC sono Visibility, Reproducibility, Reliability e Recovery. In caso di modifica problematica è proprio il Recovery a permettere il ritorno a una versione precedente del modello salvata nel code management per reinstallare un ambiente noto e funzionante.",
+      "scene": 6
+    },
+    {
+      "id": "q26",
+      "topic": "infrastructure-as-code",
+      "difficulty": 3,
+      "stem": "Nel caso di studio di Puppet Enterprise presso Intercontinental Exchange (ICE / NYSE), quale cambiamento operativo ha permesso di ridurre il provisioning da 1–2 giorni a 21 minuti e gestire 700 server per amministratore?",
+      "options": [
+        "L'assunzione di un team dedicato al debugging notturno dei server lenti",
+        "L'eliminazione del versioning a favore di script di emergenza locali",
+        "Ricostruire da zero i server instabili invece del troubleshooting manuale, garantendone l'identità",
+        "La sostituzione di tutti i 20 000 server con container eseguiti su un unico nodo privo di manutenzione"
+      ],
+      "answer": 2,
+      "explanation": "Estendendo Puppet Enterprise al 75% dei suoi 20 000 server (15 000 macchine), ICE è passata da 300 a 700 server per amministratore e da 1–2 giorni a 21 minuti di provisioning, abbandonando il troubleshooting manuale per ricostruire direttamente i server guasti in modo identico.",
+      "scene": 6
+    },
+    {
+      "id": "q27",
+      "topic": "infrastructure-as-code",
+      "difficulty": 3,
+      "stem": "Un servizio cloud usa container gestiti con Kubernetes. Quando il team modifica il software applicativo, qual è la procedura coerente con l'approccio a container descritto negli appunti?",
+      "options": [
+        "Collegarsi ai container in esecuzione sui nodi e sostituire manualmente i file compilati al loro interno",
+        "Creare una nuova immagine col software aggiornato e lasciare a Kubernetes scaling e resilienza",
+        "Disattivare Kubernetes e replicare le modifiche sui server fisici",
+        "Modificare il database mantenendo invariata l'immagine originaria"
+      ],
+      "answer": 1,
+      "explanation": "Con i container si definisce l'ambiente in un'immagine da eseguire e, quando si aggiorna il software, si crea una nuova immagine che include le modifiche (infrastruttura immutabile), affidando a sistemi come Kubernetes lo scaling e la resilienza.",
+      "scene": 6
+    },
+    {
+      "id": "q28",
+      "topic": "devops-measurement",
+      "difficulty": 1,
+      "stem": "Tra le quattro categorie di misure in DevOps, quale raccoglie dati su come gli utenti interagiscono concretamente con il prodotto per scovare difetti del software stesso?",
+      "options": [
+        "Process measurements, dedicate ai tempi di sviluppo, testing e distribuzione",
+        "Service measurements, centrate su disponibilità, prestazioni e affidabilità tecnica",
+        "Usage measurements, mirate a osservare l'uso reale del prodotto",
+        "Business success measurements, legate al contributo complessivo del prodotto al business"
+      ],
+      "answer": 2,
+      "explanation": "Le <i>usage measurements</i> raccolgono e analizzano dati su come i clienti usano il prodotto, aiutando a individuare problemi del software stesso. Le <i>service measurements</i> riguardano invece prestazioni, affidabilità e accettabilità.",
+      "scene": 7
+    },
+    {
+      "id": "q29",
+      "topic": "devops-measurement",
+      "difficulty": 3,
+      "stem": "Perché le <i>business success measurements</i> sono difficili da attribuire direttamente a DevOps, e come si stimano grandezze non misurabili direttamente come la soddisfazione dei clienti?",
+      "options": [
+        "Cause esterne come manager migliori influiscono sui risultati; la soddisfazione si deduce da metriche come i clienti che tornano",
+        "Gli strumenti di CI cancellano i dati storici di vendita; la soddisfazione si calcola dai commit su master",
+        "Il monitoraggio cloud vieta di tracciare gli utenti paganti; la soddisfazione coincide con i deploy settimanali",
+        "Le metriche di processo escludono i ricavi; la soddisfazione si misura dai file oggetto ricompilati"
+      ],
+      "answer": 0,
+      "explanation": "È difficile isolare il contributo di DevOps al successo aziendale perché un miglioramento può dipendere anche da altri fattori, per esempio manager migliori; inoltre certe misure come la soddisfazione del cliente vanno dedotte da metriche osservabili come il numero di clienti che tornano.",
+      "scene": 7
+    },
+    {
+      "id": "q30",
+      "topic": "devops-measurement",
+      "difficulty": 2,
+      "stem": "Nell'esempio di monitoraggio settimanale delle metriche per rilasciare spesso senza disservizi, quale gruppo elenca esclusivamente <i>metriche di processo</i>?",
+      "options": [
+        "Prestazioni dell'applicazione, disponibilità, numero di reclami dei clienti e crescita percentuale dei clienti",
+        "Frequenza delle distribuzioni, volume delle modifiche, lead time, percentuale di deploy falliti e MTTR",
+        "Numero di log con timestamp, server configurati con Puppet e hack time",
+        "Soddisfazione media degli utenti, latenza delle query sul database, numero di squad e costo delle licenze"
+      ],
+      "answer": 1,
+      "explanation": "Negli appunti le metriche di processo sono: frequenza delle distribuzioni, volume delle modifiche, lead time dallo sviluppo alla distribuzione, percentuale di distribuzioni fallite e tempo medio di ripristino (MTTR). Prestazioni, disponibilità, reclami e crescita clienti sono metriche di servizio.",
+      "scene": 7
+    },
+    {
+      "id": "q31",
+      "topic": "devops-measurement",
+      "difficulty": 2,
+      "stem": "Quale associazione abbina correttamente le quattro fonti di raccolta dati DevOps ai rispettivi dati raccolti?",
+      "options": [
+        "Issue management per la durata delle compilazioni; Jenkins per i commenti inseriti manualmente dai clienti",
+        "Amazon CloudWatch per la storia dei commit Git; log privi di timestamp per l'elenco dei server aggiornati a mano",
+        "Strumentazione del codice per la configurazione dei router; Jenkins per l'andamento settimanale dei ricavi aziendali",
+        "Jenkins per deploy e test, CloudWatch per disponibilità, issue management per feedback, log per l'uso"
+      ],
+      "answer": 3,
+      "explanation": "Le quattro fonti indicate negli appunti sono: strumenti di CI (es. Jenkins) per distribuzioni e test riusciti; monitoraggio cloud (es. Amazon CloudWatch) per disponibilità e prestazioni; issue management per i dati forniti dai clienti; strumentazione con log timestampati per prestazioni e uso del prodotto.",
+      "scene": 7
+    },
+    {
+      "id": "q32",
+      "topic": "process-measurement-complexity",
+      "difficulty": 3,
+      "stem": "Un team vuole monitorare l'andamento del <i>lead time</i> nella propria pipeline DevOps, ma osserva valori incoerenti tra uno sprint e l'altro. Quali ambiguità complicano questa misura di processo?",
+      "options": [
+        "Criteri diversi registrano durata totale o lavoro attivo, e le urgenze possono rallentare altri interventi",
+        "La build incrementale riscrive la data di creazione dei file sorgente cancellando il riferimento iniziale di progetto",
+        "I file di log risultano privi di timestamp e vanno ordinati a mano",
+        "Il code management impedisce di ricostruire quali commit appartengano a una feature dopo il completamento del merge"
+      ],
+      "answer": 0,
+      "explanation": "Il box «Misurare il processo non è semplice» evidenzia che persone diverse registrano le informazioni in modo diverso: nel caso del lead time è ambiguo se conti il tempo complessivo trascorso o il solo tempo speso dagli sviluppatori, e come pesare modifiche più urgenti che hanno rallentato le altre.",
+      "scene": 10
+    },
+    {
+      "id": "q33",
+      "topic": "process-measurement-complexity",
+      "difficulty": 2,
+      "stem": "Per automatizzare il più possibile la misura del software e ridurre le imprecisioni manuali, quali due approcci vengono combinati?",
+      "options": [
+        "Sostituire i sistemi di issue management con sondaggi annuali e disabilitare i log durante i picchi di carico",
+        "Compilare i file oggetto in modalità statica e affidare la lettura dei reclami al team di infrastruttura",
+        "Strumentare il codice per raccogliere dati interni e usare un monitoraggio per prestazioni e disponibilità",
+        "Eliminare i test di accettazione in ambiente staged e misurare il tempo trascorso tra due merge consecutivi"
+      ],
+      "answer": 2,
+      "explanation": "Gli appunti indicano di automatizzare la misura strumentando il software (aggiungendo codice che registra eventi con data e ora su azioni e risposte) e affiancandogli un sistema di monitoraggio per prestazioni e disponibilità.",
+      "scene": 7
+    },
+    {
+      "id": "q34",
+      "topic": "spotify-cultura",
+      "difficulty": 3,
+      "stem": "Nella cultura di ingegneria di Spotify, come viene affrontato il rischio di errori in produzione secondo il principio <i>Fail fast, learn fast, improve fast</i>?",
+      "options": [
+        "Si bloccano i rilasci per settimane con controlli centralizzati per evitare errori",
+        "Si privilegia il recupero rapido sull'evitamento totale, limitando il blast radius con disaccoppiamento e rilasci graduali",
+        "Si sanzionano gli autori del guasto evitando analisi post-mortem per non diffondere sfiducia nelle squad",
+        "Si delega la gestione dei guasti a un gruppo centrale di operations separato dalle squad"
+      ],
+      "answer": 1,
+      "explanation": "Spotify è un ambiente fail-friendly (con fail wall, post-mortem e retrospettive): punta al recupero dai guasti più che al loro evitamento assoluto, limitando il raggio d'azione (<i>blast radius</i>) grazie all'architettura disaccoppiata e al rilascio graduale.",
+      "scene": 8
+    },
+    {
+      "id": "q35",
+      "topic": "spotify-cultura",
+      "difficulty": 3,
+      "stem": "Un'organizzazione vuole ispirarsi alla cultura Spotify per il product development e la riduzione degli sprechi. Quale insieme di priorità rispecchia fedelmente i principi descritti negli appunti?",
+      "options": [
+        "Prevedibilità prima dell'innovazione, rispetto del piano sopra il valore consegnato e divieto di esperimenti fuori backlog",
+        "Massima burocrazia procedurale, grandi progetti e prototipi inefficaci",
+        "Esclusivo focus sulla velocity di sprint, eliminazione del tempo libero per sperimentare e controllo gerarchico delle idee",
+        "Impatto e consegna di valore prima di velocity e piano, 10% di hack time e burocrazia minima anti-caos"
+      ],
+      "answer": 3,
+      "explanation": "In Spotify l'impatto conta più della velocity, l'innovazione più della prevedibilità e la consegna di valore più del rispetto del piano; si assegna il 10% di hack time, si eliminano gli sprechi («se funziona tienilo, altrimenti buttalo») e si mantiene la burocrazia minima per evitare il caos.",
+      "scene": 10
+    },
+    {
+      "id": "q36",
+      "topic": "spotify-struttura",
+      "difficulty": 1,
+      "stem": "Nell'organizzazione ingegneristica di Spotify, che cosa distingue un <i>Chapter</i> da una <i>Guild</i>?",
+      "options": [
+        "Il Chapter riunisce specialisti di una stessa area in una Tribe; la Guild attraversa più Tribe",
+        "Il Chapter è un team autonomo con Product Owner dedicato; la Guild è il gruppo dirigente responsabile del budget di prodotto",
+        "Il Chapter esiste per ricerche temporanee; la Guild riunisce il piano",
+        "Il Chapter gestisce i rilasci trimestrali verso i clienti; la Guild sostituisce gli strumenti di code management in produzione"
+      ],
+      "answer": 0,
+      "explanation": "Un Chapter raggruppa persone con la stessa specialità nelle diverse squad di una Tribe per favorire innovazione e cross-pollination; una Guild è invece una comunità di interesse che attraversa l'intera organizzazione (e quindi più Tribe).",
+      "scene": 8
+    },
+    {
+      "id": "q37",
+      "topic": "spotify-struttura",
+      "difficulty": 2,
+      "stem": "Nel modello organizzativo di Spotify, quali compiti caratterizzano rispettivamente una <i>Squad</i> e il <i>Tribe Leader</i>?",
+      "options": [
+        "La Squad scrive solo back-end; il Tribe Leader approva ogni push",
+        "La Squad si affida a un gruppo esterno per i collaudi finali; il Tribe Leader configura manualmente i server di produzione",
+        "La Squad progetta, sviluppa e rilascia in autonomia col PO; il Tribe Leader crea l'ambiente adatto",
+        "La Squad ha una sola specialità; il Tribe Leader gestisce i turni"
+      ],
+      "answer": 2,
+      "explanation": "Una Squad è un team agile autonomo con un Product Owner dedicato e tutte le competenze per progettare, sviluppare, collaudare e rilasciare in produzione; il Tribe Leader ha la responsabilità di creare l'ambiente adeguato per tutte le squad della Tribe.",
+      "scene": 8
+    },
+    {
+      "id": "q38",
+      "topic": "spotify-struttura",
+      "difficulty": 2,
+      "stem": "Secondo gli appunti su Spotify, chi svolge abitualmente le code review per le squad e quale regola è richiesta per completare il merge?",
+      "options": [
+        "Le svolge il Product Owner, autorizzando il merge dopo la verifica delle story",
+        "Le svolgono i chapter, o talvolta le guild, e servono due «+1» prima di poter completare il merge",
+        "Le svolge il Tribe Leader durante gli incontri di tribe con voto unanime",
+        "Le svolge l'integration server controllando i timestamp della build"
+      ],
+      "answer": 1,
+      "explanation": "A Spotify le code review per le squad vengono effettuate dai chapter (e talvolta dalle guild) e per eseguire il merge sono necessari due «+1».",
+      "scene": 8
+    }
+  ]
+}

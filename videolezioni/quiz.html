@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="studio">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F6F3" />
+  <title>Quiz — Lectio</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-fabio.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/quiz.css" />
+</head>
+<body class="quiz-body">
+  <header class="topbar quiz-topbar">
+    <div class="topbar-left">
+      <a id="quiz-back-catalog" class="back-link" href="index.html" title="Torna al catalogo dei capitoli" aria-label="Torna ai capitoli">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span class="back-link-label">Capitoli</span>
+      </a>
+      <div class="lesson-heading">
+        <span id="quiz-chap-tag" class="lesson-chap-tag">Quiz</span>
+        <span id="quiz-title-bar" class="lesson-title-bar">Caricamento...</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div id="quiz-theme-switcher" class="player-theme-compact"></div>
+      <a id="quiz-lesson-link" class="quiz-lesson-pill" href="lesson.html" title="Apri la videolezione del capitolo">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+        <span>Videolezione</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="quiz-root" class="quiz-shell" aria-live="polite">
+    <div class="quiz-loading">Caricamento del quiz…</div>
+  </main>
+
+  <script type="module" src="js/quiz.js"></script>
+</body>
+</html>

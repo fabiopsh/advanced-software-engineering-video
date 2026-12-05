@@ -1,0 +1,625 @@
+{
+  "lesson_id": "11-testing",
+  "chapter": 11,
+  "title": "Testing",
+  "version": 1,
+  "topics": [
+    {
+      "id": "che-cose-il-testing",
+      "title": "Che cos'è il testing, tipi di testing e limite di Dijkstra",
+      "scene": 1
+    },
+    {
+      "id": "functional-testing-fasi",
+      "title": "Regole generali e ciclo a fasi del functional testing",
+      "scene": 2
+    },
+    {
+      "id": "unit-testing",
+      "title": "Unit testing, equivalence partition, confini e linee guida",
+      "scene": 2
+    },
+    {
+      "id": "feature-testing",
+      "title": "Feature testing: interaction, usefulness e user story",
+      "scene": 3
+    },
+    {
+      "id": "system-e-release-testing",
+      "title": "System testing vs release testing",
+      "scene": 3
+    },
+    {
+      "id": "test-automation",
+      "title": "Test automation: Arrange–Action–Assert e piramide dei test",
+      "scene": 4
+    },
+    {
+      "id": "test-driven-development",
+      "title": "Test-driven development (TDD): ciclo, vantaggi e svantaggi",
+      "scene": 5
+    },
+    {
+      "id": "security-testing",
+      "title": "Security testing, approccio basato sul rischio e mentalità da attaccante",
+      "scene": 6
+    },
+    {
+      "id": "limiti-e-code-review",
+      "title": "Limiti del testing, fasi delle code review e caso Spotify",
+      "scene": 7
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "che-cose-il-testing",
+      "difficulty": 1,
+      "stem": "Quale sequenza descrive correttamente la definizione di testing di un programma?",
+      "options": [
+        "Eseguire il codice con dati che simulano gli input utente, osservarne il comportamento e confrontarlo con quello atteso",
+        "Analizzare il codice sorgente con un ragionamento formale, dimostrare la correttezza su tutti gli input e produrre un report",
+        "Compilare il programma con flag di debug attivi, tracciare le variabili interne e correggere automaticamente le eccezioni",
+        "Distribuire il software a un gruppo selezionato di utenti finali, raccogliere i loro commenti e modificare le specifiche"
+      ],
+      "answer": 0,
+      "explanation": "Il testing esegue il programma con dati simulati e confronta il comportamento osservato con quello atteso (se coincide, il test riesce). La seconda opzione descrive la verifica formale, non il testing.",
+      "scene": 1
+    },
+    {
+      "id": "q02",
+      "topic": "che-cose-il-testing",
+      "difficulty": 2,
+      "stem": "Un team vuole capire se le nuove funzionalità progettate interessino davvero agli utenti prima di investirvi oltre, mentre un secondo team vuole verificarne usabilità e interoperabilità sul campo. Quali attività rispondono ai due bisogni?",
+      "options": [
+        "Il primo team svolge un functional testing interno, il secondo esegue uno stress e load testing",
+        "Il primo team conduce un beta testing mirato, il secondo realizza una sessione di alpha testing",
+        "Il primo team effettua un alpha testing sulle feature, il secondo avvia un beta testing preliminare",
+        "Il primo team esegue uno unit testing su mock utente, il secondo svolge un release testing finale"
+      ],
+      "answer": 2,
+      "explanation": "L'alpha testing chiede agli utenti se vogliono davvero certe feature; il beta testing distribuisce una versione preliminare per valutarne usabilità e interoperabilità. La seconda opzione inverte esattamente i due concetti.",
+      "scene": 1
+    },
+    {
+      "id": "q03",
+      "topic": "che-cose-il-testing",
+      "difficulty": 2,
+      "stem": "Durante il collaudo di un servizio web, gli ingegneri misurano i tempi di risposta alle richieste e verificano che l'architettura regga aumenti progressivi del traffico senza degradare. A quale dei quattro tipi di testing appartiene questa attività?",
+      "options": [
+        "Al functional testing di sistema, perché osserva i percorsi end-to-end eseguiti dai clienti",
+        "Al performance e load testing, perché valuta velocità di risposta e scalabilità sotto carico",
+        "Al beta testing distribuito, perché misura l'interoperabilità del servizio con sistemi esterni",
+        "Al security testing operativo, perché verifica la resistenza del servizio a picchi anomali di traffico"
+      ],
+      "answer": 1,
+      "explanation": "Il performance e load testing controlla che il sistema risponda rapidamente, regga carichi diversi e scali al crescere del carico. Il functional testing verifica invece la correttezza funzionale per scoprire bug.",
+      "scene": 1
+    },
+    {
+      "id": "q04",
+      "topic": "che-cose-il-testing",
+      "difficulty": 3,
+      "stem": "Una suite completa di test automatici supera il 100% delle verifiche pianificate senza alcun fallimento. Che cosa è lecito concludere secondo il principio di Edsger W. Dijkstra?",
+      "options": [
+        "Il programma è formalmente verificato e privo di difetti funzionali su tutto il dominio di ingresso",
+        "I test dimostrano l'assenza di bug nei moduli eseguiti, lasciando scoperti eventuali guasti dell'hardware",
+        "La copertura totale della suite equivale a una dimostrazione matematica di correttezza sui casi d'uso",
+        "Il programma funziona sugli input provati, ma nulla garantisce l'assenza di bug su input non testati"
+      ],
+      "answer": 3,
+      "explanation": "Secondo Dijkstra il testing può mostrare la presenza di bug, mai la loro assenza: prova solo gli input scelti. Solo la verifica formale dimostra la correttezza per ogni possibile input, come un teorema.",
+      "scene": 1
+    },
+    {
+      "id": "q05",
+      "topic": "functional-testing-fasi",
+      "difficulty": 1,
+      "stem": "Nel modello a fasi del functional testing descritto negli appunti, quale sequenza di attività si ripete a ogni nuova versione del software?",
+      "options": [
+        "Feature testing, unit testing, release testing e infine system testing prima del rilascio finale",
+        "Unit testing, feature testing, system testing e infine release testing prima di ricominciare",
+        "Unit testing, system testing, feature testing e infine alpha testing per validare le modifiche",
+        "Release testing, unit testing, system testing e infine feature testing sulle nuove user story"
+      ],
+      "answer": 1,
+      "explanation": "Il ciclo del functional testing procede in ordine crescente di scala: unit testing, feature testing, system testing e release testing, per poi ripartire con le modifiche successive. La prima opzione inverte le prime due fasi.",
+      "scene": 2
+    },
+    {
+      "id": "q06",
+      "topic": "functional-testing-fasi",
+      "difficulty": 2,
+      "stem": "Quale pratica rispetta le regole generali del functional testing per rendere più agevole il ciclo di sviluppo?",
+      "options": [
+        "Rimandare la scrittura dei test al completamento di tutte le feature per evitare riscritture frequenti",
+        "Collaudare manualmente i percorsi principali dell'utente, tralasciando i rami di codice secondari",
+        "Avviare il testing il giorno stesso in cui si inizia a scrivere codice, puntando a eseguire tutto il codice",
+        "Limitare l'esecuzione della suite automatica alla fase finale di rilascio per non rallentare lo sviluppo"
+      ],
+      "answer": 2,
+      "explanation": "Il functional testing inizia il giorno in cui si inizia a scrivere il codice, usa un ampio insieme di test per eseguire tutto il codice almeno una volta e sfrutta l'automazione per semplificare il ciclo sviluppo-test.",
+      "scene": 2
+    },
+    {
+      "id": "q07",
+      "topic": "unit-testing",
+      "difficulty": 1,
+      "stem": "Su quale assunzione si fonda il principio dello unit testing applicato a una funzione o a un metodo?",
+      "options": [
+        "Se un'unità risponde come previsto su alcuni input con caratteristiche comuni, si comporterà così sull'intero insieme analogo",
+        "Se un'unità supera tutti i controlli in isolamento, non manifesterà difetti nemmeno quando interagisce con altri moduli del sistema",
+        "Se un'unità passa almeno un caso di prova casuale sui rami condizionali, il comportamento è garantito su tutto il dominio",
+        "Se un'unità fallisce su un singolo valore di ingresso, la causa risiede nella configurazione dell'ambiente piuttosto che nel codice"
+      ],
+      "answer": 0,
+      "explanation": "Il principio dello unit testing estende per analogia il comportamento corretto osservato su un campione rappresentativo all'intero insieme di input con le stesse caratteristiche. La seconda opzione è falsa perché le interazioni possono far emergere nuovi bug.",
+      "scene": 2
+    },
+    {
+      "id": "q08",
+      "topic": "unit-testing",
+      "difficulty": 3,
+      "stem": "Una funzione deve accettare gli interi da 1 a 99 inclusi, ma il programmatore ha scritto per errore <code>x &lt; 99</code> al posto di <code>x &lt;= 99</code>. Quale scelta di test scopre con certezza questo difetto?",
+      "options": [
+        "I tre valori rappresentativi \\(-5\\), \\(45\\) e \\(150\\), uno per ciascuna partizione di equivalenza",
+        "La coppia di estremi inferiori \\(0\\) e \\(1\\) combinata con un valore centrale come \\(50\\)",
+        "Una selezione di valori interni alla partizione valida, ad esempio \\(\\{1, 5, 17, 45\\}\\)",
+        "I valori ai confini delle partizioni, in particolare la verifica esplicita dell'input \\(99\\)"
+      ],
+      "answer": 3,
+      "explanation": "Gli errori ai confini sfuggono ai valori interni alle partizioni (come -5, 45, 150): solo testando i confini delle partizioni di equivalenza (0, 1, 99, 100) si scopre che 99 viene erroneamente rifiutato.",
+      "scene": 2
+    },
+    {
+      "id": "q09",
+      "topic": "unit-testing",
+      "difficulty": 3,
+      "stem": "Un modulo applica una catena di filtri e trasformazioni a una lista di ordini. Applicando le linee guida dello unit testing su sequenze e liste, quali verifiche occorre includere?",
+      "options": [
+        "Inviare liste molto estese per saturare tutti i buffer e ripetere esattamente la stessa chiamata due volte",
+        "Passare valori numerici prossimi all'overflow e forzare tutti i possibili messaggi di errore di validazione",
+        "Provare liste di un solo elemento, la lista vuota e controllare la coerenza dei conteggi dopo ogni passo",
+        "Sostituire la lista reale con un mock object e verificare l'interazione della funzione con il database"
+      ],
+      "answer": 2,
+      "explanation": "Le linee guida prescrivono di provare la sequenza vuota (Don't forget null and zero), sequenze di un solo elemento (One is different) e mantenere coerenti i conteggi nelle trasformazioni (Keep count). Buffer e overflow riguardano input e calcoli numerici.",
+      "scene": 2
+    },
+    {
+      "id": "q10",
+      "topic": "unit-testing",
+      "difficulty": 2,
+      "stem": "Quale coppia associa correttamente una linea guida dello unit testing al tipo di input che prescrive?",
+      "options": [
+        "<i>Repeat yourself</i>: fornire input numerici estremi per provocare overflow o underflow nei calcoli",
+        "<i>Force errors</i>: scegliere input che facciano produrre al sistema tutti i messaggi d'errore previsti",
+        "<i>Fill buffers</i>: provare sequenze di lunghezza unitaria e puntatori nulli in fase di elaborazione",
+        "<i>Don't forget null and zero</i>: ripetere più volte la medesima sequenza di input per verificarne lo stato"
+      ],
+      "answer": 1,
+      "explanation": "Force errors richiede input che forzino il sistema a produrre tutti i messaggi d'errore e output non validi. Le altre opzioni scambiano i nomi delle linee guida con spiegazioni appartenenti a regole diverse.",
+      "scene": 2
+    },
+    {
+      "id": "q11",
+      "topic": "unit-testing",
+      "difficulty": 3,
+      "stem": "Ogni funzione di un modulo di pagamento ha superato i relativi unit test in isolamento. Perché il team deve comunque eseguire ulteriori verifiche prima del system testing?",
+      "options": [
+        "Perché gli unit test verificano le prestazioni sotto carico ma trascurano i casi ai confini numerici",
+        "Perché i test in isolamento non possono usare mock object per simulare i parametri passati alle funzioni",
+        "Perché lo unit testing controlla le interfacce grafiche ma ignora le chiamate tra le API interne",
+        "Perché le interazioni tra unità scritte da autori diversi possono svelare bug ignoti ai test isolati"
+      ],
+      "answer": 3,
+      "explanation": "Buoni unit test riducono ma non eliminano il bisogno di feature test: gli interaction test tra unità (spesso scritte da sviluppatori diversi) fanno emergere difetti che il test in isolamento non aveva scoperto.",
+      "scene": 3
+    },
+    {
+      "id": "q12",
+      "topic": "feature-testing",
+      "difficulty": 1,
+      "stem": "Quali due obiettivi deve dimostrare il collaudo di una feature di prodotto?",
+      "options": [
+        "Che il codice rispetti le regole di stile del linguaggio e che gli unit test coprano tutte le righe",
+        "Che la funzionalità sia realizzata come previsto e che soddisfi i bisogni reali degli utenti",
+        "Che l'ambiente di produzione sia configurato correttamente e che il rilascio avvenga senza errori",
+        "Che i tempi di risposta restino bassi sotto carico e che le chiavi di cifratura siano protette"
+      ],
+      "answer": 1,
+      "explanation": "Il feature testing dimostra che la funzionalità è implementata come previsto e risponde ai bisogni reali degli utenti. Stile, rilascio e sicurezza/prestazioni appartengono rispettivamente a review, release e altri tipi di test.",
+      "scene": 3
+    },
+    {
+      "id": "q13",
+      "topic": "feature-testing",
+      "difficulty": 2,
+      "stem": "Qual è la distinzione corretta tra <i>interaction test</i> e <i>usefulness test</i> nell'ambito del feature testing?",
+      "options": [
+        "I primi collaudano le interazioni tra più unità di programma, mentre i secondi verificano ciò che gli utenti vogliono con l'aiuto del product manager",
+        "I primi valutano l'usabilità dell'interfaccia tramite utenti beta esterni, mentre i secondi controllano la compatibilità dei parametri di rilascio",
+        "I primi sono scritti prima del codice secondo le regole del TDD, mentre i secondi vengono eseguiti dopo il completamento del system testing",
+        "I primi misurano le prestazioni delle API sotto carico crescente, mentre i secondi verificano la coerenza dei dati scambiati con il database"
+      ],
+      "answer": 0,
+      "explanation": "Gli interaction test verificano la cooperazione tra unità di una feature (rivelando eventuali bug residui), mentre gli usefulness test verificano l'utilità effettiva per l'utente coinvolgendo il product manager.",
+      "scene": 3
+    },
+    {
+      "id": "q14",
+      "topic": "feature-testing",
+      "difficulty": 3,
+      "stem": "Dalla user story «voglio sapere quali informazioni saranno condivise con altre aziende e poter annullare la registrazione se non sono d'accordo», quale feature test se ne ricava direttamente?",
+      "options": [
+        "Mostrare l'elenco dei dati ceduti a terzi dopo la creazione del profilo, permettendo la revoca tramite supporto",
+        "Bloccare automaticamente l'accesso con Google se l'utente attiva almeno un consenso per le email promozionali",
+        "Mostrare i dati destinati a terzi insieme ai comandi di conferma o rinuncia, bloccando l'iscrizione se si rinuncia",
+        "Richiedere di reinserire le credenziali Google errate, nascondendo i dati ceduti ad altre aziende fino al login"
+      ],
+      "answer": 2,
+      "explanation": "La storia sulla condivisione delle informazioni si traduce nel test «Shared information», che verifica la visualizzazione preventiva dei dati condivisi e l'annullamento effettivo della registrazione se l'utente rinuncia. Le altre opzioni alterano il flusso o mescolano storie su login ed email.",
+      "scene": 3
+    },
+    {
+      "id": "q15",
+      "topic": "feature-testing",
+      "difficulty": 3,
+      "stem": "Una nuova funzione di esportazione supera tutti gli interaction test tecnici tra i moduli coinvolti, ma gli utenti la trovano inadeguata al loro flusso di lavoro. Chi andava coinvolto nella progettazione degli <i>usefulness test</i> e con quale scopo?",
+      "options": [
+        "Uno specialista esterno di penetration testing, per accertare che i file esportati non contengano dati sensibili",
+        "Un amministratore di database del chapter tecnico, per verificare la velocità delle query di esportazione",
+        "Gli sviluppatori delle singole unità coinvolte, per limitare il controllo alla correttezza delle API interne",
+        "Il product manager, per verificare che la feature realizzi ciò che gli utenti probabilmente desiderano"
+      ],
+      "answer": 3,
+      "explanation": "Il product manager dovrebbe partecipare alla progettazione degli usefulness test proprio per assicurare che la feature soddisfi ciò che gli utenti vogliono davvero, andando oltre la sola correttezza tecnica delle interazioni.",
+      "scene": 3
+    },
+    {
+      "id": "q16",
+      "topic": "system-e-release-testing",
+      "difficulty": 2,
+      "stem": "Quale tra i seguenti obiettivi NON rientra tra gli scopi del <i>system testing</i>?",
+      "options": [
+        "Scoprire interazioni inattese o indesiderate tra feature diverse del sistema",
+        "Decidere in produzione se il pacchetto finale è pronto per la distribuzione commerciale",
+        "Verificare che il sistema funzioni come previsto nei diversi ambienti in cui sarà usato",
+        "Collaudare attributi di qualità come reattività, throughput e sicurezza dell'insieme"
+      ],
+      "answer": 1,
+      "explanation": "Decidere se il sistema è abbastanza buono da essere rilasciato nell'ambiente operativo reale è lo scopo del release testing, non del system testing (che invece verifica interazioni tra feature, ambienti target e attributi di qualità).",
+      "scene": 3
+    },
+    {
+      "id": "q17",
+      "topic": "system-e-release-testing",
+      "difficulty": 3,
+      "stem": "Un team di QA deve progettare i test di sistema per verificare che le varie feature collaborino efficacemente nell'uso quotidiano. Quale strategia consigliano gli appunti?",
+      "options": [
+        "Usare scenari e user story per individuare i percorsi completi (<i>end-to-end</i>) nel prodotto",
+        "Scomporre le classi in metodi atomici e collaudarli uno alla volta sostituendo le dipendenze con mock object",
+        "Applicare rigorosamente il ciclo Red–Green–Refactor del TDD scrivendo mini-unit test per ciascun requisito",
+        "Distribuire subito una versione preliminare al pubblico tramite beta testing per raccogliere segnalazioni di bug"
+      ],
+      "answer": 0,
+      "explanation": "Nel system testing si consiglia di partire da scenari e user story per individuare i percorsi end-to-end degli utenti nell'intero sistema. I mock object in isolamento appartengono invece allo unit testing.",
+      "scene": 3
+    },
+    {
+      "id": "q18",
+      "topic": "system-e-release-testing",
+      "difficulty": 2,
+      "stem": "In che cosa il <i>release testing</i> si differenzia nettamente dalle fasi di unit, feature e system testing?",
+      "options": [
+        "Viene eseguito da sviluppatori esterni all'organizzazione utilizzando checklist specifiche per linguaggio",
+        "Si concentra sul collaudo delle singole unità isolate tramite partizioni di equivalenza e valori ai confini",
+        "Opera nell'ambiente operativo reale per decidere se il software è pronto al rilascio, e non per scovare bug",
+        "Richiede la riscrittura manuale dei test basati sull'interfaccia grafica prima della distribuzione"
+      ],
+      "answer": 2,
+      "explanation": "Il release testing si svolge nell'ambiente operativo reale invece che in un ambiente di test, e il suo scopo non è trovare bug bensì decidere se il sistema è abbastanza buono per essere rilasciato ai clienti.",
+      "scene": 3
+    },
+    {
+      "id": "q19",
+      "topic": "system-e-release-testing",
+      "difficulty": 3,
+      "stem": "Tutti i system test nell'ambiente di prova sono passati, eppure al momento del rilascio l'applicazione non si avvia dai clienti. Quale spiegazione giustifica la necessità del release testing?",
+      "options": [
+        "I system test verificano la sintassi del codice ma ignorano i percorsi end-to-end dell'utente",
+        "Il system testing controlla le funzioni isolate senza verificare l'integrazione delle feature",
+        "Durante il system testing non è consentito usare scenari utente né misurare la reattività complessiva",
+        "Impacchettare il codice, installare le librerie e configurare i parametri può generare errori"
+      ],
+      "answer": 3,
+      "explanation": "Preparare un rilascio comporta impacchettamento, installazione del software e delle librerie usate, e configurazione dei parametri: in ciascuno di questi passi possono nascere errori assenti nell'ambiente di test.",
+      "scene": 3
+    },
+    {
+      "id": "q20",
+      "topic": "test-automation",
+      "difficulty": 1,
+      "stem": "In quale ordine vanno organizzate le tre sezioni di un test automatico secondo la buona pratica illustrata negli appunti?",
+      "options": [
+        "Action (chiamata al metodo), Assert (verifica del risultato) e Arrange (pulizia dei dati di prova)",
+        "Assert (dichiarazione dell'oracolo), Arrange (preparazione dell'ambiente) e Action (chiamata finale)",
+        "Arrange (preparazione e mock object), Action (chiamata dell'unità) e Assert (verifica dell'atteso)",
+        "Arrange (configurazione del deploy), Assert (verifica delle librerie) e Action (avvio dell'interfaccia)"
+      ],
+      "answer": 2,
+      "explanation": "Lo schema Arrange–Action–Assert prepara prima parametri ed eventuali mock object (Arrange), chiama poi l'unità da collaudare (Action) e infine afferma la condizione attesa (Assert).",
+      "scene": 4
+    },
+    {
+      "id": "q21",
+      "topic": "test-automation",
+      "difficulty": 3,
+      "stem": "Si consideri il seguente test automatico in Python:<br><code>p = 0; r = 3; n = 31; result_should_be = 0</code><br><code>interest = interest_calculator(p, r, n)</code><br><code>self.assertEqual(result_should_be, interest)</code><br>Quale affermazione interpreta correttamente questo test?",
+      "options": [
+        "Verifica un caso di overflow numerico e la chiamata <code>assertEqual</code> appartiene alla fase di <i>Action</i>",
+        "Verifica che con capitale nullo l'interesse sia zero e applica la linea guida «don't forget null and zero»",
+        "Verifica che il buffer del tasso <code>r</code> non trabocchi e prepara un mock object nella fase di <i>Assert</i>",
+        "Verifica una sequenza di lunghezza unitaria e rientra nella linea guida «one is different» su liste numeriche"
+      ],
+      "answer": 1,
+      "explanation": "Con capitale p uguale a zero l'interesse atteso è zero qualunque siano tasso r e giorni n, applicando la linea guida «don't forget null and zero»; l'istruzione assertEqual corrisponde alla fase di Assert.",
+      "scene": 4
+    },
+    {
+      "id": "q22",
+      "topic": "test-automation",
+      "difficulty": 3,
+      "stem": "Durante la scrittura di uno unit test automatico, la funzione da verificare dipende da un servizio esterno non ancora disponibile. Come si gestisce la dipendenza nello schema Arrange–Action–Assert?",
+      "options": [
+        "Definire nella fase di <i>Arrange</i> dei <i>mock object</i> che sostituiscano le parti non collaudate",
+        "Inserire nella fase di <i>Action</i> uno stub persistente che simuli l'intero ambiente operativo di produzione",
+        "Spostare il controllo nella fase di <i>Assert</i> usando uno strumento automatico di registrazione e replay GUI",
+        "Convertire lo unit test in un penetration test manuale per evitare di introdurre dipendenze fittizie nel codice"
+      ],
+      "answer": 0,
+      "explanation": "Nella fase di Arrange si preparano il sistema, i parametri e, se servono, i mock object: oggetti finti che sostituiscono le componenti del sistema esterne all'unità sotto test.",
+      "scene": 4
+    },
+    {
+      "id": "q23",
+      "topic": "test-automation",
+      "difficulty": 2,
+      "stem": "Poiché anche il codice dei test automatici può contenere bug, quali due pratiche consigliano gli appunti per ridurre questo rischio?",
+      "options": [
+        "Eseguire i test direttamente in produzione e affidarne la scrittura a specialisti esterni al team di sviluppo",
+        "Eliminare gli unit test più semplici e sostituirli interamente con test registrati sull'interfaccia grafica",
+        "Scrivere asserzioni complesse con molte variabili e separare la review dei test da quella del codice sorgente",
+        "Mantenere i test il più semplici possibile e sottoporli a revisione insieme al codice che collaudano"
+      ],
+      "answer": 3,
+      "explanation": "Per ridurre il rischio di errori nei test stessi occorre scriverli nel modo più semplice possibile e rivederli insieme al codice che collaudano. Separare le due review o complicare le asserzioni aumenta il rischio di bug nascosti.",
+      "scene": 4
+    },
+    {
+      "id": "q24",
+      "topic": "test-automation",
+      "difficulty": 3,
+      "stem": "Un team ha costruito una suite composta per il 70% da test automatici basati su interfaccia grafica e per il 10% da unit test, ottenendo esecuzioni lente e fragili. Come andrebbe riequilibrata secondo la piramide dei test e perché?",
+      "options": [
+        "Portare al 70% i test di sistema con record e replay manuale, perché costano meno rispetto agli unit test isolati",
+        "Portare al 70% gli unit test, 20% i feature test (preferendo le API) e 10% i system test, riducendo i costi",
+        "Mantenere il 70% di test GUI ed eliminare i feature test via API, perché la grafica verifica le unità interne",
+        "Distribuire 50% unit test e 50% release test, perché buoni unit test eliminano del tutto il bisogno di feature test"
+      ],
+      "answer": 1,
+      "explanation": "La piramide prevede 70% unit test, 20% feature test (preferendo le API alla GUI costosa) e 10% system test: scendendo verso la base i test sono più facili da automatizzare e meno costosi, pur senza eliminare i livelli superiori.",
+      "scene": 4
+    },
+    {
+      "id": "q25",
+      "topic": "test-driven-development",
+      "difficulty": 1,
+      "stem": "Da quale pratica agile deriva il <i>test-driven development</i> (TDD) e qual è la sua regola fondamentale?",
+      "options": [
+        "Da Extreme Programming: scrivere prima il mini-unit test eseguibile e solo dopo il codice",
+        "Da Scrum: scrivere l'intera suite di system test al termine degli sprint di rilascio",
+        "Da DevOps: eseguire il release testing continuo prima di scrivere qualunque documentazione",
+        "Da Kanban: sostituire le code review manuali con l'esecuzione automatica di fuzzing"
+      ],
+      "answer": 0,
+      "explanation": "Il TDD è una pratica di Extreme Programming (XP) basata sulla regola: prima si scrive un piccolo test eseguibile (mini-unit test) per una parte della funzionalità, poi il codice per farlo passare.",
+      "scene": 5
+    },
+    {
+      "id": "q26",
+      "topic": "test-driven-development",
+      "difficulty": 2,
+      "stem": "Nel ciclo del TDD, dopo aver individuato una realizzazione parziale della funzionalità e scritto il relativo mini-unit test, quale passo viene subito eseguito?",
+      "options": [
+        "Si rifattorizza immediatamente l'architettura complessiva per eliminare eventuali duplicazioni future",
+        "Si implementa tutta la funzionalità completa prima di avviare per la prima volta la suite di test",
+        "Si scrive uno <i>stub</i> del codice, un abbozzo progettato per far fallire il nuovo test",
+        "Si esegue il test nell'ambiente operativo reale con dati di produzione per verificarne la scalabilità"
+      ],
+      "answer": 2,
+      "explanation": "Subito dopo aver scritto il mini-unit test, si scrive uno stub (abbozzo minimo del codice) e si esegue l'intera suite per verificare che il nuovo test fallisca prima di implementare la soluzione.",
+      "scene": 5
+    },
+    {
+      "id": "q27",
+      "topic": "test-driven-development",
+      "difficulty": 3,
+      "stem": "Durante il ciclo TDD lo sviluppatore ha scritto il codice per far passare il nuovo mini-unit test, ma eseguendo tutta la suite automatica un test fallisce. Che cosa impone il ciclo?",
+      "options": [
+        "Passare direttamente al refactoring del modulo completo ignorando il fallimento fino a fine funzionalità",
+        "Cancellare il test che fallisce perché riguarda una realizzazione parziale non ancora terminata",
+        "Tornare subito al passo iniziale e scegliere una funzionalità completamente diversa da implementare",
+        "Tornare a modificare il codice finché tutti i test automatici passano, prima di rifattorizzare"
+      ],
+      "answer": 3,
+      "explanation": "Nel ciclo del TDD, finché almeno un test fallisce si torna al passo di scrittura del codice; solo quando tutti i test automatici passano si può procedere al refactoring e poi alla parte successiva.",
+      "scene": 5
+    },
+    {
+      "id": "q28",
+      "topic": "test-driven-development",
+      "difficulty": 2,
+      "stem": "Quale tra i seguenti è un vantaggio riconosciuto del <i>test-driven development</i> rispetto allo sviluppo tradizionale?",
+      "options": [
+        "Elimina del tutto i limiti di comprensione delle specifiche da parte del team di sviluppo",
+        "Offre un approccio sistematico con test legati al codice e nessuna sezione non collaudata",
+        "Semplifica l'applicazione automatica del TDD soprattutto ai test di sistema basati su interfaccia grafica",
+        "Favorisce cambiamenti architetturali radicali perché i numerosi mini-test non vincolano la struttura"
+      ],
+      "answer": 1,
+      "explanation": "Tra i vantaggi del TDD ci sono approccio sistematico senza sezioni non collaudate, migliore comprensione del codice, debugging incrementale e codice spesso più semplice. Gli ultimi due distrattori invertono invece svantaggi reali del TDD.",
+      "scene": 5
+    },
+    {
+      "id": "q29",
+      "topic": "test-driven-development",
+      "difficulty": 2,
+      "stem": "Secondo la tabella dei pro e contro del TDD, quale affermazione NON rappresenta uno svantaggio di questa pratica?",
+      "options": [
+        "È difficile applicare il TDD in modo efficace al system testing dell'intera applicazione",
+        "Scoraggia cambiamenti radicali del programma e porta a concentrarsi sui test invece che sul problema",
+        "Rende il debugging più complesso perché manca un legame chiaro tra test e sezioni di codice",
+        "Spinge a pensare troppo ai dettagli di implementazione trascurando la struttura complessiva"
+      ],
+      "answer": 2,
+      "explanation": "Al contrario, il TDD rende il debugging più semplice e incrementale grazie al legame diretto tra mini-test e sezioni di codice. Le altre tre opzioni elencano svantaggi effettivi del TDD.",
+      "scene": 5
+    },
+    {
+      "id": "q30",
+      "topic": "security-testing",
+      "difficulty": 1,
+      "stem": "Quali sono i due obiettivi principali del <i>security testing</i>?",
+      "options": [
+        "Trovare vulnerabilità sfruttabili e fornire prove convincenti che il sistema sia sicuro",
+        "Dimostrare formalmente l'assenza di errori di sintassi e garantire la leggibilità del codice sorgente",
+        "Verificare la correttezza delle user story con il product manager e misurare il throughput sotto carico",
+        "Testare il pacchetto finale nell'ambiente reale e controllare che tutte le variabili abbiano nomi significativi"
+      ],
+      "answer": 0,
+      "explanation": "Il security testing mira a trovare vulnerabilità sfruttabili da un attaccante e a fornire prove convincenti di un livello adeguato di sicurezza. Le altre opzioni descrivono verifica formale, feature/performance testing e release testing/review.",
+      "scene": 6
+    },
+    {
+      "id": "q31",
+      "topic": "security-testing",
+      "difficulty": 2,
+      "stem": "Quale tra le seguenti affermazioni NON rientra tra i tre motivi per cui trovare vulnerabilità di sicurezza è più difficile che trovare normali bug?",
+      "options": [
+        "Bisogna verificare ciò che il software non deve fare, rendendo il numero di test potenzialmente infinito",
+        "I normali test funzionali verificano i requisiti attesi ma possono non rivelare le vulnerabilità",
+        "Lo stack software su cui si basa il prodotto (sistema operativo, librerie, database) può contenere falle",
+        "Il penetration testing esterno garantisce per natura l'assenza di vulnerabilità nello stack sottostante"
+      ],
+      "answer": 3,
+      "explanation": "Nessun test garantisce l'assenza totale di vulnerabilità, e il penetration testing verifica attacchi reali ma è costoso e specialistico. I primi tre punti sono invece i motivi esatti per cui scoprire vulnerabilità è più difficile.",
+      "scene": 6
+    },
+    {
+      "id": "q32",
+      "topic": "security-testing",
+      "difficulty": 3,
+      "stem": "Un'azienda ha un budget limitato e non può affidarsi continuamente a costosi penetration test esterni su ogni possibile vettore d'attacco. Quale strategia consigliano gli appunti?",
+      "options": [
+        "Affidarsi ai test funzionali automatici scritti in TDD, assumendo che proteggano anche il sistema operativo e le librerie",
+        "Adottare un approccio basato sul rischio: individuare i rischi principali e dimostrare con test mirati la protezione",
+        "Spostare tutte le verifiche di sicurezza nella fase di alpha testing chiedendo agli utenti se percepiscono rischi",
+        "Limitarsi a cifrare le tabelle del database tralasciando le verifiche manuali su file di configurazione e comportamenti"
+      ],
+      "answer": 1,
+      "explanation": "L'approccio basato sul rischio individua i principali rischi di sicurezza (es. SQL poisoning, cookie HTTP, accesso non autorizzato) e sviluppa test mirati, automatizzabili in parte e integrati da controlli manuali su file e comportamenti.",
+      "scene": 6
+    },
+    {
+      "id": "q33",
+      "topic": "security-testing",
+      "difficulty": 2,
+      "stem": "Secondo gli appunti, con quale mentalità bisogna condurre il <i>security testing</i> rispetto a un normale test funzionale?",
+      "options": [
+        "Seguire fedelmente i percorsi felici delle user story per confermare che le feature siano usabili",
+        "Limitarsi a verificare che gli input validi producano la risposta attesa nei tempi previsti dall'architettura",
+        "Pensare come un attaccante, provando di proposito l'azione errata e ripetendola più volte",
+        "Delegare la progettazione dei test al product manager affinché rappresentino i desideri dell'utente finale"
+      ],
+      "answer": 2,
+      "explanation": "Nel security testing occorre pensare come un attaccante anziché come un normale utente: tentare deliberatamente azioni scorrette e ripetere più volte le stesse operazioni per sfruttare eventuali falle.",
+      "scene": 6
+    },
+    {
+      "id": "q34",
+      "topic": "limiti-e-code-review",
+      "difficulty": 3,
+      "stem": "Un team ha frainteso un requisito del cliente, ha implementato la logica sbagliata e ha scritto una suite TDD che passa al 100%. Quale limite del testing emerge in questo scenario?",
+      "options": [
+        "Si collauda il codice su ciò che si è capito: il fraintendimento finisce nel codice e nei test",
+        "Il testing non può essere eseguito nell'ambiente operativo reale finché il codice non supera la code review",
+        "Il testing automatico rivela errori di stile e indentazione, tralasciando la logica funzionale",
+        "Il TDD impedisce di eseguire i test in isolamento costringendo il team a fare system testing manuale"
+      ],
+      "answer": 0,
+      "explanation": "Il primo limite del testing è che verifica il codice rispetto alla comprensione che ne hanno gli autori: un requisito frainteso finisce sia nel codice sia nei test. Anche con il TDD questo limite resta invariato.",
+      "scene": 7
+    },
+    {
+      "id": "q35",
+      "topic": "limiti-e-code-review",
+      "difficulty": 2,
+      "stem": "Quali aspetti di un programma restano fuori dalla portata del testing automatico e richiedono invece una <i>code review</i>?",
+      "options": [
+        "I valori ai confini delle partizioni numeriche e le sequenze di lunghezza nulla o unitaria",
+        "Le interazioni tra feature diverse lungo i percorsi end-to-end definiti dalle user story",
+        "La resistenza del servizio a carichi crescenti e il tempo medio di risposta alle richieste",
+        "Leggibilità, struttura ed evolvibilità del codice, oltre a errori di comprensione delle specifiche"
+      ],
+      "answer": 3,
+      "explanation": "Il testing non dice nulla su leggibilità, struttura ed evolvibilità del programma e non individua errori di comprensione delle specifiche (né garantisce copertura totale senza codice incompleto): per questo le code review completano il testing.",
+      "scene": 7
+    },
+    {
+      "id": "q36",
+      "topic": "limiti-e-code-review",
+      "difficulty": 1,
+      "stem": "Qual è la sequenza corretta delle quattro fasi di una <i>code review</i> e chi ne assume la responsabilità principale?",
+      "options": [
+        "Code checking (Programmer) → Review preparation (Reviewer) → Discussion (Manager) → Follow-up (Tester)",
+        "Review preparation (Programmer) → Code checking (Reviewer) → Review (entrambi) → Follow-up (Programmer)",
+        "Review preparation (Reviewer) → Discussion (Programmer) → Code checking (Reviewer) → Follow-up (DevOps)",
+        "Set up review (Tester) → Check code (Programmer) → Make changes (Reviewer) → Release testing (entrambi)"
+      ],
+      "answer": 1,
+      "explanation": "La code review procede in quattro fasi: Review preparation (Programmer prepara e distribuisce codice e test), Code checking (Reviewer controlla e scrive il report), Review (discussione tra entrambi) e Follow-up (Programmer prepara la to-do list e modifica il codice).",
+      "scene": 7
+    },
+    {
+      "id": "q37",
+      "topic": "limiti-e-code-review",
+      "difficulty": 3,
+      "stem": "Quante righe di codice dovrebbe riguardare una sessione efficace di code review e quale voce di checklist è specifica per Python anziché generale?",
+      "options": [
+        "50–100 righe; verificare che tutte le eccezioni siano gestite esplicitamente nel codice",
+        "800–1000 righe; verificare che variabili e funzioni abbiano nomi significativi e chiari",
+        "200–400 righe; verificare l'uso coerente dei tipi, dei parametri di default e l'indentazione",
+        "200–400 righe; verificare che siano stati considerati tutti gli errori sui dati con relativi test"
+      ],
+      "answer": 2,
+      "explanation": "Una sessione di review dovrebbe concentrarsi su 200–400 righe di codice. Parametri di default delle funzioni, coerenza dei tipi e livello di indentazione sono voci specifiche per Python, mentre errori sui dati, eccezioni e nomi significativi sono generali.",
+      "scene": 7
+    },
+    {
+      "id": "q38",
+      "topic": "limiti-e-code-review",
+      "difficulty": 2,
+      "stem": "Nell'organizzazione di Spotify descritta negli appunti, chi esegue di norma le code review per le <i>squad</i> e quale condizione è richiesta per il merge?",
+      "options": [
+        "I <i>chapter</i> (talvolta le <i>guild</i>), con l'approvazione necessaria di due «+1» al merge",
+        "Il product manager della squad insieme a un tester, con l'approvazione di un singolo «+1»",
+        "Un team centrale di QA esterno alle squad, dopo aver completato l'intero ciclo di release testing",
+        "I colleghi diretti della medesima squad, purché l'autore abbia già completato il penetration testing"
+      ],
+      "answer": 0,
+      "explanation": "A Spotify i chapter (riuniscono specialisti della stessa area tra le squad) e talvolta le guild (comunità trasversali di interesse) svolgono le code review per le squad, e servono due «+1» per effettuare il merge.",
+      "scene": 7
+    }
+  ]
+}

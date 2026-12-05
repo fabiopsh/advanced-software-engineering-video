@@ -9,7 +9,9 @@
     "verify": "node videolezioni/scripts/verify_sync.mjs",
     "verify:verbose": "node videolezioni/scripts/verify_sync.mjs --verbose",
     "verify:browser": "node videolezioni/scripts/verify_browser.mjs",
-    "verify:all": "npm run verify && npm run verify:browser"
+    "verify:quiz": "node videolezioni/scripts/verify_quiz.mjs",
+    "quiz:sync": "node videolezioni/scripts/verify_quiz.mjs --sync-manifest",
+    "verify:all": "npm run verify && npm run verify:quiz && npm run verify:browser"
   },
   "dependencies": {
     "katex": "^0.16.11",

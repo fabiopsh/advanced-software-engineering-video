@@ -1,0 +1,670 @@
+{
+  "lesson_id": "10-kubernetes",
+  "chapter": 10,
+  "title": "Kubernetes",
+  "version": 1,
+  "topics": [
+    {
+      "id": "container-orchestration",
+      "title": "Orchestrazione di container e Kubernetes",
+      "scene": 1
+    },
+    {
+      "id": "desired-state",
+      "title": "Desired state management",
+      "scene": 1
+    },
+    {
+      "id": "declarativeness",
+      "title": "Declarativeness, specification e status",
+      "scene": 2
+    },
+    {
+      "id": "distribution-decoupling",
+      "title": "Distribution e Decoupling",
+      "scene": 2
+    },
+    {
+      "id": "immutable-infrastructure",
+      "title": "Immutable infrastructure e rollback",
+      "scene": 2
+    },
+    {
+      "id": "manifest-pod",
+      "title": "Manifest e struttura del Pod",
+      "scene": 3
+    },
+    {
+      "id": "deployment",
+      "title": "Deployment, repliche e selector",
+      "scene": 4
+    },
+    {
+      "id": "service",
+      "title": "Service, endpoint stabili e label",
+      "scene": 5
+    },
+    {
+      "id": "ingress-other-objects",
+      "title": "Ingress e altri oggetti di Kubernetes",
+      "scene": 6
+    },
+    {
+      "id": "master-node",
+      "title": "Control plane e componenti del master node",
+      "scene": 7
+    },
+    {
+      "id": "worker-node",
+      "title": "Worker node: kubelet e kube-proxy",
+      "scene": 7
+    },
+    {
+      "id": "when-not-k8s-swarm",
+      "title": "Limiti di Kubernetes e confronto con Docker Swarm",
+      "scene": 8
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "container-orchestration",
+      "difficulty": 1,
+      "stem": "Nell'analogia dell'orchestra usata per descrivere l'orchestrazione dei container, che ruolo svolge l'architetto del sistema rispetto alla piattaforma di gestione?",
+      "options": [
+        "Definisce quali container eseguire e delega l'attuazione della configurazione",
+        "Monitora ogni nodo fisico intervenendo a mano quando un processo si arresta",
+        "Assegna ciascun container a uno specifico worker con comandi diretti in shell",
+        "Configura gli indirizzi IP statici dei Pod prima di avviare i microservizi"
+      ],
+      "answer": 0,
+      "explanation": "L'architetto definisce i container desiderati e cede il controllo alla piattaforma di orchestrazione, che realizza e mantiene tale configurazione. L'assegnazione ai nodi e il ripristino dai guasti spettano all'orchestratore.",
+      "scene": 1
+    },
+    {
+      "id": "q02",
+      "topic": "container-orchestration",
+      "difficulty": 2,
+      "stem": "Quando si passa da singoli container portabili a un ambiente di produzione distribuito su più macchine, quale problema risolve direttamente lo scheduling dell'orchestratore?",
+      "options": [
+        "La compilazione di immagini diverse per ogni architettura hardware presente nel data center",
+        "La decisione su quale macchina del cluster convenga avviare ciascun carico di lavoro",
+        "La sincronizzazione manuale dei volumi locali tra sviluppatori prima del push nel registry",
+        "La conversione automatica di un'applicazione monolitica in microservizi indipendenti"
+      ],
+      "answer": 1,
+      "explanation": "Dato un insieme di workload e di macchine nel cluster, l'orchestratore valuta ogni container e sceglie la macchina ottimale su cui eseguirlo (scheduling). La portabilità delle immagini era già garantita dai container, mentre la scomposizione in microservizi è una scelta architetturale.",
+      "scene": 1
+    },
+    {
+      "id": "q03",
+      "topic": "container-orchestration",
+      "difficulty": 3,
+      "stem": "Un servizio eseguito su un cluster multi-macchina subisce l'arresto improvviso di un container mentre altri servizi continuano a inviare richieste. Come reagisce Kubernetes secondo il suo modello operativo?",
+      "options": [
+        "Congela l'intero cluster finché l'amministratore non riavvia il processo guasto sulla stessa macchina",
+        "Converte il container arrestato in una macchina virtuale completa per preservarne lo stato locale",
+        "Avvia un nuovo container sostitutivo e mantiene attivo il meccanismo di comunicazione tra servizi",
+        "Sposta tutte le applicazioni del cluster su un unico nodo per eliminare la rete distribuita"
+      ],
+      "answer": 2,
+      "explanation": "Kubernetes gestisce il ciclo di vita dei container avviandone di nuovi in sostituzione di quelli terminati in modo inatteso e garantendo la comunicazione tra applicazioni anche mentre i singoli container vengono creati e distrutti.",
+      "scene": 1
+    },
+    {
+      "id": "q04",
+      "topic": "desired-state",
+      "difficulty": 2,
+      "stem": "Nel modello di desired state management di Kubernetes, in che modo chi distribuisce un'applicazione comunica al sistema ciò che vuole ottenere?",
+      "options": [
+        "Eseguendo una sequenza ordinata di comandi imperativi direttamente sulla shell di ogni worker",
+        "Modificando i file del kernel Linux sui singoli host affinché aprano le porte richieste",
+        "Inviando tramite API uno script procedurale che gestisce manualmente ogni singola eccezione",
+        "Dichiarando in un file YAML quali Pod eseguire, con quali immagini e in quante repliche"
+      ],
+      "answer": 3,
+      "explanation": "Con il desired state management non si impartisce una sequenza di comandi ai nodi, ma si descrive in YAML lo stato desiderato (Pod, immagini, repliche) consegnandolo all'API del cluster. L'esecuzione imperativa sui singoli worker violerebbe l'approccio dichiarativo.",
+      "scene": 1
+    },
+    {
+      "id": "q05",
+      "topic": "desired-state",
+      "difficulty": 3,
+      "stem": "Un manifest <code>App1.yaml</code> richiede 3 copie del Pod 1 e 2 copie del Pod 2 distribuite su tre worker. Se uno dei worker si guasta facendo scendere il Pod 1 a 2 copie, che cosa accade?",
+      "options": [
+        "Kubernetes rileva la divergenza dallo stato desiderato e avvia le copie sui nodi attivi",
+        "Il sistema riduce il requisito nel manifest a 2 copie per adattarsi ai nodi attivi",
+        "I due worker superstiti arrestano i propri Pod in attesa che il terzo nodo torni operativo",
+        "Il controller-manager attende il ripristino del nodo guasto prima di creare nuove repliche"
+      ],
+      "answer": 0,
+      "explanation": "Quando la perdita di un worker riduce il numero di repliche rispetto a quanto richiesto nel manifest, Kubernetes rileva la divergenza e pianifica le copie mancanti sui worker ancora disponibili senza intervento manuale.",
+      "scene": 9
+    },
+    {
+      "id": "q06",
+      "topic": "declarativeness",
+      "difficulty": 1,
+      "stem": "Quale distinzione intercorre tra <code>specification</code> e <code>status</code> all'interno di un oggetto Kubernetes?",
+      "options": [
+        "La specification elenca i log di errore recenti, mentre lo status contiene il codice sorgente",
+        "La specification definisce lo stato desiderato; lo status riporta la condizione corrente",
+        "La specification definisce i permessi di rete esterni, mentre lo status salva le credenziali",
+        "La specification indica il nodo master, mentre lo status salva la versione YAML"
+      ],
+      "answer": 1,
+      "explanation": "Ogni oggetto Kubernetes separa ciò che l'utente vuole (<code>specification</code>) da ciò che il cluster sta effettivamente osservando in quel momento (<code>status</code>). Gli errori o i log applicativi non sono la definizione di <code>specification</code>.",
+      "scene": 2
+    },
+    {
+      "id": "q07",
+      "topic": "declarativeness",
+      "difficulty": 2,
+      "stem": "In che modo il meccanismo di polling continuo rende un cluster Kubernetes capace di autoripararsi (self-healing)?",
+      "options": [
+        "Sospendendo gli aggiornamenti del manifest fino al riavvio programmato dei nodi",
+        "Esportando lo stato dei container su disco ogni ora per consentire un ripristino manuale",
+        "Confrontando status osservato e specification per correggere ogni divergenza",
+        "Bloccando il traffico in ingresso appena un container supera la soglia minima di utilizzo CPU"
+      ],
+      "answer": 2,
+      "explanation": "Kubernetes interroga continuamente gli oggetti per verificare che lo <code>status</code> coincida con la <code>specification</code> e applica azioni correttive non appena rileva una discrepanza, realizzando così il comportamento self-healing.",
+      "scene": 2
+    },
+    {
+      "id": "q08",
+      "topic": "declarativeness",
+      "difficulty": 3,
+      "stem": "Durante il controllo periodico degli oggetti nel cluster, quale comportamento distingue un oggetto che non risponde da uno il cui status si è semplicemente allontanato dalla specification?",
+      "options": [
+        "Nel primo caso il nodo viene escluso per sempre, nel secondo si cancella l'intero manifest",
+        "In entrambi i casi Kubernetes attende l'intervento di un operatore prima di toccare i Pod",
+        "Nel primo caso si aggiorna la specification al ribasso, nel secondo si spegne il master node",
+        "Nel primo caso avvia una versione sostitutiva, nel secondo invia comandi di riallineamento"
+      ],
+      "answer": 3,
+      "explanation": "Secondo il principio di declarativeness, se un oggetto non risponde Kubernetes ne avvia una nuova versione sostitutiva; se invece risponde ma il suo <code>status</code> diverge dalla <code>specification</code>, impartisce i comandi necessari a riportarlo allo stato desiderato.",
+      "scene": 2
+    },
+    {
+      "id": "q09",
+      "topic": "distribution-decoupling",
+      "difficulty": 1,
+      "stem": "Che cosa garantisce il principio di Distribution in un cluster Kubernetes?",
+      "options": [
+        "Un'interfaccia unica per gestire il cluster senza parlare coi singoli nodi",
+        "La replica automatica di ogni database su tutte le macchine presenti nella rete locale",
+        "L'esecuzione obbligatoria di ogni container su almeno tre regioni geografiche distinte",
+        "La distribuzione del codice sorgente compilato a tutti i membri del team"
+      ],
+      "answer": 0,
+      "explanation": "Il principio di Distribution stabilisce che chi distribuisce i workload interagisce con una sola interfaccia unificata offerta da Kubernetes, lasciando alla piattaforma la comunicazione con i singoli nodi del cluster.",
+      "scene": 2
+    },
+    {
+      "id": "q10",
+      "topic": "distribution-decoupling",
+      "difficulty": 2,
+      "stem": "Perché il principio di Decoupling di Kubernetes si sposa naturalmente con un'architettura a microservizi?",
+      "options": [
+        "Perché impone di riunire tutti i moduli applicativi dentro un unico container condiviso",
+        "Perché favorisce container a singola responsabilità, scalabili e aggiornabili a parte",
+        "Perché vieta ai servizi di comunicare tra loro attraverso richieste di rete interne al cluster",
+        "Perché elimina la necessità di definire versioni o etichette nei manifest dei servizi"
+      ],
+      "answer": 1,
+      "explanation": "Progettare ogni container attorno a un unico compito (single concern) permette di ottenere servizi disaccoppiati che possono essere scalati e aggiornati in modo indipendente, proprio come nei microservizi.",
+      "scene": 2
+    },
+    {
+      "id": "q11",
+      "topic": "immutable-infrastructure",
+      "difficulty": 2,
+      "stem": "Un team scopre una vulnerabilità in una libreria dentro un container già avviato in produzione. Quale intervento rispetta il principio di immutable infrastructure?",
+      "options": [
+        "Collegarsi in shell al container attivo, aggiornare la libreria sul posto e riavviare il processo",
+        "Modificare direttamente i file binari dentro il volume temporaneo del worker node ospite",
+        "Creare una nuova immagine con la libreria corretta, distribuirla e terminare la vecchia versione",
+        "Disattivare i controlli dell'orchestratore sul Pod finché la patch manuale non viene applicata"
+      ],
+      "answer": 2,
+      "explanation": "In un'infrastruttura immutabile non si entra mai in un container per modificarlo sul posto: si costruisce una nuova immagine, si distribuisce la nuova versione e si termina quella precedente.",
+      "scene": 2
+    },
+    {
+      "id": "q12",
+      "topic": "immutable-infrastructure",
+      "difficulty": 2,
+      "stem": "Secondo le linee guida sull'immutable infrastructure, come devono differire gli ambienti di sviluppo, test e produzione rispetto all'immagine dei container?",
+      "options": [
+        "Ogni ambiente deve compilare un'immagine distinta con librerie ottimizzate per quello stadio",
+        "L'immagine cambia solo tra test e produzione, tenendo fissa quella di sviluppo",
+        "Le configurazioni di ambiente devono essere incorporate dentro l'immagine durante la build",
+        "Si usa la stessa immagine in tutte le fasi, variando solo file esterni montati"
+      ],
+      "answer": 3,
+      "explanation": "Durante tutto il ciclo di vita (sviluppo, test, produzione) si usa la medesima immagine immutabile, modificando esclusivamente configurazioni esterne all'immagine, ad esempio montando un file di configurazione.",
+      "scene": 2
+    },
+    {
+      "id": "q13",
+      "topic": "immutable-infrastructure",
+      "difficulty": 3,
+      "stem": "Dopo il rilascio di una nuova versione emergono errori gravi in produzione. Perché l'adozione di un'immutable infrastructure rende il rollback particolarmente rapido?",
+      "options": [
+        "Basta aggiornare la configurazione per puntare di nuovo all'immagine precedente",
+        "Kubernetes conserva automaticamente uno snapshot completo della RAM di ogni processo terminato",
+        "Il sistema annulla le singole patch eseguite in shell sul file system del container attivo",
+        "L'orchestratore riscrive il codice sorgente dell'immagine corrente recuperandolo dai log del nodo"
+      ],
+      "answer": 0,
+      "explanation": "Poiché i container sono effimeri e le immagini precedenti restano intatte senza modifiche sul posto, per tornare indietro è sufficiente aggiornare la configurazione affinché utilizzi l'immagine precedente.",
+      "scene": 2
+    },
+    {
+      "id": "q14",
+      "topic": "manifest-pod",
+      "difficulty": 1,
+      "stem": "In un manifest Kubernetes scritto in YAML o JSON, quale campo specifica che tipo di risorsa si sta creando (ad esempio un Pod oppure un Service)?",
+      "options": [
+        "<code>metadata</code>",
+        "<code>kind</code>",
+        "<code>apiVersion</code>",
+        "<code>spec</code>"
+      ],
+      "answer": 1,
+      "explanation": "Tra le quattro sezioni di un manifest, <code>kind</code> indica il tipo di oggetto da creare. <code>apiVersion</code> seleziona gruppo e versione dell'API, <code>metadata</code> identifica l'oggetto e <code>spec</code> ne dichiara lo stato desiderato.",
+      "scene": 3
+    },
+    {
+      "id": "q15",
+      "topic": "manifest-pod",
+      "difficulty": 2,
+      "stem": "Confrontando le quattro sezioni fondamentali di un manifest Kubernetes, quale coppia associa correttamente ciascuna sezione al proprio ruolo?",
+      "options": [
+        "<code>apiVersion</code> elenca i container del Pod; <code>kind</code> stabilisce il numero di repliche",
+        "<code>metadata</code> definisce le porte TCP esposte; <code>apiVersion</code> contiene i volumi condivisi",
+        "<code>metadata</code> identifica univocamente l'oggetto; <code>spec</code> dichiara lo stato atteso",
+        "<code>spec</code> indica la versione dell'API REST; <code>kind</code> assegna il nome univoco nel cluster"
+      ],
+      "answer": 2,
+      "explanation": "In ogni manifest <code>metadata</code> raccoglie i dati identificativi (come nome ed etichette), mentre <code>spec</code> dichiara la configurazione e lo stato desiderato dell'oggetto (immagini, repliche, porte, ecc.).",
+      "scene": 3
+    },
+    {
+      "id": "q16",
+      "topic": "manifest-pod",
+      "difficulty": 1,
+      "stem": "Che cos'è un <code>Pod</code> in Kubernetes e quali elementi condivide al proprio interno?",
+      "options": [
+        "È una macchina fisica del cluster che esegue esclusivamente un unico servizio di sistema",
+        "È un registro distribuito che memorizza le immagini Docker prima del loro avvio sui nodi",
+        "È un bilanciatore di carico esterno che distribuisce le richieste HTTP tra più data center",
+        "È l'unità di esecuzione composta da uno o più container con rete e volumi condivisi"
+      ],
+      "answer": 3,
+      "explanation": "Il Pod è l'unità eseguita da Kubernetes: racchiude uno o più container strettamente collegati che condividono lo stesso strato di rete (e quindi lo stesso indirizzo IP) e gli stessi volumi del filesystem.",
+      "scene": 3
+    },
+    {
+      "id": "q17",
+      "topic": "manifest-pod",
+      "difficulty": 3,
+      "stem": "Due container strettamente accoppiati vengono collocati dentro lo stesso Pod anziché in due Pod separati. Quale conseguenza architetturale deriva direttamente da questa scelta?",
+      "options": [
+        "Condividono lo stesso indirizzo IP e possono accedere ai medesimi volumi di filesystem",
+        "Ricevono due indirizzi IP distinti ma non possono comunicare sulla rete interna del cluster",
+        "Vengono pianificati dallo scheduler su due worker node differenti per tollerare i guasti",
+        "Possono essere scalati con un replica count diverso l'uno dall'altro dentro lo stesso Pod"
+      ],
+      "answer": 0,
+      "explanation": "Ogni Pod riceve un proprio indirizzo IP e volumi condivisi: i container nello stesso Pod condividono quell'IP e quei volumi, mentre container in Pod diversi hanno IP distinti e sono unità pianificabili separatamente.",
+      "scene": 3
+    },
+    {
+      "id": "q18",
+      "topic": "deployment",
+      "difficulty": 2,
+      "stem": "Quale relazione lega un oggetto <code>Deployment</code> ai <code>Pod</code> gestiti dal cluster?",
+      "options": [
+        "Il Deployment sostituisce il Pod impedendo che dentro ciascuna replica girino più container",
+        "Il Deployment unisce un template di Pod e un replica count per mantenere n copie",
+        "Il Pod contiene più oggetti Deployment per gestire diversi gruppi di API",
+        "Il Deployment funge da archivio chiave-valore per salvare i log generati da un singolo Pod"
+      ],
+      "answer": 1,
+      "explanation": "Un Deployment definisce un <code>template</code> per descrivere come è fatto un Pod e un <code>replica count</code> (<code>replicas</code>) che indica quante copie identiche il cluster deve mantenere sempre disponibili.",
+      "scene": 4
+    },
+    {
+      "id": "q19",
+      "topic": "deployment",
+      "difficulty": 3,
+      "stem": "Un Deployment è configurato con replica count pari a 10 e improvvisamente 3 dei suoi Pod si guastano. Come interviene il cluster Kubernetes?",
+      "options": [
+        "Termina i restanti 7 Pod per evitare risposte inconsistenti fino al ripristino manuale",
+        "Abbassa temporaneamente il replica count desiderato a 7 fino al riavvio dei nodi",
+        "Pianifica 3 nuovi Pod basati sul template su un'altra macchina per tornare a 10",
+        "Attende il riavvio hardware del nodo guasto mantenendo attive solo 7 repliche in memoria"
+      ],
+      "answer": 2,
+      "explanation": "Il cluster cerca sempre di mantenere disponibili tutte le 10 repliche dichiarate dal Deployment: rilevati i 3 Pod mancanti, pianifica 3 nuove copie su un'altra macchina disponibile del cluster.",
+      "scene": 4
+    },
+    {
+      "id": "q20",
+      "topic": "deployment",
+      "difficulty": 3,
+      "stem": "Nel manifest di un Deployment sono presenti sia <code>spec.selector.matchLabels</code> sia <code>spec.template.metadata.labels</code> con la coppia <code>app: ml-model</code>. Qual è il ruolo combinato di questi due blocchi?",
+      "options": [
+        "Il primo apre la porta TCP 80 esterna, il secondo assegna il nome al worker node",
+        "Il primo sceglie l'immagine Docker da scaricare, il secondo ne imposta la versione minima",
+        "Il primo definisce l'Ingress controller nginx, il secondo limita la memoria massima dei Pod",
+        "Il primo seleziona i Pod del Deployment, il secondo li etichetta alla creazione"
+      ],
+      "answer": 3,
+      "explanation": "<code>template.metadata.labels</code> assegna l'etichetta <code>app: ml-model</code> ai Pod creati dal template, mentre <code>selector.matchLabels</code> permette al Deployment di riconoscere quali Pod appartengono alla propria gestione.",
+      "scene": 4
+    },
+    {
+      "id": "q21",
+      "topic": "deployment",
+      "difficulty": 2,
+      "stem": "Osservando la sezione <code>containers</code> di un template di Deployment con <code>name: ml-rest-server</code>, <code>image: ml-serving:1.0</code> e <code>containerPort: 80</code>, che cosa si deduce sul Pod risultante?",
+      "options": [
+        "Ogni replica esegue il container ml-rest-server dall'immagine ml-serving:1.0 in ascolto sulla porta 80",
+        "L'intero Deployment esegue un solo container condiviso su tutti i worker senza alcuna replica",
+        "Il servizio viene automaticamente esposto al traffico Internet pubblico senza bisogno di altri oggetti",
+        "L'etichetta ml-serving:1.0 rappresenta il nome del cluster master che ospiterà l'applicazione"
+      ],
+      "answer": 0,
+      "explanation": "La lista <code>containers</code> nel template descrive i container eseguiti dentro ciascuna replica del Pod: in questo caso un solo container chiamato <code>ml-rest-server</code>, basato sull'immagine <code>ml-serving:1.0</code> e in ascolto sulla porta 80.",
+      "scene": 4
+    },
+    {
+      "id": "q22",
+      "topic": "service",
+      "difficulty": 2,
+      "stem": "Perché i client interni al cluster non dovrebbero collegarsi direttamente agli indirizzi IP dei singoli Pod di un Deployment?",
+      "options": [
+        "Perché i Pod non ricevono mai un proprio IP quando partono su un worker",
+        "Perché guasti e scaling sostituiscono i Pod assegnando ogni volta IP diversi",
+        "Perché la comunicazione diretta tra Pod su IP è bloccata dal protocollo HTTP interno di etcd",
+        "Perché tutti i Pod di un cluster condividono obbligatoriamente lo stesso identico indirizzo IP"
+      ],
+      "answer": 1,
+      "explanation": "Ogni Pod ottiene un IP univoco, ma l'insieme dei Pod di un Deployment varia nel tempo per guasti, aggiornamenti o scaling: i nuovi Pod ricevono nuovi IP, rendendo instabile qualsiasi riferimento diretto.",
+      "scene": 5
+    },
+    {
+      "id": "q23",
+      "topic": "service",
+      "difficulty": 3,
+      "stem": "Un Pod dietro un <code>Service</code> si guasta e il Deployment ne avvia subito uno sostitutivo con un nuovo IP. Come fa il Service a instradare correttamente il traffico verso il nuovo Pod senza riconfigurazioni manuali?",
+      "options": [
+        "Legge l'indirizzo MAC del worker node guasto e lo riassegna al nuovo container creato",
+        "Interroga il file YAML locale sulla macchina del client per conoscere il nuovo IP assegnato",
+        "Seleziona i Pod di destinazione tramite le label chiave-valore definite nei loro metadati",
+        "Inoltra tutte le richieste al controller-manager affinché le esegua sul master node"
+      ],
+      "answer": 2,
+      "explanation": "Il Service individua i Pod verso cui dirigere il traffico usando un <code>selector</code> basato sulle <code>label</code> nei metadati dei Pod: quando il nuovo Pod nasce con la stessa label (es. <code>app: ml-model</code>), inizia subito a ricevere traffico.",
+      "scene": 5
+    },
+    {
+      "id": "q24",
+      "topic": "service",
+      "difficulty": 3,
+      "stem": "Considerando un manifest Service con <code>spec.type: ClusterIP</code>, <code>selector: { app: ml-model }</code> e <code>port: 80</code> su TCP, quale comportamento descrive correttamente questo oggetto?",
+      "options": [
+        "Espone pubblicamente su Internet i Pod selezionati associandoli a un percorso HTTP esterno",
+        "Crea una copia di riserva dei Pod su ogni worker node attivo nel cluster",
+        "Impedisce ai container dello stesso cluster di raggiungere la porta 80 tramite rete interna",
+        "Offre un endpoint TCP stabile sulla porta 80 raggiungibile solo nel cluster"
+      ],
+      "answer": 3,
+      "explanation": "Il tipo <code>ClusterIP</code> rende il Service raggiungibile solo dall'interno del cluster attraverso un endpoint stabile che inoltra il traffico TCP sulla porta 80 ai Pod con label <code>app: ml-model</code>. Per il traffico esterno serve un Ingress.",
+      "scene": 5
+    },
+    {
+      "id": "q25",
+      "topic": "ingress-other-objects",
+      "difficulty": 2,
+      "stem": "Qual è la differenza principale tra un oggetto <code>Service</code> (di tipo ClusterIP) e un oggetto <code>Ingress</code> in Kubernetes?",
+      "options": [
+        "Il Service espone un endpoint stabile solo nel cluster, mentre l'Ingress apre Service scelti all'esterno",
+        "Il Service gestisce le repliche dei Pod guasti, mentre l'Ingress salva lo stato in etcd",
+        "Il Service è dedicato al traffico HTTP pubblico, mentre l'Ingress collega i container sullo stesso Pod",
+        "Il Service memorizza le password cifrate, mentre l'Ingress sostituisce il kubelet sui worker"
+      ],
+      "answer": 0,
+      "explanation": "Un Service di default offre un endpoint stabile accessibile solo al traffico interno del cluster; un Ingress invece consente di selezionare quali Service rendere raggiungibili dal traffico esterno, agendo come API gateway.",
+      "scene": 6
+    },
+    {
+      "id": "q26",
+      "topic": "ingress-other-objects",
+      "difficulty": 3,
+      "stem": "Un'applicazione ha due microservizi interni dietro due Service distinti, <code>auth-svc</code> e <code>ui-svc</code>, che devono parlarsi tra loro. Solo <code>ui-svc</code> deve essere raggiungibile dall'esterno. Quale configurazione realizza questo requisito?",
+      "options": [
+        "Eliminare il Service di <code>auth-svc</code> e unire entrambi i Deployment in un solo manifest YAML",
+        "Creare un Ingress che instrada il traffico esterno solo verso <code>ui-svc</code> lasciando privato <code>auth-svc</code>",
+        "Esporre entrambi i Service nell'Ingress disattivando però il kube-proxy sul nodo di <code>auth-svc</code>",
+        "Configurare i Pod di <code>ui-svc</code> senza etichette così che il traffico esterno li raggiunga direttamente"
+      ],
+      "answer": 1,
+      "explanation": "Dentro il cluster i due Service comunicano tra loro internamente, mentre l'Ingress sceglie quali Service esporre all'esterno: puntando l'Ingress solo su <code>ui-svc</code>, <code>auth-svc</code> resta accessibile unicamente dall'interno.",
+      "scene": 9
+    },
+    {
+      "id": "q27",
+      "topic": "ingress-other-objects",
+      "difficulty": 3,
+      "stem": "In un manifest Ingress compaiono <code>annotations</code> (con riferimento a <code>nginx</code>), un percorso HTTP <code>/app</code> e un blocco <code>backend</code> con <code>serviceName: user-interface-svc</code> e <code>servicePort: 80</code>. Che cosa rappresenta il campo <code>annotations</code>?",
+      "options": [
+        "L'elenco delle immagini Docker che i worker devono scaricare prima di avviare il servizio",
+        "Le credenziali dell'amministratore autorizzato a modificare la specification su etcd",
+        "Le opzioni di configurazione destinate all'Ingress controller che implementa l'Ingress",
+        "I nomi dei worker node fisici su cui è vietato pianificare le repliche del Deployment"
+      ],
+      "answer": 2,
+      "explanation": "Le <code>annotations</code> nel manifest dell'Ingress forniscono parametri di configurazione all'Ingress controller (nel caso specifico nginx) che realizza concretamente le regole di instradamento verso il backend indicato.",
+      "scene": 6
+    },
+    {
+      "id": "q28",
+      "topic": "ingress-other-objects",
+      "difficulty": 1,
+      "stem": "Oltre a Pod, Deployment, Service e Ingress, il capitolo elenca altri oggetti di Kubernetes. Quale dei seguenti NON appartiene a questa categoria ma è invece un componente del control plane?",
+      "options": [
+        "<code>Job</code>",
+        "<code>Secret</code>",
+        "<code>StatefulSet</code>",
+        "<code>Scheduler</code>"
+      ],
+      "answer": 3,
+      "explanation": "<code>Scheduler</code> è un componente del control plane sul master node che assegna gli oggetti ai nodi, non un oggetto applicativo dichiarato nei manifest come <code>Job</code>, <code>Volume</code>, <code>Secret</code>, <code>Namespace</code>, <code>ConfigMap</code>, <code>HorizontalPodAutoscaler</code> o <code>StatefulSet</code>.",
+      "scene": 6
+    },
+    {
+      "id": "q29",
+      "topic": "master-node",
+      "difficulty": 1,
+      "stem": "Che cosa è <code>etcd</code> nel master node di un cluster Kubernetes?",
+      "options": [
+        "Un archivio chiave-valore distribuito che memorizza stato e assegnazioni del cluster",
+        "Un server proxy sui worker node che instrada i pacchetti di rete tra container di nodi diversi",
+        "Un formato alternativo a YAML per scrivere le annotazioni degli Ingress controller",
+        "Un motore di build che compila nuove immagini container a ogni modifica del codice sorgente"
+      ],
+      "answer": 0,
+      "explanation": "<code>etcd</code> è un key-value store distribuito (replicato su più macchine) che memorizza l'intero stato del cluster: configurazione, specification e status degli oggetti, elenco dei nodi e assegnazioni dei Pod ai nodi.",
+      "scene": 7
+    },
+    {
+      "id": "q30",
+      "topic": "master-node",
+      "difficulty": 2,
+      "stem": "Secondo il modello di comunicazione del control plane, quali componenti possono leggere o scrivere direttamente dentro <code>etcd</code>?",
+      "options": [
+        "Sia l'API server sia lo scheduler per velocizzare l'assegnazione dei nuovi Pod",
+        "Unicamente l'API server, che funge da sola interfaccia verso i dati del cluster",
+        "Tutti i componenti del master node e i processi kubelet in esecuzione sui worker",
+        "Solo il controller-manager quando deve correggere uno scostamento dalla specification"
+      ],
+      "answer": 1,
+      "explanation": "Tutto passa dall'API server: nessun componente parla direttamente con un altro e soltanto l'API server accede a <code>etcd</code>. Utente, scheduler, controller-manager e kubelet interagiscono esclusivamente con l'API server.",
+      "scene": 7
+    },
+    {
+      "id": "q31",
+      "topic": "master-node",
+      "difficulty": 3,
+      "stem": "Qual è la sequenza corretta con cui lo <code>scheduler</code> assegna un nuovo Pod a un worker node?",
+      "options": [
+        "Legge da solo etcd, avvia il container sul worker e infine notifica l'utente finale",
+        "Contatta il kubelet di ogni worker, avvia il Pod e chiede conferma al controller-manager",
+        "Chiede all'API server gli oggetti non assegnati, sceglie i nodi e gli restituisce l'esito",
+        "Modifica il manifest YAML dell'utente e riavvia il servizio kube-proxy sull'intero cluster"
+      ],
+      "answer": 2,
+      "explanation": "Lo scheduler (1-2) chiede all'API server quali oggetti non sono assegnati e l'API server li legge da etcd; (3) decide su quali nodi eseguirli e risponde all'API server; (4) l'API server registra l'assegnazione in etcd.",
+      "scene": 7
+    },
+    {
+      "id": "q32",
+      "topic": "master-node",
+      "difficulty": 2,
+      "stem": "Quale differenza separa le responsabilità dello <code>scheduler</code> da quelle del <code>controller-manager</code> nel master node?",
+      "options": [
+        "Lo scheduler avvia i container sui worker, mentre il controller-manager gestisce la rete esterna",
+        "Lo scheduler valida la sintassi YAML iniziale, mentre il controller-manager memorizza le chiavi",
+        "Lo scheduler collega i container tra nodi diversi, mentre il controller-manager espone l'Ingress",
+        "Lo scheduler assegna gli oggetti ai nodi, mentre il controller-manager corregge le derive di stato"
+      ],
+      "answer": 3,
+      "explanation": "Lo scheduler stabilisce su quale macchina eseguire gli oggetti non ancora assegnati; il controller-manager invece osserva lo stato del cluster via API server e interviene quando lo stato reale differisce da quello desiderato.",
+      "scene": 7
+    },
+    {
+      "id": "q33",
+      "topic": "master-node",
+      "difficulty": 3,
+      "stem": "Un Deployment dichiara 5 repliche ma, osservando lo stato corrente tramite API server, risultano attivi solo 4 Pod. Quale componente del master node realizza il principio di declarativeness generando la richiesta di modifica?",
+      "options": [
+        "Il <code>controller-manager</code>, che rileva lo scostamento e agisce via API server",
+        "Il <code>kube-proxy</code>, che ridirige subito il traffico verso altri nodi",
+        "L'archivio <code>etcd</code>, che avvia direttamente un nuovo Pod appena scade il timeout",
+        "L'<code>Ingress</code>, che ridirige le richieste esterne creando repliche sul master node"
+      ],
+      "answer": 0,
+      "explanation": "Il <code>controller-manager</code> monitora costantemente lo stato del cluster attraverso l'API server e, se lo stato reale diverge da quello desiderato, invia modifiche tramite API server per riportare il sistema allo stato atteso.",
+      "scene": 7
+    },
+    {
+      "id": "q34",
+      "topic": "worker-node",
+      "difficulty": 1,
+      "stem": "Qual è il compito principale di <code>kube-proxy</code> su ciascun worker node del cluster?",
+      "options": [
+        "Salvare periodicamente una copia locale di etcd sulla memoria del singolo nodo",
+        "Permettere ai container di comunicare tra loro attraverso i diversi nodi del cluster",
+        "Scegliere su quale macchina fisica spostare i Pod quando un'immagine viene aggiornata",
+        "Validare la struttura sintattica dei manifest YAML consegnati dall'amministratore"
+      ],
+      "answer": 1,
+      "explanation": "Su ogni worker node, <code>kube-proxy</code> gestisce la connettività di rete che consente ai container di comunicare tra loro attraverso i diversi nodi del cluster.",
+      "scene": 7
+    },
+    {
+      "id": "q35",
+      "topic": "worker-node",
+      "difficulty": 2,
+      "stem": "Quale affermazione descrive accuratamente il lavoro svolto dal <code>kubelet</code> su un worker node già attivo nel cluster?",
+      "options": [
+        "Decide autonomamente quante repliche mantenere sull'intero cluster",
+        "Sostituisce l'API server quando il master node non è temporaneamente raggiungibile in rete",
+        "Chiede all'API server i Pod assegnati al nodo locale e provvede ad avviarli",
+        "Espone i Service al traffico Internet pubblico senza richiedere la creazione di un Ingress"
+      ],
+      "answer": 2,
+      "explanation": "Il <code>kubelet</code> agisce da agente del worker node: interroga l'API server per sapere quali workload gli sono stati assegnati e avvia i relativi Pod sulla macchina locale. Non decide né il replica count globale né lo scheduling.",
+      "scene": 7
+    },
+    {
+      "id": "q36",
+      "topic": "worker-node",
+      "difficulty": 3,
+      "stem": "Un amministratore aggiunge una nuova macchina worker al cluster Kubernetes. Come fa lo scheduler a sapere che può assegnarle nuovi Pod?",
+      "options": [
+        "Il processo kube-proxy invia un pacchetto broadcast al controller-manager per allocare subito i Pod",
+        "L'amministratore deve modificare a mano i manifest di ogni Deployment inserendo l'IP del nuovo nodo",
+        "L'archivio etcd scansiona periodicamente la sottorete aziendale cercando macchine con Docker attivo",
+        "Il kubelet sul nuovo nodo ne annuncia l'esistenza all'API server rendendolo visibile allo scheduler"
+      ],
+      "answer": 3,
+      "explanation": "Quando un worker entra nel cluster per la prima volta, il suo <code>kubelet</code> ne annuncia l'esistenza all'API server; da quel momento il nodo è registrato nello stato del cluster e lo scheduler può assegnargli Pod.",
+      "scene": 7
+    },
+    {
+      "id": "q37",
+      "topic": "when-not-k8s-swarm",
+      "difficulty": 2,
+      "stem": "Secondo le considerazioni finali del capitolo, in quale delle seguenti situazioni NON conviene adottare Kubernetes?",
+      "options": [
+        "Quando si gestisce un monolite stabile che non si intende scomporre e il calcolo è leggero",
+        "Quando un'applicazione complessa a microservizi richiede auto-scaling su un cluster medio-grande",
+        "Quando i servizi vengono modificati spesso ed è indispensabile garantire alta disponibilità",
+        "Quando più workload distribuiti su molte macchine richiedono alta tolleranza ai guasti"
+      ],
+      "answer": 0,
+      "explanation": "Kubernetes non conviene per carichi leggeri, su una sola macchina, senza esigenze di alta disponibilità, con poche modifiche previste o in presenza di un monolite che non si intende scomporre in microservizi.",
+      "scene": 8
+    },
+    {
+      "id": "q38",
+      "topic": "when-not-k8s-swarm",
+      "difficulty": 3,
+      "stem": "Una piccola azienda esegue un gestionale monolitico su un singolo server con carichi modesti, pochi rilasci annuali e può tollerare brevi fermi programmati. Quale scelta risulta più sensata secondo il capitolo?",
+      "options": [
+        "Adottare comunque Kubernetes per evitare qualsiasi futura scrittura di file YAML",
+        "Evitare Kubernetes perché complessità e costi operativi non sono giustificati dal contesto",
+        "Distribuire un master node dedicato e tre worker node per isolare il singolo monolite",
+        "Spezzare automaticamente il monolite usando un oggetto Ingress davanti a un Service ClusterIP"
+      ],
+      "answer": 1,
+      "explanation": "Tutte le caratteristiche descritte (singola macchina, calcolo leggero, tolleranza al downtime, poche modifiche, monolite non scomposto) rientrano esattamente nei casi in cui Kubernetes non conviene.",
+      "scene": 8
+    },
+    {
+      "id": "q39",
+      "topic": "when-not-k8s-swarm",
+      "difficulty": 2,
+      "stem": "Confrontando Docker Swarm e Kubernetes secondo quanto riportato nelle note, quale caratteristica distingue maggiormente Docker Swarm?",
+      "options": [
+        "Dispone di una comunità molto più ampia ed è sostenuto direttamente dalla CNCF",
+        "Offre auto-scaling avanzato e tolleranza ai guasti superiore sui cluster molto estesi",
+        "Risulta più semplice da installare e presenta una curva di apprendimento più dolce",
+        "Impone sempre l'uso di manifest JSON separati per Ingress, Pod e controller-manager"
+      ],
+      "answer": 2,
+      "explanation": "Docker Swarm si distingue per maggiore semplicità di installazione e una curva di apprendimento più dolce; al contrario, auto-scaling, maggiore tolleranza ai guasti, grande comunità e supporto CNCF caratterizzano Kubernetes.",
+      "scene": 8
+    },
+    {
+      "id": "q40",
+      "topic": "when-not-k8s-swarm",
+      "difficulty": 3,
+      "stem": "Due team scelgono il proprio orchestratore: il team A privilegia semplicità e sviluppo veloce su piccoli ambienti; il team B gestisce cluster medio-grandi con applicazioni complesse e alta tolleranza ai guasti. Quale abbinamento è coerente?",
+      "options": [
+        "Team A su Kubernetes per ridurre la curva iniziale; Team B su Docker Swarm per l'auto-scaling",
+        "Entrambi i team su Docker Swarm perché offre auto-scaling integrato e minore sforzo di setup",
+        "Entrambi i team su Kubernetes perché Docker Swarm non gestisce reti su più macchine fisiche",
+        "Team A su Docker Swarm per la rapidità d'uso; Team B su Kubernetes per scala e resilienza"
+      ],
+      "answer": 3,
+      "explanation": "Docker Swarm è preferito dove contano semplicità e sviluppo rapido, mentre Kubernetes è la scelta indicata per cluster medio-grandi con applicazioni complesse che richiedono auto-scaling e alta tolleranza ai guasti.",
+      "scene": 8
+    }
+  ]
+}

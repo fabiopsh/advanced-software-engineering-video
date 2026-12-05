@@ -1047,6 +1047,15 @@ def build_site(
             encoding="utf-8",
         )
 
+        # Quiz JSON (if present)
+        src_quiz = src_lesson_dir / "quiz.json"
+        if src_quiz.is_file():
+            quiz_data = json.loads(src_quiz.read_text(encoding="utf-8"))
+            (dst_lesson_dir / "quiz.json").write_text(
+                json.dumps(quiz_data, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
+
     if transcode_jobs:
         workers = min(8, max(2, os.cpu_count() or 4))
         print(f"Transcodifica {len(transcode_jobs)} file WAV -> MP3 ({bitrate}) con {workers} worker...")
@@ -1156,6 +1165,32 @@ def build_site(
     )
     (out_dir / "lesson.html").write_text(fallback_lesson_html, encoding="utf-8")
 
+    # Render quiz.html with clean-URL flag & course metadata
+    quiz_tpl_path = VIDEOLEZIONI_DIR / "quiz.html"
+    if quiz_tpl_path.is_file():
+        quiz_tpl = quiz_tpl_path.read_text(encoding="utf-8")
+        built_quiz_html = quiz_tpl.replace(
+            '<html lang="it" data-theme="studio">',
+            f'<html lang="{html.escape(course_lang, quote=True)}" data-theme="{html.escape(default_theme, quote=True)}" data-clean-urls="true">',
+            1,
+        ).replace(
+            "<title>Quiz — Lectio</title>",
+            f"<title>Quiz — {html.escape(course_title)}</title>\n"
+            + build_meta_tags(
+                title=f"Quiz — {course_title}",
+                description=f"Quiz di autoverifica a risposta multipla — {course_title}",
+                canonical_url=f"{base_url}quiz.html",
+                og_image_url=f"{base_url}og/home.png",
+                og_image_alt=f"Quiz — {course_title}",
+                og_type="website",
+                root_prefix="",
+                site_name=site_name,
+                locale=og_locale,
+            ),
+            1,
+        )
+        (out_dir / "quiz.html").write_text(built_quiz_html, encoding="utf-8")
+
     # Render per-chapter clean pages + per-chapter OG cards
     for lesson in ready_lessons:
         lid = lesson["id"]
@@ -1217,10 +1252,12 @@ def build_site(
         chap_html = (
             chap_html.replace('href="css/styles.css"', 'href="../css/styles.css"')
             .replace('href="css/themes.css"', 'href="../css/themes.css"')
+            .replace('href="css/quiz.css"', 'href="../css/quiz.css"')
             .replace('href="assets/favicon-fabio.png"', 'href="../assets/favicon-fabio.png"')
             .replace('href="assets/favicon-lia.png"', 'href="../assets/favicon-lia.png"')
             .replace('href="assets/apple-touch-icon.png"', 'href="../assets/apple-touch-icon.png"')
             .replace('href="index.html"', 'href="../"')
+            .replace('href="quiz.html"', 'href="../quiz.html"')
             .replace('src="js/player.js"', 'src="../js/player.js"')
             .replace(
                 '<span id="lesson-chap-tag" class="lesson-chap-tag">Cap. --</span>',

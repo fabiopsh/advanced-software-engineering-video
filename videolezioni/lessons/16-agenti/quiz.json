@@ -1,0 +1,560 @@
+{
+  "lesson_id": "16-agenti",
+  "chapter": 16,
+  "title": "Agenti AI e qualità del codice",
+  "version": 1,
+  "topics": [
+    {
+      "id": "quadro-e-ciclo-agente",
+      "title": "Quadro d'insieme e ciclo dell'agente AI",
+      "scene": 1
+    },
+    {
+      "id": "harness",
+      "title": "L'harness: tools, context e permissions",
+      "scene": 2
+    },
+    {
+      "id": "guardrail",
+      "title": "I tre tipi di guardrail",
+      "scene": 3
+    },
+    {
+      "id": "agents-md",
+      "title": "Il file AGENTS.md e i prompt riutilizzabili",
+      "scene": 4
+    },
+    {
+      "id": "linter-e-ruff",
+      "title": "Linter, analisi statica e Ruff",
+      "scene": 5
+    },
+    {
+      "id": "pre-commit",
+      "title": "pre-commit, hook falliti e trappole iniziali",
+      "scene": 6
+    },
+    {
+      "id": "ci-e-responsabilita",
+      "title": "Dai controlli locali alla CI e mappa delle responsabilità",
+      "scene": 7
+    },
+    {
+      "id": "ci-rossa-e-threat-model",
+      "title": "CI rossa, casi limite, unit vs end-to-end e threat model",
+      "scene": 8
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "quadro-e-ciclo-agente",
+      "difficulty": 1,
+      "stem": "Che cosa distingue un agente AI da un semplice chatbot nello sviluppo software?",
+      "options": [
+        "Genera snippet testuali più lunghi, ma non può leggere i file locali né eseguire suite di test.",
+        "Lavora verso un obiettivo pianificando passi, modificando file, lanciando comandi e leggendo esiti.",
+        "Sostituisce la revisione della pull request approvando in autonomia il merge al termine della build.",
+        "Esegue un'analisi statica completa del codice sorgente senza interagire con il terminale del progetto."
+      ],
+      "answer": 1,
+      "explanation": "A differenza di un chatbot che risponde in chat, un agente AI lavora verso un obiettivo in un ciclo continuo di pianificazione, azione, osservazione e iterazione. La revisione finale e l'approvazione restano invece sempre in carico alla persona.",
+      "scene": 1
+    },
+    {
+      "id": "q02",
+      "topic": "quadro-e-ciclo-agente",
+      "difficulty": 2,
+      "stem": "Nel ciclo plan-act-observe-iterate di un agente AI, quale ruolo svolgono le fasi centrali act e observe?",
+      "options": [
+        "Permettono al modello di riscrivere il proprio file AGENTS.md prima di chiedere conferme.",
+        "Servono alla persona per leggere il diff grafico dopo che la pipeline di CI è terminata.",
+        "Eseguono il merge automatico sul ramo principale e notificano l'esito alla pipeline remota.",
+        "Consentono all'harness di modificare file, lanciare comandi come linter o test e leggere gli esiti."
+      ],
+      "answer": 3,
+      "explanation": "Durante act e observe l'harness esegue operazioni reali sul progetto (modifiche ai file, linter, test) e restituisce i risultati al modello affinché possa correggere nella fase iterate. Non modificano da sole AGENTS.md né sostituiscono la revisione sulla pull request.",
+      "scene": 1
+    },
+    {
+      "id": "q03",
+      "topic": "quadro-e-ciclo-agente",
+      "difficulty": 2,
+      "stem": "Qual è la sequenza corretta dei cinque passi nel flusso di lavoro integrato con un agente AI?",
+      "options": [
+        "AGENTS.md -> persona e agente -> controlli locali pre-commit -> CI -> pull request umana.",
+        "Controlli locali pre-commit -> AGENTS.md -> persona e agente -> pull request umana -> CI.",
+        "Persona e agente -> pull request umana -> controlli locali pre-commit -> AGENTS.md -> CI.",
+        "AGENTS.md -> CI su macchina pulita -> persona e agente -> controlli locali pre-commit -> pull request."
+      ],
+      "answer": 0,
+      "explanation": "Prima le istruzioni in AGENTS.md guidano persona e agente durante la scrittura del codice; poi scattano i controlli locali al commit, seguiti dalla CI su macchina pulita e dalla revisione umana della pull request. Eseguire la CI prima della scrittura locale invertirebbe l'ordine di feedback.",
+      "scene": 1
+    },
+    {
+      "id": "q04",
+      "topic": "quadro-e-ciclo-agente",
+      "difficulty": 3,
+      "stem": "Uno sviluppatore usa un agente per implementare una modifica e nota che i test locali sono verdi; quale compito rimane comunque in capo alla persona?",
+      "options": [
+        "Ricalcolare manualmente le regole sintattiche del linter sui file toccati dal modello.",
+        "Disattivare gli hook locali prima del push per evitare duplicazioni con la pipeline remota.",
+        "Esaminare il diff, verificare il significato delle modifiche e approvare la pull request.",
+        "Eseguire tutti i comandi dell'agente in chat senza ricorrere all'harness del proprio editor."
+      ],
+      "answer": 2,
+      "explanation": "Il principio del capitolo è che l'AI genera, gli strumenti verificano e gli ingegneri decidono: la responsabilità di leggere il diff e giudicare se la modifica rispetti i requisiti resta umana. Disattivare gli hook o sostituire il linter non rientra tra i compiti corretti.",
+      "scene": 1
+    },
+    {
+      "id": "q05",
+      "topic": "harness",
+      "difficulty": 1,
+      "stem": "Quale affermazione descrive correttamente la relazione tra modello, harness e progetto?",
+      "options": [
+        "Il modello accede direttamente al repository Git, mentre l'harness si limita a formattare la risposta in chat.",
+        "Il progetto contiene l'harness, che genera il codice al posto del modello linguistico quando manca la rete.",
+        "Il modello ragiona e propone testo o codice, mentre l'harness esegue il ciclo agendo su file, terminale e Git.",
+        "Modello e harness coincidono nello stesso processo e non richiedono configurazione di strumenti o permessi."
+      ],
+      "answer": 2,
+      "explanation": "Il modello non tocca mai direttamente il progetto: propone azioni, mentre l'harness orchestra il ciclo attorno al modello e interagisce con file, terminale e Git entro i limiti impostati.",
+      "scene": 2
+    },
+    {
+      "id": "q06",
+      "topic": "harness",
+      "difficulty": 2,
+      "stem": "Che cosa controllano rispettivamente tools, context e permissions nell'architettura di un harness?",
+      "options": [
+        "Tools definisce le azioni disponibili, context raccoglie prompt e file letti, permissions regola le approvazioni.",
+        "Tools memorizza i commit storici, context gestisce i permessi sudo, permissions seleziona il modello linguistico.",
+        "Tools formatta i file Python, context esegue i test su GitHub Actions, permissions cifra il file delle chiavi.",
+        "Tools carica AGENTS.md, context sceglie i comandi del terminale, permissions limita la lunghezza delle righe."
+      ],
+      "answer": 0,
+      "explanation": "L'harness regola gli strumenti concessi all'agente (tools), il materiale fornito al modello (context: domanda, file letti, istruzioni) e ciò che richiede conferma dell'utente (permissions). Le altre opzioni scambiano o inventano responsabilità di Ruff o della CI.",
+      "scene": 2
+    },
+    {
+      "id": "q07",
+      "topic": "harness",
+      "difficulty": 2,
+      "stem": "Quale sequenza rappresenta ciò che esegue l'harness a ogni singola richiesta dell'utente?",
+      "options": [
+        "Chiama il modello, costruisce il contesto a posteriori, apre una PR e restituisce i log completi della CI.",
+        "Riceve il prompt, modifica subito i file su disco, avvia pre-commit e infine interpella il modello.",
+        "Esegue i test locali, legge gli errori, chiede conferma per modificare AGENTS.md e termina il ciclo.",
+        "Riceve prompt, costruisce contesto, chiama il modello, esegue i tool approvati e itera sugli esiti."
+      ],
+      "answer": 3,
+      "explanation": "L'algoritmo dell'harness parte dal prompt, assembla il contesto (istruzioni, file letti, elenco strumenti), interroga il modello, esegue le chiamate agli strumenti previa approvazione dove richiesto e restituisce gli esiti al modello fino al completamento.",
+      "scene": 2
+    },
+    {
+      "id": "q08",
+      "topic": "harness",
+      "difficulty": 3,
+      "stem": "Un team ottiene risultati molto diversi usando esattamente lo stesso modello AI in due ambienti differenti, ad esempio Copilot Agent in VS Code e Claude Code. Qual è la spiegazione corretta?",
+      "options": [
+        "Il modello cambia automaticamente i propri pesi interni quando rileva un sistema operativo diverso nel terminale.",
+        "I due harness forniscono strumenti, formati di istruzioni e permessi diversi attorno allo stesso modello.",
+        "Un ambiente usa pre-commit durante la generazione del testo, mentre l'altro blocca le chiamate Git locali.",
+        "I due strumenti leggono i commit remoti su GitHub ignorando i file di istruzioni nella radice locale."
+      ],
+      "answer": 1,
+      "explanation": "A parità di modello, cambiare harness significa cambiare gli strumenti esposti, i prompt di sistema, i file di istruzioni letti (come <code>.github/copilot-instructions.md</code> o <code>CLAUDE.md</code> oltre a <code>AGENTS.md</code>) e i permessi applicati.",
+      "scene": 2
+    },
+    {
+      "id": "q09",
+      "topic": "harness",
+      "difficulty": 3,
+      "stem": "Un agente continua a ignorare una regola scritta nel repository e non lancia il comando di test richiesto. Quali tre verifiche diagnostiche bisogna effettuare sull'harness?",
+      "options": [
+        "Controllare la velocità di Ruff, la versione di Docker Compose e il numero di righe di codice nel diff.",
+        "Verificare che la regola usi sintassi YAML, che GitHub Actions sia attivo e che i test siano tutti verdi.",
+        "Controllare la presenza di <code>--no-verify</code> nel commit, la lunghezza delle righe e i ruoli HTTP.",
+        "Verificare che il file sia nel contesto, lo strumento necessario disponibile e l'azione approvata."
+      ],
+      "answer": 3,
+      "explanation": "Se l'agente non segue una regola, le cause tipiche legate all'harness riguardano le sue tre leve: il file di istruzioni mancava dal contesto, l'agente non disponeva dello strumento richiesto oppure la chiamata attendeva l'approvazione dell'utente.",
+      "scene": 2
+    },
+    {
+      "id": "q10",
+      "topic": "guardrail",
+      "difficulty": 1,
+      "stem": "Come si suddividono i ruoli dei tre tipi di guardrail che controllano il lavoro di un agente?",
+      "options": [
+        "Le istruzioni guidano le scelte, l'harness limita strumenti e azioni, linter, test e CI verificano gli esiti.",
+        "Le istruzioni bloccano il commit, l'harness esegue la build remota, i linter definiscono i permessi utente.",
+        "I linter guidano le scelte architetturali, l'harness verifica i test unitari, le istruzioni approvano la PR.",
+        "L'harness guida il modello, la CI imposta i permessi dei file locali, le istruzioni garantiscono l'assenza di bug."
+      ],
+      "answer": 0,
+      "explanation": "La formula riassuntiva del capitolo è: le istruzioni (AGENTS.md) guidano, i limiti dell'harness (tools e approvazioni) limitano e i controlli automatici (linter, test, CI) verificano producendo prove pass/fail.",
+      "scene": 3
+    },
+    {
+      "id": "q11",
+      "topic": "guardrail",
+      "difficulty": 2,
+      "stem": "Quale differenza fondamentale distingue i limiti dell'harness dai controlli automatici (linter, test, CI)?",
+      "options": [
+        "I limiti dell'harness generano prove riproducibili su GitHub Actions, mentre i controlli automatici sono informali.",
+        "I limiti dell'harness valgono per il codice Python, mentre i controlli automatici riguardano i file Markdown.",
+        "L'harness restringe strumenti e chiede approvazioni in esecuzione; i controlli lanciano comandi con esito pass/fail.",
+        "L'harness impedisce al modello di leggere il prompt, mentre i controlli automatici riscrivono le regole di sicurezza."
+      ],
+      "answer": 2,
+      "explanation": "I limiti dell'harness dipendono dalle sue impostazioni e regolano in tempo reale quali strumenti ha l'agente e quali azioni richiedono conferma; i controlli automatici eseguono comandi espliciti e producono prove oggettive di riuscita o fallimento.",
+      "scene": 3
+    },
+    {
+      "id": "q12",
+      "topic": "guardrail",
+      "difficulty": 3,
+      "stem": "Un progetto inserisce in AGENTS.md il divieto di committare chiavi private e di violare lo stile Python, ma non configura né hook né CI. Qual è il rischio principale?",
+      "options": [
+        "L'harness rifiuterà di avviare il modello finché non verrà aggiunta la configurazione di GitHub Actions.",
+        "Le istruzioni possono essere fraintese o ignorate, lasciando il progetto privo di verifiche meccaniche.",
+        "Il repository non potrà eseguire i comandi Git locali perché <code>AGENTS.md</code> richiede l'uso di Ruff.",
+        "I controlli automatici eseguiranno le regole scritte in Markdown al posto dei test unitari in pytest."
+      ],
+      "answer": 1,
+      "explanation": "Come evidenzia la tabella dei guardrail, le istruzioni guidano l'agente ma possono essere fraintese o ignorate; senza limiti dell'harness e controlli automatici (pre-commit e CI) non esiste alcuna prova meccanica che le proprietà siano rispettate.",
+      "scene": 3
+    },
+    {
+      "id": "q13",
+      "topic": "agents-md",
+      "difficulty": 1,
+      "stem": "Che cos'è AGENTS.md e perché NON va considerato un controllo di qualità automatico?",
+      "options": [
+        "È uno script bash eseguito da GitHub Actions che fallisce se il codice contiene import inutilizzati.",
+        "È un hook di pre-commit locale che blocca la scrittura su disco quando il modello non supera i test.",
+        "È un file di configurazione per Ruff che sostituisce <code>pyproject.toml</code> nei progetti multi-servizio.",
+        "È un file Markdown nella radice del repo che offre contesto riutilizzabile, non una verifica automatica."
+      ],
+      "answer": 3,
+      "explanation": "AGENTS.md sta nella radice del repository e viene caricato dall'harness nel contesto per documentare regole, architettura e comandi; non esegue nulla da solo e non tutti gli harness lo leggono nello stesso modo.",
+      "scene": 4
+    },
+    {
+      "id": "q14",
+      "topic": "agents-md",
+      "difficulty": 2,
+      "stem": "Quali tre sezioni compongono la struttura consigliata di un file AGENTS.md?",
+      "options": [
+        "Plan, Act e Observe, corrispondenti alle prime tre fasi del ciclo decisionale dell'agente.",
+        "Context (tecnologie e struttura), Rules (vincoli) e Validate before finishing (comandi).",
+        "Tools (strumenti Python), Permissions (chiavi SSH) e CI (elenco dei job su GitHub Actions).",
+        "Requirements (dipendenze pip), Hooks (regole di formattazione) e Threat Model (elenco vulnerabilità)."
+      ],
+      "answer": 1,
+      "explanation": "La struttura di AGENTS.md comprende Context (cos'è il progetto e dove si trovano servizi, test e contratti), Rules (cosa non rompere e cosa chiedere prima di fare) e Validate before finishing (i comandi esatti di verifica).",
+      "scene": 4
+    },
+    {
+      "id": "q15",
+      "topic": "agents-md",
+      "difficulty": 3,
+      "stem": "Nella sezione <i>Validate before finishing</i> di AGENTS.md viene scritto un comando che funziona solo entrando manualmente in una sottocartella. Che problema si verifica?",
+      "options": [
+        "Se un comando non funziona dalla radice del repository, l'agente non lo eseguirà correttamente.",
+        "L'harness sposterà automaticamente il file AGENTS.md nella sottocartella ignorando la radice del repo.",
+        "Pre-commit disattiverà tutti gli hook locali al commit successivo segnalando una divergenza di versione.",
+        "Il modello riscriverà i percorsi dei servizi nel codice sorgente per adattarli al comando sbagliato."
+      ],
+      "answer": 0,
+      "explanation": "I comandi in Validate before finishing devono poter essere lanciati dalla radice del repository; il file va mantenuto breve, specifico e vero perché l'agente prende alla lettera ogni riga.",
+      "scene": 4
+    },
+    {
+      "id": "q16",
+      "topic": "agents-md",
+      "difficulty": 3,
+      "stem": "Osservando l'estratto di AGENTS.md per un'app a microservizi Python, quale comportamento è esplicitamente vietato all'agente?",
+      "options": [
+        "Ispezionare i file di testo nella cartella dei test prima di proporre un piano di modifica.",
+        "Eseguire <code>ruff format --check .</code> e <code>python -m pytest tests/unit -q</code> dalla radice.",
+        "Indebolire controlli (401/403, TLS), leggere segreti o saltare test per farli passare.",
+        "Mantenere invariati i contratti HTTP esistenti mentre si apportano piccole modifiche mirate."
+      ],
+      "answer": 2,
+      "explanation": "Le regole di AGENTS.md traducono le protezioni già presenti nell'applicazione in divieti chiari: non indebolire autenticazione, ruoli, validazione o TLS, non leggere o committare <code>secrets/</code> o <code>.env</code>, e non cancellare o indebolire test.",
+      "scene": 4
+    },
+    {
+      "id": "q17",
+      "topic": "agents-md",
+      "difficulty": 2,
+      "stem": "Prima che l'agente modifichi qualsiasi file per aggiungere una funzionalità complessa, quale dei tre prompt riutilizzabili conviene usare?",
+      "options": [
+        "Il prompt di implementazione di un passo, chiedendo di eseguire subito pytest e modificare il codice.",
+        "Il prompt di debug CI, incollando un log di errore fittizio per testare la reazione del modello.",
+        "Il prompt di riformattazione massiva, per riscrivere tutti i file Python secondo lo stile di Ruff.",
+        "Il prompt di pianificazione in sola lettura, chiedendo l'elenco di file, servizi e test da toccare."
+      ],
+      "answer": 3,
+      "explanation": "Il primo dei tre prompt riutilizzabili è la pianificazione in sola lettura ('non modificare ancora nessun file'): consente allo sviluppatore di leggere il piano e verificare file e servizi coinvolti prima di autorizzare le modifiche.",
+      "scene": 4
+    },
+    {
+      "id": "q18",
+      "topic": "linter-e-ruff",
+      "difficulty": 1,
+      "stem": "Che cosa fa un linter sul codice sorgente di un progetto?",
+      "options": [
+        "Esegue i test unitari in un contenitore isolato per verificare le risposte HTTP dei microservizi.",
+        "Cifra le chiavi private presenti nel repository prima che vengano inviate su GitHub.",
+        "Legge il codice senza eseguirlo segnalando probabili bug, codice inutilizzato e stile.",
+        "Genera automaticamente la documentazione OpenAPI confrontando i log di esecuzione dell'app."
+      ],
+      "answer": 2,
+      "explanation": "Un linter legge il codice staticamente, senza eseguirlo, e individua anomalie comuni come import non usati, probabili errori e violazioni di stile. L'esecuzione dei test spetta invece a strumenti come pytest o Bruno.",
+      "scene": 5
+    },
+    {
+      "id": "q19",
+      "topic": "linter-e-ruff",
+      "difficulty": 2,
+      "stem": "Quale distinzione coglie meglio la differenza tra un linter (es. Ruff, Flake8) e un'analisi statica più profonda (es. CodeQL, Semgrep, mypy)?",
+      "options": [
+        "Il linter lavora veloce per schemi su singoli file; l'analisi profonda traccia flussi e tipi tra più file.",
+        "Il linter esegue il codice a runtime in ambiente locale; l'analisi profonda controlla i file di configurazione.",
+        "Il linter cerca vulnerabilità nelle immagini Docker; l'analisi profonda formatta l'indentazione dei sorgenti.",
+        "Il linter gira nella pipeline GitHub Actions; l'analisi profonda è pensata per il salvataggio nell'editor."
+      ],
+      "answer": 0,
+      "explanation": "Pur avendo un confine sfumato, il linter analizza di solito un file alla volta per schemi ed è velocissimo (adatto a salvataggi e commit), mentre l'analisi più profonda cerca flussi di dati, errori di tipo e vulnerabilità tra funzioni e file diversi ed è più lenta.",
+      "scene": 5
+    },
+    {
+      "id": "q20",
+      "topic": "linter-e-ruff",
+      "difficulty": 2,
+      "stem": "Qual è la differenza operativa tra i comandi <code>ruff check</code> e <code>ruff format</code>?",
+      "options": [
+        "<code>ruff check</code> installa gli hook di Git, mentre <code>ruff format</code> esegue gli unit test in pytest.",
+        "<code>ruff check</code> individua problemi e bug (alcuni correggibili), mentre <code>ruff format</code> uniforma lo stile.",
+        "<code>ruff check</code> verifica le versioni in CI, mentre <code>ruff format</code> analizza le immagini dei container.",
+        "<code>ruff check</code> modifica i file senza opzioni, mentre <code>ruff format</code> stampa un elenco di avvisi."
+      ],
+      "answer": 1,
+      "explanation": "Ruff svolge due ruoli: <code>ruff check</code> fa linting trovando errori comuni e import inutilizzati (correggibili con <code>--fix</code> se supportato), mentre <code>ruff format</code> riscrive la formattazione in uno stile coerente.",
+      "scene": 5
+    },
+    {
+      "id": "q21",
+      "topic": "linter-e-ruff",
+      "difficulty": 3,
+      "stem": "Data la segnalazione <code>example.py:1:8: F401 [*] `os` imported but unused</code>, che cosa indica il marcatore <code>[*]</code>?",
+      "options": [
+        "Che la regola <code>F401</code> appartiene all'analisi di sicurezza profonda e blocca la build remota.",
+        "Che il modulo <code>os</code> è una dipendenza esterna mancante dal file <code>requirements-dev.txt</code>.",
+        "Che l'errore si ripete su tutte le righe del file dalla colonna 1 fino alla colonna 8.",
+        "Che la violazione segnalata può essere corretta automaticamente con l'opzione <code>--fix</code>."
+      ],
+      "answer": 3,
+      "explanation": "Nell'output di Ruff, <code>example.py:1:8</code> indica file, riga e colonna, <code>F401</code> è il codice della regola e <code>[*]</code> segnala che la violazione è auto-correggibile lanciando Ruff con <code>--fix</code>.",
+      "scene": 5
+    },
+    {
+      "id": "q22",
+      "topic": "linter-e-ruff",
+      "difficulty": 3,
+      "stem": "Perché inserire le impostazioni di Ruff (versione di Python, regole scelte e lunghezza massima delle righe) in <code>pyproject.toml</code> è vantaggioso nei progetti con agenti AI?",
+      "options": [
+        "Garantisce un'unica configurazione condivisa tra sviluppatori, agenti AI e pipeline di CI.",
+        "Consente all'agente AI di saltare i controlli di stile quando lavora in modalità lettura.",
+        "Permette a Ruff di eseguire automaticamente i test di integrazione Bruno dopo le modifiche.",
+        "Obbliga GitHub Actions a usare la stessa password di sviluppo configurata localmente."
+      ],
+      "answer": 0,
+      "explanation": "Centralizzare le regole di Ruff in <code>pyproject.toml</code> evita discrepanze tra chi sviluppa in locale, l'agente AI che verifica il proprio codice e i job automatici sulla CI.",
+      "scene": 5
+    },
+    {
+      "id": "q23",
+      "topic": "pre-commit",
+      "difficulty": 1,
+      "stem": "Quando entra in azione <code>pre-commit</code> e con quale scopo?",
+      "options": [
+        "Dopo il merge della pull request, per aggiornare il threat model del repository.",
+        "Durante il push su GitHub, per costruire e pubblicare l'immagine Docker su un runner pulito.",
+        "Al comando <code>git commit</code>, eseguendo gli hook configurati prima che il commit venga creato.",
+        "All'apertura dell'editor, per caricare automaticamente le istruzioni di <code>AGENTS.md</code> nel prompt."
+      ],
+      "answer": 2,
+      "explanation": "pre-commit avvia gli hook configurati automaticamente quando si esegue <code>git commit</code>, bloccando la creazione del commit se uno dei controlli (linter, formatter o rilevamento chiavi come <code>detect-private-key</code>) fallisce.",
+      "scene": 6
+    },
+    {
+      "id": "q24",
+      "topic": "pre-commit",
+      "difficulty": 3,
+      "stem": "Durante un <code>git commit</code>, l'hook <code>ruff-format</code> fallisce stampando <i>files were modified by this hook</i> e riformattando un file. Che cosa bisogna fare subito dopo?",
+      "options": [
+        "Rilanciare il commit aggiungendo <code>--no-verify</code> perché l'hook ha già salvato il commit precedente.",
+        "Ispezionare le modifiche con <code>git diff</code>, aggiungerle con <code>git add</code> e ripetere il commit.",
+        "Cancellare <code>.pre-commit-config.yaml</code> dal repository affinché il formatter non blocchi il push.",
+        "Eseguire subito <code>git push --force</code> verso il ramo remoto per allineare la storia locale con la CI."
+      ],
+      "answer": 1,
+      "explanation": "Un hook che corregge i file fa fallire il primo tentativo perché il commit non è stato creato: occorre ispezionare le modifiche con <code>git diff</code>, aggiungerle allo stage con <code>git add</code> e rilanciare il <code>git commit</code>, che al secondo passaggio riuscirà.",
+      "scene": 6
+    },
+    {
+      "id": "q25",
+      "topic": "pre-commit",
+      "difficulty": 2,
+      "stem": "Quali sono le due trappole tipiche alla prima adozione di Ruff con <code>pre-commit</code> e come si evitano?",
+      "options": [
+        "Riformattazione di massa (commit dedicato) e versioni divergenti (stessa versione ovunque).",
+        "Conflitti con i test Bruno (disabilitare pytest) e file binari grandi (usare <code>--no-verify</code>).",
+        "Mancanza di <code>AGENTS.md</code> (generarlo in CI) e errori HTTP 502 (spostare il linter nel gateway).",
+        "Lentezza dell'analisi CodeQL (rimuovere gli hook) e password scadute (aggiornare <code>pyproject.toml</code>)."
+      ],
+      "answer": 0,
+      "explanation": "Alla prima esecuzione il formatter può toccare molti file: conviene fare un commit isolato ('Apply Ruff formatting') prima della feature per tenere piccoli i diff. Inoltre occorre allineare la versione tra <code>requirements-dev.txt</code> e <code>rev</code> nell'hook.",
+      "scene": 6
+    },
+    {
+      "id": "q26",
+      "topic": "pre-commit",
+      "difficulty": 2,
+      "stem": "Perché i controlli con <code>pre-commit</code>, pur essendo molto utili, non bastano da soli a garantire la qualità su tutto il repository?",
+      "options": [
+        "Perché gli hook locali eseguono controlli ortografici limitati ai file di documentazione Markdown.",
+        "Perché <code>pre-commit</code> funziona sui branch remoti e non intercetta i commit in locale.",
+        "Perché il formatter di Ruff cancella automaticamente i test unitari prima che il commit venga chiuso.",
+        "Perché un hook può essere saltato con <code>--no-verify</code> oppure non essere stato installato su un clone."
+      ],
+      "answer": 3,
+      "explanation": "Gli hook girano sulla macchina locale e possono essere aggirati con <code>git commit --no-verify</code> o dimenticando <code>pre-commit install</code> su un nuovo clone: per questo la CI deve ripetere gli stessi controlli.",
+      "scene": 6
+    },
+    {
+      "id": "q27",
+      "topic": "ci-e-responsabilita",
+      "difficulty": 2,
+      "stem": "Quale sintesi descrive correttamente il motivo per cui si mantengono attivi sia <code>pre-commit</code> sia la Continuous Integration?",
+      "options": [
+        "La CI serve alla velocità durante la digitazione, mentre <code>pre-commit</code> sostituisce la revisione dei diff.",
+        "<code>pre-commit</code> serve alla velocità di riscontro locale; la CI serve alla fiducia su una macchina pulita.",
+        "<code>pre-commit</code> esegue test end-to-end e analisi immagini, mentre la CI controlla gli import.",
+        "Entrambi servono a ridurre i costi delle chiamate al modello linguistico usato dall'agente AI."
+      ],
+      "answer": 1,
+      "explanation": "pre-commit dà riscontro in pochi secondi a chi scrive (velocità), mentre la CI riesegue i controlli veloci più test lenti e analisi di sicurezza su un runner indipendente e non aggirabile se resa obbligatoria al merge (fiducia).",
+      "scene": 7
+    },
+    {
+      "id": "q28",
+      "topic": "ci-e-responsabilita",
+      "difficulty": 1,
+      "stem": "Nella mappa delle responsabilità della pipeline, quale strumento esegue test HTTP end-to-end sul sistema nel suo complesso?",
+      "options": [
+        "Bruno, inviando chiamate di rete ai servizi attivi per verificare il comportamento complessivo.",
+        "Bandit, esaminando il codice sorgente alla ricerca di pattern e costrutti vulnerabili.",
+        "Ruff, controllando lo stile sintattico del codice Python e gli import inutilizzati.",
+        "pip-audit, confrontando i pacchetti installati con gli archivi di vulnerabilità note."
+      ],
+      "answer": 0,
+      "explanation": "pytest verifica gli unit test, mentre Bruno testa il comportamento dell'intera applicazione tramite richieste HTTP reali; Bandit, pip-audit e trivy controllano rispettivamente debolezze note di codice, librerie e immagini.",
+      "scene": 7
+    },
+    {
+      "id": "q29",
+      "topic": "ci-e-responsabilita",
+      "difficulty": 3,
+      "stem": "Una pull request creata con l'aiuto di un agente AI mostra tutti i job verdi nella CI, e l'agente conferma di aver soddisfatto la richiesta. Che cosa non è ancora garantito automaticamente?",
+      "options": [
+        "Che il codice rispetti le regole sintattiche configurate in <code>pyproject.toml</code>.",
+        "Che gli hook dichiarati in <code>.pre-commit-config.yaml</code> siano stati eseguiti sul runner.",
+        "Che la modifica sia davvero corretta e sicura nel merito rispetto a quanto richiesto.",
+        "Che le librerie Python elencate nel progetto siano state controllate rispetto a vulnerabilità note."
+      ],
+      "answer": 2,
+      "explanation": "Una CI tutta verde non dimostra che il software sia corretto: i test verificano solo ciò che descrivono e i job non giudicano il significato della modifica né se risponda davvero al requisito in modo sicuro; tale valutazione resta alla persona.",
+      "scene": 7
+    },
+    {
+      "id": "q30",
+      "topic": "ci-e-responsabilita",
+      "difficulty": 2,
+      "stem": "Quale affermazione sul confronto tra <code>pre-commit</code> e CI dopo il push NON è corretta?",
+      "options": [
+        "La CI esegue i controlli su una macchina pulita e indipendente ai push e sulle pull request.",
+        "<code>pre-commit</code> è pensato per controlli rapidi come linter, formattazione e ricerca di chiavi private.",
+        "Se resa obbligatoria per il merge, la CI non può essere aggirata con un flag locale come <code>--no-verify</code>.",
+        "Con la CI attiva, gli unit test vanno eseguiti in locale dentro gli hook di commit e mai sul runner."
+      ],
+      "answer": 3,
+      "explanation": "La quarta affermazione è falsa: è proprio la CI (e non il tipico pre-commit veloce) a eseguire sistematicamente anche i controlli più lenti come unit test, test API dell'applicazione e analisi di sicurezza.",
+      "scene": 7
+    },
+    {
+      "id": "q31",
+      "topic": "ci-rossa-e-threat-model",
+      "difficulty": 3,
+      "stem": "Un job della CI fallisce su una pull request. Qual è la procedura corretta per diagnosticare il guasto e chiedere all'agente di intervenire?",
+      "options": [
+        "Aprire il job, leggere il primo errore nel log e chiedere una fix minima senza toccare i test.",
+        "Leggere l'ultima riga di riepilogo del runner e chiedere all'agente di riscrivere i test finché passano.",
+        "Eseguire <code>git commit --no-verify</code> in locale e riaprire la pull request per resettare lo stato remoto.",
+        "Rimuovere il job fallito da GitHub Actions se gli altri job di stile e sicurezza risultano già verdi."
+      ],
+      "answer": 0,
+      "explanation": "Quando la CI è rossa si apre il job e lo step fallito leggendo il primo errore (spesso quello scatenante), lo si incolla nel prompt chiedendo di spiegare la causa e applicare la modifica minima senza indebolire o cancellare i test, per poi rivedere il diff.",
+      "scene": 8
+    },
+    {
+      "id": "q32",
+      "topic": "ci-rossa-e-threat-model",
+      "difficulty": 3,
+      "stem": "Nell'esempio dell'aggiunta della moltiplicazione nei microservizi, gli unit test diventano verdi ma Bruno restituisce HTTP 502 dal gateway. Perché gli unit test non avevano rilevato l'errore?",
+      "options": [
+        "Perché Ruff aveva formattato il file del gateway rimuovendo la rotta dell'operazione di moltiplicazione.",
+        "Perché pytest non supporta in alcun modo asserzioni sui codici di stato HTTP superiori a 400.",
+        "Perché negli unit test il servizio di storico è sostituito da un finto servizio che non rifiuta <code>mul</code>.",
+        "Perché GitHub Actions disattiva il gateway durante l'esecuzione del job dedicato agli unit test."
+      ],
+      "answer": 2,
+      "explanation": "Il servizio di storico reale mantiene un proprio elenco di operazioni consentite e rifiutava <code>mul</code> provocando il 502 in end-to-end; negli unit test lo storico era rimpiazzato da un mock/finto servizio, nascondendo l'omissione fino al test Bruno in CI.",
+      "scene": 8
+    },
+    {
+      "id": "q33",
+      "topic": "ci-rossa-e-threat-model",
+      "difficulty": 3,
+      "stem": "Testando i casi limite con un intero Python di 400 cifre, il gateway risponde 500 anziché 400. Qual è la causa dell'errore e quale lezione se ne ricava per la PR?",
+      "options": [
+        "L'intero di 400 cifre è sintatticamente invalido in Python; basta verificare il job di stile.",
+        "<code>math.isfinite</code> solleva <code>OverflowError</code> su interi così grandi; un job verde non equivale a una PR verde.",
+        "Il servizio di calcolo va in timeout dopo 400 millisecondi; basta documentare il prompt usato nella PR.",
+        "Il controllo dei ruoli restituisce 500 al posto di 403; è sufficiente aggiornare la tabella in <code>AGENTS.md</code>."
+      ],
+      "answer": 1,
+      "explanation": "Un intero di 400 cifre è valido in Python, ma passarlo a <code>math.isfinite</code> solleva <code>OverflowError</code> causando un 500 invece di 400. Il caso dimostra inoltre che ogni job verifica aspetti diversi e che nella PR va riportato cosa ha cambiato l'agente e cosa si è controllato di persona.",
+      "scene": 8
+    },
+    {
+      "id": "q34",
+      "topic": "ci-rossa-e-threat-model",
+      "difficulty": 2,
+      "stem": "Perché le considerazioni finali raccomandano di aggiornare il <i>threat model</i> quando si introduce un agente AI nel flusso di lavoro?",
+      "options": [
+        "Perché il threat model viene letto da Ruff al posto di <code>pyproject.toml</code> per scegliere le regole.",
+        "Perché GitHub Actions blocca tutti i workflow se il documento non riporta il nome del modello scelto.",
+        "Perché l'agente AI cancella automaticamente i segreti in <code>.env</code> se non trova il file aggiornato.",
+        "Perché l'agente è un nuovo soggetto che legge file ed esegue comandi, richiedendo nuove protezioni."
+      ],
+      "answer": 3,
+      "explanation": "Il threat model descrive cosa è protetto e da quali minacce: introducendo un agente AI che può leggere file ed eseguire comandi, entra nel progetto un nuovo soggetto di cui occorre valutare rischi, permessi e contromisure.",
+      "scene": 8
+    }
+  ]
+}

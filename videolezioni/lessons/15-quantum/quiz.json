@@ -1,0 +1,710 @@
+{
+  "lesson_id": "15-quantum",
+  "chapter": 15,
+  "title": "Quantum Software Engineering",
+  "version": 1,
+  "topics": [
+    {
+      "id": "bqp-accelerazioni",
+      "title": "La classe BQP, accelerazioni quantistiche e applicazioni",
+      "scene": 1
+    },
+    {
+      "id": "qubit-sovrapposizione",
+      "title": "Il qubit: sovrapposizione, ket, ampiezze e misura",
+      "scene": 2
+    },
+    {
+      "id": "entanglement",
+      "title": "Entanglement e stati correlati",
+      "scene": 2
+    },
+    {
+      "id": "architettura-hardware",
+      "title": "Architettura di un computer quantistico a superconduttori",
+      "scene": 3
+    },
+    {
+      "id": "tecnologie-qubit",
+      "title": "Metriche fisiche e tecnologie dei qubit",
+      "scene": 4
+    },
+    {
+      "id": "topologie-accesso",
+      "title": "Topologie fisiche e accesso via cloud",
+      "scene": 3
+    },
+    {
+      "id": "circuiti-openqasm",
+      "title": "Circuiti quantistici, porte H/CNOT e OpenQASM",
+      "scene": 5
+    },
+    {
+      "id": "shot-nisq",
+      "title": "Natura probabilistica degli shot ed era NISQ",
+      "scene": 5
+    },
+    {
+      "id": "qse-talavera",
+      "title": "Quantum Software Engineering, Talavera Manifesto e obiettivi",
+      "scene": 6
+    },
+    {
+      "id": "shotwise-distribution",
+      "title": "Shot-wise distribution: split, merge, politiche e risultati",
+      "scene": 7
+    },
+    {
+      "id": "quantum-broker",
+      "title": "Quantum Broker e specifica dei requisiti QoS",
+      "scene": 7
+    },
+    {
+      "id": "cut-and-shoot",
+      "title": "Circuit cutting, Cut&Shoot e multiprogramming",
+      "scene": 10
+    },
+    {
+      "id": "trappola-tvd",
+      "title": "Trappola costo-fedeltà, limiti teorici e Total Variation Distance",
+      "scene": 8
+    },
+    {
+      "id": "stableshots-validazione",
+      "title": "StableShots, validazione holdout, cloud e hash chain",
+      "scene": 8
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "bqp-accelerazioni",
+      "difficulty": 1,
+      "stem": "Nel modello delle classi di complessità computazionale, quale relazione caratterizza la classe BQP rispetto a P, NP e ai problemi NP-completi?",
+      "options": [
+        "Include tutti i problemi NP e NP-completi risolti con probabilità di errore inferiore a un mezzo.",
+        "Include tutti i problemi P e parte di NP, esce da NP e non comprende i problemi NP-completi.",
+        "Coincide con l'intersezione tra P e NP, escludendo qualsiasi problema esterno alla classe NP.",
+        "Contiene l'intera classe PSPACE riducendo il margine di errore a zero su ciascuna istanza."
+      ],
+      "answer": 1,
+      "explanation": "Nel diagramma delle classi di complessità, BQP contiene P e una parte di NP, si estende fuori da NP dentro PSPACE, ma non include i problemi NP-completi. Per definizione ammette una probabilità di errore al più di \\(1/3\\) su ogni istanza.",
+      "scene": 1
+    },
+    {
+      "id": "q02",
+      "topic": "bqp-accelerazioni",
+      "difficulty": 2,
+      "stem": "Quale confronto descrive correttamente le accelerazioni offerte dagli algoritmi di Shor e di Grover rispetto ai corrispondenti algoritmi classici?",
+      "options": [
+        "Entrambe forniscono un vantaggio quadratico, portando la fattorizzazione a \\(O(\\sqrt{N})\\) e la ricerca non ordinata a \\(O(\\log n)\\).",
+        "Grover risolve la ricerca non ordinata in tempo polinomiale in \\(\\log n\\), mentre Shor fattorizza \\(N\\) in tempo \\(O(\\sqrt{N})\\).",
+        "Shor riduce la fattorizzazione da esponenziale a quadratica, mentre Grover accelera la ricerca su dati già ordinati da \\(O(n)\\) a \\(O(\\log n)\\).",
+        "Shor fattorizza \\(N\\) in tempo polinomiale in \\(\\log N\\); Grover cerca in \\(n\\) dati non ordinati in \\(O(\\sqrt{n})\\) anziché \\(O(n)\\)."
+      ],
+      "answer": 3,
+      "explanation": "L'algoritmo di Shor riduce la fattorizzazione di un intero \\(N\\) a tempo polinomiale in \\(\\log N\\) rispetto al tempo classico quasi esponenziale. Grover riduce invece la ricerca in una sequenza di \\(n\\) dati non ordinata da \\(O(n)\\) a \\(O(\\sqrt{n})\\).",
+      "scene": 1
+    },
+    {
+      "id": "q03",
+      "topic": "bqp-accelerazioni",
+      "difficulty": 3,
+      "stem": "Un sistema deve individuare un record in un archivio non ordinato di \\(1\\,000\\,000\\) di elementi e proteggere chiavi asimmetriche basate sulla fattorizzazione. Quale stima è coerente con le accelerazioni quantistiche note?",
+      "options": [
+        "La ricerca richiede circa \\(1\\,000\\) passi con Grover, mentre la fattorizzazione rapida minaccia lo schema asimmetrico.",
+        "La ricerca richiede circa \\(20\\) passi con Grover, mentre la fattorizzazione resta sicura perché esterna alla classe BQP.",
+        "La ricerca scende a circa \\(500\\,000\\) passi nel caso peggiore, e lo schema asimmetrico è minacciato dall'algoritmo di Grover.",
+        "La ricerca richiede circa \\(1\\,000\\) passi con Shor, mentre la cifratura simmetrica diventa vulnerabile in tempo polinomiale."
+      ],
+      "answer": 0,
+      "explanation": "Con \\(n = 10^6\\), l'algoritmo di Grover richiede circa \\(\\sqrt{10^6} = 1\\,000\\) passi invece di \\(1\\,000\\,000\\). È invece l'algoritmo di Shor, non Grover, a minacciare la cifratura asimmetrica grazie alla fattorizzazione in tempo polinomiale in \\(\\log N\\).",
+      "scene": 1
+    },
+    {
+      "id": "q04",
+      "topic": "qubit-sovrapposizione",
+      "difficulty": 1,
+      "stem": "Nella rappresentazione matematica di un qubit \\(\\ket{\\Psi} = \\alpha\\ket{0} + \\beta\\ket{1}\\), che cosa indicano rispettivamente \\(\\ket{0}\\), \\(\\ket{1}\\) e i coefficienti \\(\\alpha, \\beta\\)?",
+      "options": [
+        "Due bit classici indipendenti di memoria e le frequenze empiriche intere osservate dopo una misura.",
+        "Due porte logiche elementari e i tempi reali di decadimento associati allo stato eccitato del chip.",
+        "I due vettori di base bidimensionali (ket) e le ampiezze complesse che determinano le probabilità.",
+        "Le probabilità reali di uscita e i numeri complessi che modellano il rumore termico del sistema."
+      ],
+      "answer": 2,
+      "explanation": "I ket \\(\\ket{0}\\) e \\(\\ket{1}\\) sono vettori bidimensionali che rappresentano lo stato fondamentale e lo stato eccitato di base, mentre \\(\\alpha\\) e \\(\\beta\\) sono numeri complessi detti ampiezze. Le probabilità degli esiti derivano dai moduli al quadrato delle ampiezze.",
+      "scene": 2
+    },
+    {
+      "id": "q05",
+      "topic": "qubit-sovrapposizione",
+      "difficulty": 2,
+      "stem": "Un qubit si trova nello stato \\(\\ket{\\Psi} = \\sqrt{0{,}6}\\ket{0} + \\sqrt{0{,}4}\\ket{1}\\). Come si traduce questa combinazione lineare nelle probabilità di misura e nel vettore di stato?",
+      "options": [
+        "Restituisce \\(0\\) al \\(77{,}5\\%\\) e \\(1\\) al \\(63{,}2\\%\\), poiché le probabilità coincidono direttamente con le ampiezze reali.",
+        "Restituisce \\(0\\) al \\(60\\%\\) e \\(1\\) al \\(40\\%\\), corrispondendo al vettore \\((0{,}775;\\ 0{,}632)\\) nella base canonica.",
+        "Restituisce il valore continuo \\(0{,}4\\) finché la sovrapposizione non viene azzerata dal controller classico.",
+        "Restituisce \\(0\\) al \\(36\\%\\) e \\(1\\) al \\(16\\%\\), lasciando il restante \\(48\\%\\) in uno stato di sovrapposizione intermedia."
+      ],
+      "answer": 1,
+      "explanation": "Le probabilità di osservare \\(0\\) e \\(1\\) sono \\(\\lvert\\alpha\\rvert^2 = 0{,}6\\) (60%) e \\(\\lvert\\beta\\rvert^2 = 0{,}4\\) (40%), la cui somma vale 1. Poiché \\(\\ket{0}=(1,0)\\) e \\(\\ket{1}=(0,1)\\), le ampiezze \\(\\sqrt{0{,}6}\\approx 0{,}775\\) e \\(\\sqrt{0{,}4}\\approx 0{,}632\\) formano il vettore di stato.",
+      "scene": 9
+    },
+    {
+      "id": "q06",
+      "topic": "qubit-sovrapposizione",
+      "difficulty": 2,
+      "stem": "Che cosa accade quando si misura un qubit preparato in una sovrapposizione non banale degli stati di base?",
+      "options": [
+        "Lo stato rimane invariato in sovrapposizione coerente, consentendo di leggerne simultaneamente entrambe le ampiezze.",
+        "Il qubit si suddivide in due copie classiche identiche che conservano le percentuali di \\(\\alpha\\) e \\(\\beta\\).",
+        "Il qubit converge deterministicamente verso lo stato fondamentale \\(\\ket{0}\\) se \\(\\lvert\\alpha\\rvert\\) supera \\(0{,}5\\).",
+        "Lo stato collassa su un unico esito tra \\(0\\) e \\(1\\), estratto con probabilità \\(\\lvert\\alpha\\rvert^2\\) e \\(\\lvert\\beta\\rvert^2\\)."
+      ],
+      "answer": 3,
+      "explanation": "Quando viene osservato, un qubit in sovrapposizione collassa su uno dei due stati semplici \\(0\\) o \\(1\\) con probabilità rispettive \\(\\lvert\\alpha\\rvert^2\\) e \\(\\lvert\\beta\\rvert^2\\). Non è quindi possibile leggere direttamente la sovrapposizione con una singola misura.",
+      "scene": 2
+    },
+    {
+      "id": "q07",
+      "topic": "entanglement",
+      "difficulty": 1,
+      "stem": "Quale proprietà caratterizza due qubit in uno stato di entanglement rispetto a due qubit indipendenti?",
+      "options": [
+        "Lo stato di ciascun qubit è direttamente correlato a quello dell'altro a qualunque distanza.",
+        "Ciascun qubit mantiene una probabilità di collasso fissa al \\(50\\%\\) completamente isolata dall'altro.",
+        "I due qubit devono occupare fisicamente piani adiacenti del refrigeratore per conservare la coerenza.",
+        "La misura del primo qubit lascia intatta la sovrapposizione del secondo per preservare l'informazione."
+      ],
+      "answer": 0,
+      "explanation": "Nell'entanglement lo stato di un qubit diventa direttamente correlato a quello di un altro indipendentemente da quanto siano lontani. La correlazione non richiede contiguità fisica sul piano criogenico e vincola l'esito del secondo qubit dopo la misura del primo.",
+      "scene": 2
+    },
+    {
+      "id": "q08",
+      "topic": "entanglement",
+      "difficulty": 3,
+      "stem": "Due qubit entangled si trovano al \\(50\\%\\) nello stato «blu-rosso» e al \\(50\\%\\) nello stato «rosso-blu». Un operatore misura soltanto il primo qubit e ottiene «blu». Che cosa si può concludere sul sistema?",
+      "options": [
+        "Il secondo qubit resta al \\(50\\%\\) tra blu e rosso finché non viene eseguito un secondo shot.",
+        "Il risultato era già predeterminato localmente prima della misura, quindi i due qubit non erano in sovrapposizione.",
+        "Presi singolarmente erano imprevedibili, ma dopo tale misura il secondo qubit è certamente «rosso».",
+        "Il primo qubit collassa su blu mentre il secondo commuta su blu per effetto della correlazione simmetrica."
+      ],
+      "answer": 2,
+      "explanation": "Presi da soli i due qubit sono imprevedibili (50% ciascuno), ma essendo entangled in «blu-rosso» o «rosso-blu», misurare «blu» sul primo fissa con certezza «rosso» sul secondo.",
+      "scene": 2
+    },
+    {
+      "id": "q09",
+      "topic": "architettura-hardware",
+      "difficulty": 1,
+      "stem": "In un computer quantistico a superconduttori, quale componente ospita fisicamente i qubit e dove è collocato?",
+      "options": [
+        "Il classical controller, collocato all'interno dell'enclosure accanto alle porte logiche.",
+        "La measurement interface, posta in cima al dilution refrigerator per leggere gli stati.",
+        "L'enclosure, montato sotto il processore classico per schermare le linee di controllo.",
+        "Il quantum processor, posizionato in fondo al dilution refrigerator dentro l'enclosure."
+      ],
+      "answer": 3,
+      "explanation": "Il quantum processor contiene i qubit e si trova in fondo al dilution refrigerator (struttura a piani che raffredda a temperature bassissime), chiuso dentro l'enclosure. Il classical controller è invece un normale computer esterno.",
+      "scene": 3
+    },
+    {
+      "id": "q10",
+      "topic": "architettura-hardware",
+      "difficulty": 2,
+      "stem": "Quale flusso di controllo descrive correttamente l'interazione tra classical controller e processore quantistico?",
+      "options": [
+        "Il controller invia istruzioni via electronic writing (usando SDK come Qiskit o Cirq) e riceve gli esiti dalla measurement interface via electronic reading.",
+        "La measurement interface invia il codice Qiskit via electronic writing, mentre il dilution refrigerator restituisce i qubit via electronic reading.",
+        "Il controller legge direttamente i qubit dentro il refrigeratore via electronic writing e compila le istruzioni finali tramite electronic reading.",
+        "Il quantum processor esegue autonomamente i programmi Cirq senza controller esterno, limitandosi a notificare l'enclosure via electronic reading."
+      ],
+      "answer": 0,
+      "explanation": "Sul classical controller si programma con SDK come Qiskit e Cirq; il controller scrive le istruzioni verso il processore quantistico (electronic writing) e riceve i risultati letti dalla measurement interface (electronic reading).",
+      "scene": 3
+    },
+    {
+      "id": "q11",
+      "topic": "tecnologie-qubit",
+      "difficulty": 2,
+      "stem": "Nel confronto tra tecnologie di realizzazione dei qubit, che cosa misurano rispettivamente il <i>qubit lifetime</i> e la <i>gate fidelity</i>?",
+      "options": [
+        "Il numero massimo di qubit collegabili su griglia e il tempo di esecuzione di un singolo circuito.",
+        "Il tempo record di coerenza di un qubit e la massima fedeltà riportata per porte a due qubit.",
+        "La frequenza di raffreddamento del processore e la velocità media di una misura su un singolo qubit.",
+        "La scalabilità del processore in produzione e l'inverso della probabilità di errore della classe BQP."
+      ],
+      "answer": 1,
+      "explanation": "Il qubit lifetime è il record di tempo di coerenza (per quanto un qubit mantiene il proprio stato), mentre la gate fidelity è la più alta fedeltà riportata per un'operazione su due qubit. La velocità riguarda invece il gate operation time.",
+      "scene": 4
+    },
+    {
+      "id": "q12",
+      "topic": "tecnologie-qubit",
+      "difficulty": 3,
+      "stem": "Un laboratorio cerca una tecnologia per qubit con porte da circa \\(1\\,\\mathrm{ns}\\) senza vincoli criogenici, accettando una soluzione ancora immatura e con connettività da dimostrare. Quale tecnologia corrisponde a tale profilo?",
+      "options": [
+        "Superconducting, perché lavora senza vincoli criogenici con gate time di \\(1\\,\\mathrm{ns}\\) e connettività totale.",
+        "Ion trap, perché garantisce alta fedeltà e porte nell'ordine dei nanosecondi senza campi magnetici.",
+        "Photonics, perché non richiede raffreddamento ed esegue porte in circa \\(1\\,\\mathrm{ns}\\), pur essendo in fase iniziale.",
+        "Silicon, perché sfrutta l'industria dei semiconduttori senza alcun bisogno di temperature criogeniche."
+      ],
+      "answer": 2,
+      "explanation": "Nella tabella delle tecnologie, Photonics (PsiQuantum, Xanadu) non ha requisiti di temperatura ed esegue operazioni in circa \\(1\\,\\mathrm{ns}\\), ma è una tecnologia nascente con connettività da dimostrare. Superconducting e Silicon vanno tenuti freddi, mentre Ion trap è lento (\\(3\\text{--}50\\,\\mu\\mathrm{s}\\)).",
+      "scene": 4
+    },
+    {
+      "id": "q13",
+      "topic": "tecnologie-qubit",
+      "difficulty": 3,
+      "stem": "Confrontando le tecnologie <i>Superconducting</i> e <i>Ion trap</i> nella tabella delle caratteristiche fisiche, quale compromesso emerge?",
+      "options": [
+        "Superconducting offre connettività tutti-con-tutti e vita oltre \\(1\\,000\\,\\mathrm{s}\\), mentre Ion trap è limitata ai vicini.",
+        "Entrambe eseguono porte in \\(10\\text{--}50\\,\\mathrm{ns}\\), ma Superconducting raggiunge il \\(99{,}9\\%\\) di fedeltà a differenza di Ion trap.",
+        "Ion trap sacrifica la fedeltà (circa \\(95\\%\\)) per ottenere una scalabilità già dimostrata superiore rispetto a Superconducting.",
+        "Ion trap offre alta fedeltà (\\(99{,}9\\%\\)), vita oltre \\(1\\,000\\,\\mathrm{s}\\) e connessione tutti-con-tutti, ma con operazioni lente."
+      ],
+      "answer": 3,
+      "explanation": "Ion trap (IonQ, AQT, Honeywell) offre coerenza oltre \\(1\\,000\\,\\mathrm{s}\\), fedeltà \\(99{,}9\\%\\) e connettività tutti-con-tutti, pagando operazioni lente (\\(3\\text{--}50\\,\\mu\\mathrm{s}\\)). Superconducting è veloce (\\(10\\text{--}50\\,\\mathrm{ns}\\)) e molto scalabile, ma ha vita breve (\\(50\\text{--}100\\,\\mu\\mathrm{s}\\)) e connettività ai soli vicini.",
+      "scene": 4
+    },
+    {
+      "id": "q14",
+      "topic": "topologie-accesso",
+      "difficulty": 2,
+      "stem": "Perché la topologia di un processore quantistico vincola le operazioni multi-qubit e quanti vicini diretti hanno al più i qubit nelle topologie a linea e a griglia?",
+      "options": [
+        "Perché i qubit interagiscono se condividono lo stesso registro classico; in linea hanno fino a 4 vicini e in griglia fino a 8.",
+        "Perché i qubit coinvolti devono essere collegati fisicamente; in una linea hanno al più 2 vicini e in una griglia fino a 4.",
+        "Perché la topologia fissa l'ordine delle misure finali; in una linea ogni qubit ha 1 solo vicino e in una scala fino a 6.",
+        "Perché i collegamenti fisici impediscono l'entanglement tra adiacenti; in griglia e linea hanno entrambi al più 3 vicini."
+      ],
+      "answer": 1,
+      "explanation": "Un'operazione su più qubit può essere eseguita direttamente solo tra qubit fisicamente collegati: in una linea ciascun qubit ha al massimo 2 vicini, mentre in una griglia ne ha fino a 4. Se due qubit non sono collegati direttamente, il circuito va adattato.",
+      "scene": 9
+    },
+    {
+      "id": "q15",
+      "topic": "topologie-accesso",
+      "difficulty": 1,
+      "stem": "Quale tra i seguenti elementi NON fa parte delle informazioni che i fornitori cloud espongono per consentire la scelta di una macchina quantistica?",
+      "options": [
+        "Il numero di qubit disponibili sul dispositivo e l'architettura del processore.",
+        "Lo stato operativo (online, coda in pausa, riservata) e la lunghezza della coda.",
+        "Lo schema elettrico del refrigeratore e la temperatura della sala server.",
+        "Il tipo di piano di accesso previsto dal fornitore, aperto oppure a pagamento."
+      ],
+      "answer": 2,
+      "explanation": "I fornitori cloud (IBM Quantum, Amazon Braket, Azure Quantum, ecc.) mostrano numero di qubit, stato, lunghezza della coda di lavori, tipo di processore e tipo di piano (aperto o a pagamento), non dettagli impiantistici interni come lo schema del refrigeratore.",
+      "scene": 3
+    },
+    {
+      "id": "q16",
+      "topic": "circuiti-openqasm",
+      "difficulty": 2,
+      "stem": "In un circuito su due qubit inizializzati a \\(00\\), si applica una porta Hadamard (<code>h</code>) a <code>q1[0]</code> e poi una porta CNOT (<code>cx</code>) con controllo <code>q1[0]</code> e bersaglio <code>q2[0]</code>. Perché la misura finale produce solo \\(00\\) o \\(11\\)?",
+      "options": [
+        "La porta <code>h</code> mette <code>q1</code> in sovrapposizione 50%–50%, e la <code>cx</code> inverte <code>q2</code> esattamente quando <code>q1</code> vale \\(1\\).",
+        "La porta <code>h</code> porta entrambi i qubit in sovrapposizione indipendente, mentre la <code>cx</code> scarta gli esiti dispari in misura.",
+        "La porta <code>cx</code> clona fisicamente lo stato di <code>q1</code> su <code>q2</code> prima che la porta <code>h</code> crei la sovrapposizione finale.",
+        "La porta <code>h</code> fissa <code>q1</code> allo stato \\(1\\), inducendo la <code>cx</code> ad alternare <code>q2</code> tra \\(0\\) e \\(1\\) ad ogni shot."
+      ],
+      "answer": 0,
+      "explanation": "Dopo <code>h</code> su <code>q1</code>, lo stato è al 50% \\(00\\) e al 50% \\(01\\). La porta <code>cx</code> (CNOT) inverte il bersaglio <code>q2</code> soltanto quando il controllo <code>q1</code> vale \\(1\\), trasformando il ramo \\(01\\) in \\(11\\) e lasciando invariato \\(00\\): i due qubit risultano entangled.",
+      "scene": 5
+    },
+    {
+      "id": "q17",
+      "topic": "circuiti-openqasm",
+      "difficulty": 3,
+      "stem": "Osserva il frammento OpenQASM 2.0:<br><code>qreg q1[1]; qreg q2[1]; creg q1c[1]; creg q2c[1];</code><br><code>h q1[0]; cx q1[0],q2[0]; measure q1[0] -&gt; q1c[0]; measure q2[0] -&gt; q2c[0];</code><br>Qual è il ruolo dei registri <code>creg</code> e quale stato esiste subito dopo <code>h q1[0]</code>?",
+      "options": [
+        "I registri <code>creg</code> memorizzano le ampiezze complesse prima della misura; dopo <code>h</code> lo stato è \\(50\\%\\ 00\\) e \\(50\\%\\ 11\\).",
+        "I registri <code>creg</code> inizializzano i qubit a \\(00\\); dopo <code>h</code> il circuito produce unicamente \\(10\\) con probabilità \\(100\\%\\).",
+        "I registri <code>creg</code> eseguono la porta <code>cx</code> in parallelo; dopo <code>h</code> entrambi i qubit sono già entangled tra loro.",
+        "I registri <code>creg</code> sono bit classici che ricevono i risultati delle misure; dopo <code>h</code> lo stato è \\(50\\%\\ 00\\) e \\(50\\%\\ 01\\)."
+      ],
+      "answer": 3,
+      "explanation": "In OpenQASM <code>qreg</code> definisce registri quantistici (inizializzati a 0) e <code>creg</code> definisce registri classici destinati a ricevere le misure. Subito dopo <code>h q1[0]</code> la CNOT non è ancora stata eseguita, quindi lo stato è \\(50\\%\\ 00\\) e \\(50\\%\\ 01\\); solo <code>cx</code> genera \\(50\\%\\ 00\\) e \\(50\\%\\ 11\\).",
+      "scene": 5
+    },
+    {
+      "id": "q18",
+      "topic": "circuiti-openqasm",
+      "difficulty": 3,
+      "stem": "Partendo dallo stato iniziale \\(00\\), un programmatore inverte per errore l'ordine delle due porte scrivendo prima <code>cx q1[0],q2[0];</code> e poi <code>h q1[0];</code> prima delle misure. Che distribuzione otterrà?",
+      "options": [
+        "Ancora \\(50\\%\\ 00\\) e \\(50\\%\\ 11\\), perché le porte <code>h</code> e <code>cx</code> commutano tra loro su due qubit.",
+        "Circa \\(50\\%\\ 00\\) e \\(50\\%\\ 01\\) (cioè \\(q1\\) in sovrapposizione e \\(q2\\) fisso a \\(0\\)), senza entanglement.",
+        "Unicamente \\(00\\) al \\(100\\%\\), perché la porta <code>cx</code> blocca la successiva applicazione di <code>h</code>.",
+        "Distribuzione uniforme su tutti e quattro gli stati \\(00\\), \\(01\\), \\(10\\) e \\(11\\) al \\(25\\%\\) ciascuno."
+      ],
+      "answer": 1,
+      "explanation": "Partendo da \\(q1=0, q2=0\\), la porta <code>cx</code> controllata da <code>q1</code> non trova il controllo a \\(1\\) e lascia invariato <code>q2=0</code>. La successiva <code>h</code> porta in sovrapposizione soltanto <code>q1</code>, generando \\(50\\%\\ 00\\) e \\(50\\%\\ 01\\) senza entanglement.",
+      "scene": 5
+    },
+    {
+      "id": "q19",
+      "topic": "shot-nisq",
+      "difficulty": 1,
+      "stem": "Perché l'esecuzione di un circuito quantistico viene ripetuta in molti <i>shot</i> sullo stesso input?",
+      "options": [
+        "Per raffreddare progressivamente i qubit e aumentare il tempo di coerenza prima dell'ultima lettura.",
+        "Per ricavare direttamente i segni complessi delle ampiezze tramite una singola trasformazione lineare.",
+        "La misura fa collassare la sovrapposizione su un solo esito e le frequenze stimano la distribuzione.",
+        "Perché i fornitori impediscono di eseguire più di una porta logica per ciascuna invocazione sul cloud."
+      ],
+      "answer": 2,
+      "explanation": "Le leggi della fisica impediscono di osservare direttamente uno stato in sovrapposizione: ogni misura lo fa collassare su un solo stato di uscita. Ripetendo il circuito sullo stesso input (shot), le frequenze raccolte approssimano la vera distribuzione quantistica.",
+      "scene": 5
+    },
+    {
+      "id": "q20",
+      "topic": "shot-nisq",
+      "difficulty": 2,
+      "stem": "Che cosa indica l'acronimo <i>NISQ</i> e quale vincolo pratico impone alla scrittura dei programmi quantistici odierni?",
+      "options": [
+        "Noisy Intermediate-Scale Quantum: limita l'esecuzione a circuiti con pochi qubit e pochi passi consecutivi.",
+        "Non-Interactive Static Qubit: vieta l'uso di bit classici e obbliga a eseguire ogni circuito in un solo shot.",
+        "Networked Integrated Superconducting Quantum: permette circuiti profondi purché distribuiti su un solo chip.",
+        "Noise-Immune Scalable Quantum: garantisce zero errori di porta anche su processori oltre i mille qubit."
+      ],
+      "answer": 0,
+      "explanation": "NISQ significa Noisy Intermediate-Scale Quantum: i dispositivi attuali sono molto sensibili alle interferenze esterne (rumore) e faticano a scalare il numero di qubit. Programmi troppo lunghi sarebbero fortemente degradati dal rumore, quindi oggi si eseguono solo circuiti piccoli.",
+      "scene": 5
+    },
+    {
+      "id": "q21",
+      "topic": "shot-nisq",
+      "difficulty": 3,
+      "stem": "Un qubit preparato con probabilità teoriche \\(60\\%\\) per \\(0\\) e \\(40\\%\\) per \\(1\\) viene misurato per \\(10\\) shot, ottenendo sette volte \\(0\\) e tre volte \\(1\\). Quale deduzione è corretta?",
+      "options": [
+        "Il circuito è certamente difettoso, perché con 10 shot le frequenze devono già coincidere con \\(60\\%\\) e \\(40\\%\\).",
+        "Aumentare gli shot oltre 10 riduce ulteriormente il costo economico, perché i fornitori premiano i batch lunghi.",
+        "La discrepanza dimostra che il qubit è collassato definitivamente su \\(0\\) e non può più tornare in sovrapposizione.",
+        "Con pochi shot la stima (\\(70\\%\\text{--}30\\%\\)) è ancora rumorosa; aumentandoli si migliora la stima, pagando più tempo e denaro."
+      ],
+      "answer": 3,
+      "explanation": "Con soli 10 shot la frequenza empirica (70%–30%) resta ancora lontana dalle probabilità vere (60%–40%). Eseguire più shot avvicina le frequenze osservate alla distribuzione reale, ma al prezzo di maggiore tempo di calcolo e spesa.",
+      "scene": 5
+    },
+    {
+      "id": "q22",
+      "topic": "qse-talavera",
+      "difficulty": 1,
+      "stem": "Secondo Zhao (2020) e l'analisi delle criticità attuali, quale coppia distingue correttamente i limiti dell'hardware quantistico da quelli dello sviluppo software quantistico?",
+      "options": [
+        "L'hardware manca di porte logiche elementari, mentre lo sviluppo software soffre principalmente per il costo criogenico.",
+        "L'hardware soffre di errori, pochi qubit e costi; lo sviluppo soffre di basso livello, scarsa interoperabilità e ciclo di vita.",
+        "L'hardware è frenato dalle code sui server cloud, mentre lo sviluppo software manca di compilatori per i bit classici.",
+        "L'hardware risulta già affidabile su larga scala, mentre lo sviluppo soffre per la mancanza di container dedicati."
+      ],
+      "answer": 1,
+      "explanation": "I computer quantistici hanno limiti di affidabilità (alti tassi di errore), scalabilità (numero di qubit limitato) e costo. Lo sviluppo software è invece frenato dalla programmazione a porte di basso livello, dalla scarsa interoperabilità tra macchine e dal poco supporto al ciclo di vita.",
+      "scene": 6
+    },
+    {
+      "id": "q23",
+      "topic": "qse-talavera",
+      "difficulty": 2,
+      "stem": "Quale principio NON rientra nei nove punti del <i>Talavera Manifesto</i> (Piattini et al., 2020) per la Quantum Software Engineering?",
+      "options": [
+        "Essere agnostica rispetto ai linguaggi e alle tecnologie quantistiche, accettando la coesistenza classico-quantistica.",
+        "Sostenere gestione dei progetti, governance, evoluzione, riuso e qualità del software quantistico.",
+        "Affrontare sicurezza e privacy fin dalla progettazione (by design) puntando idealmente a zero difetti.",
+        "Imporre un unico SDK standardizzato e vietare l'integrazione con moduli software classici esistenti."
+      ],
+      "answer": 3,
+      "explanation": "Al contrario, il Talavera Manifesto stabilisce che la QSE deve essere indipendente dai linguaggi di programmazione e dalle tecnologie quantistiche e abbracciare la coesistenza di calcolo classico e quantistico, insieme a gestione, evoluzione, zero difetti, qualità, riuso, sicurezza/privacy by design e governance.",
+      "scene": 6
+    },
+    {
+      "id": "q24",
+      "topic": "qse-talavera",
+      "difficulty": 2,
+      "stem": "Tra gli obiettivi pratici della Quantum Software Engineering, qual è la funzione specifica di un <i>transpiler</i>?",
+      "options": [
+        "Dimostrare formalmente che due programmi quantistici \\(P\\) e \\(Q\\) calcolano la stessa funzione.",
+        "Partizionare automaticamente i costi cloud rispettando i vincoli di budget dell'utente finale.",
+        "Tradurre un circuito nelle porte native e nella topologia fisica della macchina target.",
+        "Fornire modelli parametrici di moduli riusabili per integrare funzioni classiche \\(f(y)\\)."
+      ],
+      "answer": 2,
+      "explanation": "Il transpiler traduce un circuito quantistico nelle porte supportate e nella topologia fisica di un processore specifico. La dimostrazione \\(P\\sim Q\\) riguarda invece la verifica formale e il Q module template riguarda il riuso del codice.",
+      "scene": 6
+    },
+    {
+      "id": "q25",
+      "topic": "shotwise-distribution",
+      "difficulty": 2,
+      "stem": "Un circuito richiede \\(3\\,000\\) shot e viene eseguito con split e merge uniformi su tre QPU; lo stato <code>011</code> esce \\(210\\) volte sulla prima, \\(190\\) sulla seconda e \\(240\\) sulla terza. Qual è la stima fusa finale per <code>011</code>?",
+      "options": [
+        "Circa \\(21{,}3\\%\\), sommando i tre conteggi (\\(640\\)) e dividendo per i \\(3\\,000\\) shot totali.",
+        "Esattamente \\(24{,}0\\%\\), scegliendo la distribuzione della QPU che ha restituito la frequenza massima.",
+        "Circa \\(20{,}0\\%\\), scartando la macchina con scostamento maggiore rispetto alla media dei conteggi.",
+        "Circa \\(64{,}0\\%\\), sommando le frequenze percentuali parziali ottenute su ciascuna delle tre QPU."
+      ],
+      "answer": 0,
+      "explanation": "Con lo split uniforme ciascuna delle 3 QPU esegue \\(1\\,000\\) shot. Il merge uniforme somma i conteggi dell'esito e divide per il totale complessivo: \\((210 + 190 + 240)/3\\,000 = 640/3\\,000 \\approx 21{,}3\\%\\), attenuando l'impatto della QPU più rumorosa.",
+      "scene": 7
+    },
+    {
+      "id": "q26",
+      "topic": "shotwise-distribution",
+      "difficulty": 2,
+      "stem": "Come operano le politiche noise-aware <i>Hellinger</i> e <i>MISE</i> nella shot-wise distribution prima di ripartire gli shot?",
+      "options": [
+        "Ispezionano la topologia interna di ogni circuito e scartano automaticamente i qubit non adiacenti.",
+        "Dividono gli shot in parti uguali tra le QPU disponibili, riordinandoli poi in base alla coda di attesa.",
+        "Calibrano le QPU su circuiti di addestramento contro un simulatore esatto stimando l'affidabilità.",
+        "Assegnano tutti gli shot alla macchina con tempo di coerenza maggiore senza fonderne le distribuzioni."
+      ],
+      "answer": 2,
+      "explanation": "Entrambe le politiche noise-aware prevedono una fase di calibrazione su circuiti di addestramento confrontati con un simulatore esatto. Hellinger minimizza la distanza di Hellinger quadratica attesa, mentre MISE minimizza l'errore quadratico medio integrato includendo gli errori statistici attesi.",
+      "scene": 7
+    },
+    {
+      "id": "q27",
+      "topic": "shotwise-distribution",
+      "difficulty": 3,
+      "stem": "Negli esperimenti condotti su \\(7\\) QPU IBM e IonQ al crescere del numero di macchine utilizzate (da \\(2\\) a \\(7\\)), quale effetto si osserva con la shot-wise distribution?",
+      "options": [
+        "L'errore medio crolla a zero e i risultati battono sistematicamente quelli della migliore QPU isolata.",
+        "L'errore massimo e la deviazione standard diminuiscono, pur rischiando di diluire le prestazioni della migliore QPU.",
+        "I tempi di attesa in coda aumentano per via del merge finale, mentre l'errore massimo resta identico a una singola QPU.",
+        "La deviazione standard cresce all'aumentare delle QPU, rendendo il caso peggiore meno stabile rispetto a una macchina sola."
+      ],
+      "answer": 1,
+      "explanation": "Al crescere del numero di QPU, l'errore massimo e la deviazione standard diminuiscono e migliorano stabilità, bilanciamento, resilienza ai guasti e tempi in coda. Tuttavia la tecnica non supera la migliore QPU presa da sola, potendone diluire il best-case.",
+      "scene": 9
+    },
+    {
+      "id": "q28",
+      "topic": "shotwise-distribution",
+      "difficulty": 2,
+      "stem": "Oltre alla possibile diluizione delle prestazioni della QPU migliore, quale seconda sfida caratterizza specificamente le politiche noise-aware nella shot-wise distribution?",
+      "options": [
+        "Richiedono di ricompilare ogni circuito su un simulatore dopo ciascun singolo shot eseguito.",
+        "Impediscono di bilanciare il carico quando le macchine appartengono a fornitori differenti.",
+        "Esigono che tutte le QPU condividano lo stesso identico numero di qubit e la stessa topologia.",
+        "Dipendono dall'accuratezza e dalla frequenza con cui si aggiornano le calibrazioni QPU."
+      ],
+      "answer": 3,
+      "explanation": "Poiché le politiche noise-aware ripartiscono gli shot in base alla stima del rumore di ciascuna QPU, la loro efficacia dipende direttamente da quanto accurate e recenti sono le calibrazioni.",
+      "scene": 9
+    },
+    {
+      "id": "q29",
+      "topic": "quantum-broker",
+      "difficulty": 2,
+      "stem": "Nell'architettura del <i>Quantum Broker</i>, quale ruolo svolgono rispettivamente <i>Profiler</i>, <i>Reasoner</i> ed <i>Executor</i>?",
+      "options": [
+        "Il Profiler raccoglie metriche dalle QPU; il Reasoner decide lo split dati circuito e requisiti QoS; l'Executor invia gli shot e fonde i risultati.",
+        "Il Reasoner raccoglie le metriche dalle QPU; l'Executor stima il rumore via calibrazione; il Profiler invia il circuito al fornitore cloud.",
+        "L'Executor seleziona i vincoli QoS dell'utente; il Profiler fonde le distribuzioni parziali; il Reasoner esegue i circuiti su una singola QPU.",
+        "Il Profiler traduce il circuito in OpenQASM; il Reasoner esegue gli shot direttamente sull'hardware; l'Executor valida la hash chain."
+      ],
+      "answer": 0,
+      "explanation": "Nel Quantum Broker il Profiler raccoglie le metriche dalle QPU e passa i profili al Reasoner; il Reasoner riceve circuito, requisiti QoS e profili per decidere la divisione degli shot (dispatch); infine l'Executor invia gli shot alle QPU e restituisce i risultati fusi.",
+      "scene": 7
+    },
+    {
+      "id": "q30",
+      "topic": "quantum-broker",
+      "difficulty": 3,
+      "stem": "Un utente invia al Quantum Broker questa specifica:<br><code>constraints: max(execution_time + waiting_time) &lt;= 1700; min(fidelity) &gt;= 0.85; sum(cost) &lt;= 750</code><br><code>objective: -sum(cost)</code><br>Quale piano di distribuzione verrà scelto?",
+      "options": [
+        "Quello che massimizza la somma dei costi fino a \\(750\\), usando anche QPU con fedeltà inferiore a \\(0{,}85\\) se riducono l'attesa.",
+        "Quello che minimizza il tempo totale di esecuzione e attesa, anche superando la soglia di costo \\(750\\) quando necessario.",
+        "Quello con tempo massimo \\(1\\,700\\), fedeltà QPU almeno \\(0{,}85\\) e costo entro \\(750\\), minimizzando il costo.",
+        "Quello che assegna tutti gli shot a una singola QPU con fedeltà \\(0{,}85\\), ignorando il vincolo sul tempo di attesa in coda."
+      ],
+      "answer": 2,
+      "explanation": "I vincoli impongono che tempo di esecuzione più attesa non superi \\(1\\,700\\), che la fedeltà di ciascuna QPU usata sia almeno \\(0{,}85\\) e che il costo totale sia al più \\(750\\). Tra i piani ammissibili, massimizzare <code>-sum(cost)</code> seleziona quello meno costoso.",
+      "scene": 7
+    },
+    {
+      "id": "q31",
+      "topic": "quantum-broker",
+      "difficulty": 3,
+      "stem": "Considera una seconda configurazione per il Quantum Broker:<br><code>constraints: shots['fake_torino'] &gt;= 700; sum(cost) &lt;= 700</code><br><code>objective: max(execution_time + waiting_time)</code><br>Che cosa impongono questi requisiti allo scheduler?",
+      "options": [
+        "Di inviare \\(700\\) shot complessivi divisi equamente tra le QPU disponibili e minimizzare il costo.",
+        "Di inviare almeno \\(700\\) shot su <code>fake_torino</code> con costo totale \\(\\le 700\\), rispetto al tempo massimo di esecuzione più attesa.",
+        "Di escludere la macchina <code>fake_torino</code> se supera \\(700\\) shot in coda, massimizzando il numero totale di QPU impiegate.",
+        "Di eseguire almeno \\(700\\) circuiti distinti su <code>fake_torino</code> purché il tempo di attesa non superi il budget di \\(700\\)."
+      ],
+      "answer": 1,
+      "explanation": "I vincoli richiedono di allocare almeno \\(700\\) shot sulla QPU <code>fake_torino</code> e di mantenere il costo totale al massimo a \\(700\\). La funzione obiettivo riguarda invece il tempo massimo dato dalla somma di esecuzione e attesa.",
+      "scene": 7
+    },
+    {
+      "id": "q32",
+      "topic": "cut-and-shoot",
+      "difficulty": 2,
+      "stem": "Un circuito a \\(4\\) qubit deve girare su QPU da \\(3\\) qubit usando <i>Cut&amp;Shoot</i> (con ricucitura tramite Pennylane). Qual è l'ordine esatto delle quattro fasi della pipeline?",
+      "options": [
+        "Split degli shot tra QPU, taglio in frammenti, ricucitura classica e merge finale.",
+        "Cut del circuito, ricucitura dei frammenti, split sulle QPU e merge delle distribuzioni.",
+        "Merge delle QPU disponibili, cut del circuito, esecuzione unificata e split dei risultati.",
+        "Cut in frammenti, split degli shot sulle QPU, merge per frammento e sew finale."
+      ],
+      "answer": 3,
+      "explanation": "Cut&amp;Shoot esegue nell'ordine: (1) cut del circuito in frammenti eseguibili su QPU più piccole, (2) split degli shot di ogni frammento tra più QPU, (3) merge delle distribuzioni parziali di ciascun frammento e (4) sew (ricucitura classica) per ottenere l'esito globale.",
+      "scene": 7
+    },
+    {
+      "id": "q33",
+      "topic": "cut-and-shoot",
+      "difficulty": 3,
+      "stem": "In <i>Cut&amp;Shoot</i>, quale differenza passa tra le varianti <i>shot multiplier</i> e <i>shot divider</i>, e qual è il costo intrinseco del circuit cutting?",
+      "options": [
+        "Nel multiplier ogni QPU esegue tutti gli shot del frammento moltiplicando il totale; nel divider il totale resta invariato; taglio e ricucitura hanno costo esponenziale nei tagli.",
+        "Nel divider ogni QPU esegue tutti gli shot del frammento raddoppiando il budget; nel multiplier il totale si riduce; taglio e ricucitura hanno costo lineare nei tagli.",
+        "Entrambe le varianti mantengono costante il numero totale di shot distribuendo i frammenti; il costo della ricucitura cresce in modo logaritmico rispetto ai qubit tagliati.",
+        "Nel multiplier gli shot si dividono tra le QPU risparmiando budget; nel divider si replicano su tutte le macchine; la fase di sew non introduce alcun sovraccarico."
+      ],
+      "answer": 0,
+      "explanation": "In shot multiplier ciascuna QPU esegue l'intero numero di shot del frammento (moltiplicando gli shot totali per il numero di QPU), mentre in shot divider gli shot del frammento sono ripartiti lasciando il totale uguale. In ogni caso il costo di taglio e ricucitura cresce in modo esponenziale con il numero di tagli.",
+      "scene": 10
+    },
+    {
+      "id": "q34",
+      "topic": "cut-and-shoot",
+      "difficulty": 3,
+      "stem": "Un team vuole aumentare l'utilizzo di QPU con qubit spesso inutilizzati eseguendo insieme più circuiti piccoli di sviluppatori diversi. Quale tecnica già combinata con la shot-wise distribution risponde a questo scopo?",
+      "options": [
+        "La calibrazione MISE, in cui uno scheduler fonde circuiti di diversi sviluppatori in un solo istogramma comune.",
+        "Il circuit mirroring, che esegue copie speculari di un circuito grande sui qubit liberi per scegliere la QPU.",
+        "Il multiprogramming, dove uno scheduler compone circuiti su qubit disgiunti, poi separa e riaggrega gli esiti.",
+        "Il Quantum Broker statico, che riserva tutti i qubit della QPU a un solo circuito tramite shot multiplier."
+      ],
+      "answer": 2,
+      "explanation": "Il multiprogramming esegue sulla stessa QPU più circuiti piccoli, ciascuno sui propri qubit, per non sprecare capacità. Combinato con la shot-wise distribution, uno scheduler raccoglie i circuiti di più utenti, li divide shot-wise, li compone sulle QPU e infine separa e riaggrega i risultati per ciascuno.",
+      "scene": 10
+    },
+    {
+      "id": "q35",
+      "topic": "trappola-tvd",
+      "difficulty": 2,
+      "stem": "Perché un budget fisso di shot costituisce una «trappola costo-fedeltà» e quali fattori determinano il numero di shot realmente necessari?",
+      "options": [
+        "Perché dipende soltanto dalla lunghezza della coda cloud; un budget basso aumenta il costo e uno alto azzera la varianza.",
+        "Troppi pochi shot danno sottocampionamento e troppi sprecano risorse; influiscono famiglia, rumore, qubit e sparsità.",
+        "Un budget basso accelera il collasso quantico e uno alto riduce la fedeltà; il fabbisogno dipende dal linguaggio OpenQASM scelto.",
+        "Perché i fornitori addebitano costi esponenziali oltre \\(5\\,000\\) shot; il fabbisogno dipende unicamente dalla topologia a griglia."
+      ],
+      "answer": 1,
+      "explanation": "Un budget fisso soffre di sottocampionamento se troppo basso (la distribuzione varia ancora in fretta) e di spreco se troppo alto (costi e attese senza guadagno di fedeltà). Il numero giusto dipende da famiglia di circuiti, rumore del backend, numero di qubit e sparsità dell'uscita.",
+      "scene": 8
+    },
+    {
+      "id": "q36",
+      "topic": "trappola-tvd",
+      "difficulty": 2,
+      "stem": "Per un circuito a \\(14\\) qubit con TVD obiettivo \\(0{,}05\\) e probabilità di fallimento \\(0{,}05\\), la mediana empirica è circa \\(20\\,000\\) shot. Perché non si usano i limiti teorici di concentrazione come Hoeffding o Weissman?",
+      "options": [
+        "Perché sottostimano il fabbisogno reale indicando poche decine di shot, insufficienti contro il rumore NISQ.",
+        "Perché richiedono di conoscere in anticipo il codice sorgente completo del compilatore OpenQASM del fornitore.",
+        "Perché valgono per qubit fotonici privi di temperatura criogenica e non si applicano ai chip a superconduttori.",
+        "Perché esplodono su stringhe di bit complete (milioni o miliardi di shot), risultando troppo conservativi."
+      ],
+      "answer": 3,
+      "explanation": "Le disuguaglianze di concentrazione esplodono su distribuzioni su stringhe di bit complete: nell'esempio a 14 qubit il limite di Weissman richiede \\(2{,}27\\) milioni di shot e quello di Hoeffding \\(179{,}8\\) miliardi, risultando impraticabilmente conservativi rispetto ai \\(20\\,000\\) empirici.",
+      "scene": 8
+    },
+    {
+      "id": "q37",
+      "topic": "trappola-tvd",
+      "difficulty": 1,
+      "stem": "Come è definita la <i>Total Variation Distance</i> (TVD) tra due distribuzioni discrete \\(P\\) e \\(Q\\) e quali valori estremi assume?",
+      "options": [
+        "\\(\\frac{1}{2}\\sum_x \\lvert P(x)-Q(x)\\rvert\\); vale \\(0\\) se le distribuzioni coincidono e \\(1\\) se non hanno esiti in comune.",
+        "\\(\\sum_x (P(x)-Q(x))^2\\); vale \\(0\\) se le distribuzioni sono disgiunte e \\(1\\) se coincidono punto per punto.",
+        "\\(\\frac{1}{2}\\sum_x (P(x)+Q(x))\\); vale \\(0{,}5\\) per distribuzioni uniformi e \\(2\\) quando gli esiti sono ortogonali.",
+        "\\(\\max_x \\lvert P(x)-Q(x)\\rvert\\); vale \\(0\\) se la somma supera uno e \\(1/2\\) se hanno supporto identico."
+      ],
+      "answer": 0,
+      "explanation": "La TVD è definita come \\(\\mathrm{TVD}(P, Q) = \\frac{1}{2}\\sum_x \\lvert P(x)-Q(x)\\rvert\\). Il fattore \\(1/2\\) mantiene la metrica in \\([0, 1]\\): vale \\(0\\) per distribuzioni identiche e \\(1\\) quando i supporti non hanno alcun esito in comune.",
+      "scene": 8
+    },
+    {
+      "id": "q38",
+      "topic": "trappola-tvd",
+      "difficulty": 3,
+      "stem": "Nel problema delle due monete truccate, dopo \\(3\\) lanci i conteggi per \\((00, 01, 10, 11)\\) sono \\((1, 1, 0, 1)\\); dopo il quarto lancio diventano \\((1, 2, 0, 1)\\). Quanto vale la TVD tra le due distribuzioni empiriche?",
+      "options": [
+        "\\(0{,}333\\), ottenuta sommando tutte le differenze assolute tra le frequenze senza applicare il fattore \\(1/2\\).",
+        "\\(0{,}250\\), pari alla variazione assoluta registrata sul solo esito <code>01</code> tra il terzo e il quarto lancio.",
+        "\\(0{,}167\\), pari alla metà della somma delle differenze assolute \\(0{,}083 + 0{,}167 + 0 + 0{,}083\\).",
+        "\\(0{,}083\\), calcolata dividendo per quattro il massimo scarto assoluto osservato sugli esiti."
+      ],
+      "answer": 2,
+      "explanation": "Le distribuzioni empiriche sono \\((1,1,0,1)/3 \\approx (0{,}333;\\ 0{,}333;\\ 0;\\ 0{,}333)\\) e \\((1,2,0,1)/4 = (0{,}25;\\ 0{,}5;\\ 0;\\ 0{,}25)\\). Le differenze assolute valgono \\(0{,}083\\), \\(0{,}167\\), \\(0\\) e \\(0{,}083\\); la loro somma è \\(0{,}333\\), e dividendola per 2 si ottiene \\(\\mathrm{TVD} = 0{,}167\\).",
+      "scene": 11
+    },
+    {
+      "id": "q39",
+      "topic": "stableshots-validazione",
+      "difficulty": 1,
+      "stem": "Quale combinazione descrive correttamente la natura di <i>StableShots</i> e il significato dei parametri \\(b, l, \\epsilon, k\\) nella condizione \\(\\mathrm{TVD}(\\hat{P}_{N_t b}, \\hat{P}_{N_{t-l} b}) \\le \\epsilon\\)?",
+      "options": [
+        "Politica offline basata su calibrazioni: \\(b\\) budget massimo, \\(l\\) numero di QPU, \\(\\epsilon\\) rumore di porta, \\(k\\) qubit del circuito.",
+        "Online, black-box e SDK-agnostic: \\(b\\) batch size, \\(l\\) look-back, \\(\\epsilon\\) soglia TVD, \\(k\\) controlli (patience).",
+        "Politica statica di circuit cutting: \\(b\\) numero di tagli, \\(l\\) lunghezza coda, \\(\\epsilon\\) tasso di errore, \\(k\\) frammenti ricuciti.",
+        "Algoritmo di calibrazione hardware: \\(b\\) bit classici, \\(l\\) latenza di rete, \\(\\epsilon\\) deviazione MISE, \\(k\\) sessioni parallele."
+      ],
+      "answer": 1,
+      "explanation": "StableShots è una regola di arresto online, a scatola nera (non ispeziona circuito né calibrazioni) e SDK-agnostic: \\(b\\) indica la dimensione del batch, \\(l\\) quanti batch indietro confrontare, \\(\\epsilon\\) la variazione TVD tollerata e \\(k\\) il numero di controlli consecutivi richiesti (patience).",
+      "scene": 8
+    },
+    {
+      "id": "q40",
+      "topic": "stableshots-validazione",
+      "difficulty": 3,
+      "stem": "Con parametri \\(b=1\\), \\(l=1\\), \\(\\epsilon=0{,}1\\), \\(k=2\\), la sequenza delle TVD osservate dal lancio 6 al 10 è: \\(n=6: 0{,}167\\); \\(n=7: 0{,}119\\); \\(n=8: 0{,}071\\); \\(n=9: 0{,}097\\); \\(n=10: 0{,}056\\). A quale lancio si ferma StableShots?",
+      "options": [
+        "Dopo \\(7\\) lanci, perché \\(0{,}119\\) mostra già una tendenza decrescente rispetto al valore precedente \\(0{,}167\\).",
+        "Dopo \\(8\\) lanci, non appena la TVD scende per la prima volta sotto la soglia prefissata \\(\\epsilon = 0{,}1\\).",
+        "Dopo \\(10\\) lanci, perché occorre attendere almeno un terzo valore sotto soglia per confermare la mediana.",
+        "Dopo \\(9\\) lanci, quando due controlli consecutivi (\\(0{,}071\\) e \\(0{,}097\\)) risultano entrambi al più \\(0{,}1\\)."
+      ],
+      "answer": 3,
+      "explanation": "StableShots si arresta quando la TVD resta al massimo pari a \\(\\epsilon = 0{,}1\\) per \\(k = 2\\) controlli consecutivi (oppure al raggiungimento del limite massimo \\(B\\)). Ciò accade a \\(n=8\\) (\\(0{,}071\\)) seguito da \\(n=9\\) (\\(0{,}097\\)), fermandosi quindi dopo 9 lanci.",
+      "scene": 11
+    },
+    {
+      "id": "q41",
+      "topic": "stableshots-validazione",
+      "difficulty": 3,
+      "stem": "Nella validazione tramite <i>backend holdout</i> su \\(180\\) tracce QSimBench (\\(4\\text{--}14\\) qubit, \\(5\\) backend IBM simulati, soglia TVD \\(\\le 0{,}05\\) rispetto a \\(20\\,000\\) shot), quali risultati ottiene StableShots?",
+      "options": [
+        "Configurato su 4 backend e testato sul quinto mai visto, raggiunge \\(100\\%\\) di affidabilità con mediana \\(7\\,650\\) shot contro l'\\(83{,}3\\%\\) di Fixed-18k.",
+        "Addestrato su tutti i 5 backend insieme, ottiene \\(83{,}3\\%\\) di affidabilità usando in mediana \\(18\\,000\\) shot per ciascun circuito.",
+        "Testato con ispezione continua del riferimento da \\(20\\,000\\) shot durante l'esecuzione, riduce i costi fermandosi costantemente a \\(2\\,750\\) shot.",
+        "Supera i budget fissi in accuratezza oltre i \\(12\\) qubit, mentre sui circuiti da \\(4\\) qubit consuma comunque \\(5\\,000\\) shot."
+      ],
+      "answer": 0,
+      "explanation": "Nel protocollo backend holdout la configurazione è scelta su 4 backend e provata sul quinto mai visto, senza accedere online al riferimento da 20.000 shot. StableShots ottiene il 100% di affidabilità sulle 3.600 valutazioni usando in mediana 7.650 shot (risparmiando oltre 10.000 shot su Fixed-18k, fermo all'83,3%) e scalando da 2.750 shot (4 qubit) a 20.000 (12–14 qubit).",
+      "scene": 11
+    },
+    {
+      "id": "q42",
+      "topic": "stableshots-validazione",
+      "difficulty": 3,
+      "stem": "Un team vuole eseguire StableShots riducendo i tempi di coda tra piccoli batch e rendere ogni decisione di arresto rieseguibile e verificabile. Quali meccanismi rispondono alle due esigenze?",
+      "options": [
+        "Circuit mirroring per evitare le code cloud e compilazione statica Pennylane per certificare il numero finale di shot.",
+        "Split uniforme su Quantum Broker per azzerare l'attesa e limiti di Hoeffding salvati in chiaro nei registri <code>creg</code>.",
+        "Sessioni o prenotazioni cloud (IBM Runtime, Braket) e una hash chain sui quattro eventi di esecuzione.",
+        "Multiprogramming obbligatorio su QPU ion trap e salvataggio dei soli conteggi finali senza tracciare i controlli intermedi."
+      ],
+      "answer": 2,
+      "explanation": "Le IBM Runtime Sessions (che raggruppano chiamate iterative con priorità) e le Amazon Braket Reservations (finestre di accesso esclusivo) evitano la competizione nella coda globale per ogni piccolo batch. L'auditability è garantita da una hash chain che registra i quattro eventi <code>run_started</code>, <code>batch_accepted</code>, <code>stability_check</code> e <code>stop_decision</code>.",
+      "scene": 11
+    }
+  ]
+}
